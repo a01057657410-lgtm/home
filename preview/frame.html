@@ -6,7 +6,7 @@
 <body>
 <script>
   var p = new URLSearchParams(location.search);
-  var w = p.get('w') || '1280', h = p.get('h') || '800', a = p.get('a') || '';
+  var w = p.get('w') || '1280', h = p.get('h') || '800', a = p.get('a') || '', o = parseInt(p.get('o') || '0', 10);
   document.write('<iframe id="target" src="../index.html" width="' + w + '" height="' + h + '"></iframe>');
   window.addEventListener('load', function () {
     var f = document.getElementById('target');
@@ -14,6 +14,7 @@
       var d = f.contentDocument; if (!d) return;
       var y = 0;
       if (a) { var el = d.getElementById(a); if (el) y = el.getBoundingClientRect().top + d.documentElement.scrollTop + 8; }
+      y += o;
       f.contentWindow.scrollTo(0, y);
     }
     go(); setTimeout(go, 400); setTimeout(go, 1200); setTimeout(go, 2200);
