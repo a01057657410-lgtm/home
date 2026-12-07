@@ -28,7 +28,8 @@
     if (!d) return;
     if (p.get('flat') === '1') {
       var st = d.createElement('style');
-      st.textContent = '.site-header{position:static !important}.reveal{opacity:1 !important;transform:none !important}';
+      st.textContent = '.site-header{position:static !important}.reveal{opacity:1 !important;transform:none !important}' +
+        'html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}';
       d.head.appendChild(st);
     }
     if (p.get('full') === '1') {
