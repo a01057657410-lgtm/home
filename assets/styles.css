@@ -450,11 +450,11 @@ section[id]{scroll-margin-top:92px}
 .faq__a b{color:var(--navy)}
 
 /* ---------- CTA ---------- */
-.cta{position:relative;padding:96px 0 88px;background:linear-gradient(135deg,#2A4770 0%,#33578A 52%,#2B4A77 100%);color:#fff;overflow:hidden}
+.cta{position:relative;padding:96px 0 88px;background:linear-gradient(135deg,#35588F 0%,#40669F 52%,#375B92 100%);color:#fff;overflow:hidden}
 .cta::before{content:"";position:absolute;left:50%;top:-44%;width:900px;height:600px;transform:translateX(-50%);
   background:
-    radial-gradient(460px 280px at 32% -6%,rgba(255,214,140,.20),transparent 62%),
-    radial-gradient(520px 300px at 72% 0%,rgba(140,178,240,.24),transparent 64%)}
+    radial-gradient(460px 280px at 30% -6%,rgba(255,214,140,.26),transparent 62%),
+    radial-gradient(520px 300px at 74% 0%,rgba(158,192,246,.26),transparent 64%)}
 .cta::after{content:"";position:absolute;inset:0;opacity:.35;
   background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
   background-size:56px 56px;
@@ -481,7 +481,7 @@ section[id]{scroll-margin-top:92px}
 .cta-link:focus-visible{outline:2px solid #BBD0F5;outline-offset:2px}
 
 /* ---------- footer ---------- */
-.footer{background:linear-gradient(180deg,#24405F 0%,#1E3752 100%);color:#B9C8DB}
+.footer{background:linear-gradient(180deg,#2B4A6E 0%,#26425F 100%);color:#C2D0E1}
 .footer__inner{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding:44px 32px 34px}
 .footer__name{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.02em}
 .footer__name span{font-weight:700;font-size:14px;color:#D2DEEC}
