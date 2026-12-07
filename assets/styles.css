@@ -566,8 +566,8 @@ section[id]{scroll-margin-top:92px}
   .cta__desc{font-size:14px}
   .cta__actions{gap:8px;max-width:none}
   .btn--lg{padding:15px 20px;font-size:15px}
-  .cta__links{gap:8px;margin-top:12px}
-  .cta-link{font-size:12.6px;padding:7px 12px;min-height:33px;gap:6px}
+  .cta__links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;justify-content:stretch}
+  .cta-link{font-size:12.6px;padding:9px 12px;min-height:38px;gap:6px;justify-content:center}
   .footer__inner{padding:34px 20px 26px;gap:24px}
   .footer__nav{grid-template-columns:1fr;gap:9px;width:100%}
   .footer-link{font-size:13.2px;min-height:44px}
