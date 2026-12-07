@@ -490,6 +490,7 @@ section[id]{scroll-margin-top:92px}
   background-image:linear-gradient(180deg,rgba(255,255,255,0) 42%,var(--hl) 42%);
   background-repeat:no-repeat;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  white-space:nowrap;
   padding:0.1em 0.12em;border-radius:3px;
 }
 .hl--gold{--hl:rgba(255,203,64,.55)}
