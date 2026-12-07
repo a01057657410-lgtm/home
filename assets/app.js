@@ -124,4 +124,60 @@
       counters.forEach(function (el) { cio.observe(el); });
     }
   }
+  /* ---------- tel / sms: copy fallback for in-app browsers ---------- */
+  var TEL_NUMBER = '010-5765-7410';
+  var toastEl = null;
+  var toastTimer = null;
+
+  var ensureToast = function () {
+    if (toastEl) return toastEl;
+    toastEl = document.createElement('div');
+    toastEl.className = 'toast';
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    toastEl.innerHTML =
+      '<span class="toast__ico" aria-hidden="true">\uD83D\uDCDE</span>' +
+      '<span class="toast__text"><b>' + TEL_NUMBER + '</b> \uBC88\uD638\uAC00 \uBCF5\uC0AC\uB418\uC5C8\uC5B4\uC694.<br>' +
+      '\uBC14\uB85C \uC5F0\uACB0\uB418\uC9C0 \uC54A\uC73C\uBA74 \uC804\uD654\u00B7\uBB38\uC790 \uC571\uC5D0 \uBD99\uC5EC\uB123\uC5B4 \uC8FC\uC138\uC694.</span>';
+    document.body.appendChild(toastEl);
+    return toastEl;
+  };
+
+  var showToast = function () {
+    var t = ensureToast();
+    window.requestAnimationFrame(function () { t.classList.add('is-visible'); });
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { t.classList.remove('is-visible'); }, 7000);
+  };
+
+  var copyNumber = function (text) {
+    var done = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      done = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (err) {
+      done = false;
+    }
+    if (!done && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    var link = el && el.closest ? el.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('tel:') !== 0 && href.indexOf('sms:') !== 0) return;
+    copyNumber(TEL_NUMBER);
+    showToast();
+  }, true);
 })();
