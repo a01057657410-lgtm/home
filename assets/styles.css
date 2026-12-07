@@ -485,18 +485,17 @@ section[id]{scroll-margin-top:92px}
    emphasis — 형광펜 · 포인트 글자 · 숫자 강조
    ========================================================= */
 .hl{
-  --hl:rgba(255,205,74,.52);
+  --hl:rgba(255,205,74,.55);
   font-weight:800;color:var(--ink);
-  background-image:linear-gradient(180deg,rgba(255,255,255,0) 53%,var(--hl) 53%);
+  background-image:linear-gradient(180deg,rgba(255,255,255,0) 42%,var(--hl) 42%);
   background-repeat:no-repeat;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
-  padding:0 .1em;border-radius:3px;
+  padding:0.1em 0.12em;border-radius:3px;
 }
-.hl--gold{--hl:rgba(255,205,74,.52)}
-.hl--mint{--hl:rgba(122,232,199,.5)}
-.hl--sky{--hl:rgba(163,204,255,.62)}
-.hl--coral{--hl:rgba(255,178,141,.55)}
-.hl--onnavy{--hl:rgba(247,206,110,.24);color:#fff}
+.hl--gold{--hl:rgba(255,203,64,.55)}
+.hl--mint{--hl:rgba(116,231,196,.52)}
+.hl--sky{--hl:rgba(160,202,255,.62)}
+.hl--coral{--hl:rgba(255,174,135,.58)}
 
 .em{font-weight:800}
 .em--gold{color:var(--gold-deep)}
@@ -551,13 +550,13 @@ section[id]{scroll-margin-top:92px}
   padding:22px 10px;text-align:center;border-radius:14px;background:rgba(255,255,255,.035);
 }
 .case-lead__stats b{
-  font-size:clamp(19px,1.85vw,25px);font-weight:800;line-height:1.24;
+  font-size:clamp(18px,1.72vw,24px);font-weight:800;line-height:1.26;
   letter-spacing:-.035em;color:#fff;word-break:keep-all;
 }
 .case-lead__stats div:nth-child(1) b{color:var(--gold-light);text-shadow:0 0 28px rgba(233,185,73,.35)}
 .case-lead__stats div:nth-child(2) b{color:var(--mint-light)}
-.case-lead__stats div:nth-child(3) b{color:#FFE2A6;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.045em;text-shadow:0 0 30px rgba(255,214,102,.4)}
-.case-lead__stats div:nth-child(4) b{color:var(--cyan-light)}
+.case-lead__stats div:nth-child(3) b{color:#FFE2A6;font-size:clamp(17px,1.68vw,23px);letter-spacing:-.05em;text-shadow:0 0 30px rgba(255,214,102,.4)}
+.case-lead__stats div:nth-child(4) b{color:var(--cyan-light);font-size:clamp(17px,1.6vw,21px)}
 .case-lead__stats div:nth-child(3){background:rgba(233,185,73,.09);box-shadow:inset 0 0 0 1px rgba(233,185,73,.2)}
 .case-lead__stats div:nth-child(1){box-shadow:inset 0 0 0 1px rgba(233,185,73,.14)}
 .case-lead__stats div:nth-child(2){box-shadow:inset 0 0 0 1px rgba(132,232,206,.16)}
