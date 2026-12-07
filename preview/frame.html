@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><title>preview frame</title>
-<style>
-  html,body{margin:0;background:#20242b}
-  body{padding:24px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;font:12px/1.4 sans-serif;color:#fff}
-  .box{background:#0b1b33;padding:8px;border-radius:8px}
-  iframe{display:block;border:0;background:#fff}
-</style></head>
+<style>html,body{margin:0;padding:0;background:#101418}iframe{display:block;border:0;margin:0}</style>
+</head>
 <body>
-  <div class="box"><div>desktop-top 1280×800</div><iframe id="f1" src="../index.html#top" width="1280" height="800"></iframe></div>
-  <div class="box"><div>desktop-cases 1280×800</div><iframe id="f2" src="../index.html#cases" width="1280" height="800"></iframe></div>
-  <div class="box"><div>mobile-cases 390×844</div><iframe id="f3" src="../index.html#cases" width="390" height="844"></iframe></div>
-  <div class="box"><div>mobile-top 390×844</div><iframe id="f4" src="../index.html#top" width="390" height="844"></iframe></div>
-</body></html>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = p.get('w') || '1280', h = p.get('h') || '800', a = p.get('a') || '';
+  document.write('<iframe id="target" src="../index.html' + (a ? '#' + a : '') + '" width="' + w + '" height="' + h + '"></iframe>');
+</script>
+</body>
+</html>
