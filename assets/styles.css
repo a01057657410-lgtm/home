@@ -140,7 +140,7 @@ section[id]{scroll-margin-top:92px}
 .stage__halo{position:absolute;inset:8% 2% 6% 6%;border-radius:50%;background:radial-gradient(circle at 55% 45%,#E3ECFF 0%,rgba(227,236,255,0) 68%);filter:blur(4px)}
 
 .panel{
-  position:absolute;left:0;top:4%;width:67%;z-index:3;
+  position:absolute;left:0;top:4%;width:66%;z-index:3;
   background:#fff;border-radius:18px;border:1px solid rgba(15,39,73,.07);
   box-shadow:0 34px 70px -34px rgba(11,27,51,.42),0 2px 0 rgba(255,255,255,.9) inset;
   overflow:hidden;
@@ -178,7 +178,7 @@ section[id]{scroll-margin-top:92px}
 .phone__card--sm{height:16px;width:70%;background:#EDF3FC}
 
 .book{
-  position:absolute;left:-4%;bottom:2%;width:28%;aspect-ratio:1/1.34;z-index:5;
+  position:absolute;left:1%;bottom:-7%;width:28%;aspect-ratio:1/1.34;z-index:5;
   transform:rotate(-6deg);filter:drop-shadow(0 24px 40px rgba(11,27,51,.36));
 }
 .book__spine{position:absolute;left:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,#0A1730,#16325A);border-radius:6px 0 0 6px;z-index:2}
