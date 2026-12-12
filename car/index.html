@@ -1595,11 +1595,11 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   function vehicleText(){
     if(state.quickCall) return "전화 상담에서 확인";
     if(state.vehicle === "owned") return "보유 차량 · " + ($("#vPlate").value.trim() || "-");
-    if(state.vehicle === "used") return "중고차 구입 예정" + ($("#vPlate").value.trim() ? " · " + $("#vPlate").value.trim() : "");
+    if(state.vehicle === "used") return "중고차 구입 예정" + ($("#vPlate").value.trim() ? ", " + $("#vPlate").value.trim() : "");
     if(state.vehicle === "new"){
       if($("#vUnknown").checked) return "신차 · 상세 정보 미확인";
       var t = [$("#vMaker").value, $("#vModel").value, $("#vYear").value ? $("#vYear").value + "년" : "", $("#vTrim").value].filter(Boolean).join(" ");
-      return "신차" + (t ? " · " + t : "") + ($("#vVin").value ? " · 차대번호 " + $("#vVin").value : "");
+      return "신차" + (t ? ", " + t : "") + ($("#vVin").value ? ", 차대번호 " + $("#vVin").value : "");
     }
     return "-";
   }
@@ -1617,13 +1617,12 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     parts.push("무보험차 " + state.uninsured);
     parts.push("자차 " + state.ownDamage);
     parts.push("긴급출동 " + state.roadside);
-    return parts.join(" · ");
+    return parts.join(", ");
   }
   function relSummary(){
     var r = state.rel;
     function short(v){ return v === "계약자와 동일" ? "동일" : v; }
-    var t = "계약자 " + r.holder + " · 피보험자 " + short(r.insured) + " · 차주 " + short(r.owner) + " · 수익자 " + short(r.benef);
-    if(state.ownership === "공동명의") t += " / 공동명의(" + (r.coOwner || "관계 미정") + ", 지분 " + ($("#coShare").value || "-") + ")";
+    var t = "계약자 " + r.holder + " · 피보험자 " + short(r.insured) + " · 차주 " + short(r.owner) + " · 수익자 " + short(r.benef);    if(state.ownership === "공동명의") t += " / 공동명의(" + (r.coOwner || "관계 미정") + ", 지분 " + ($("#coShare").value || "-") + ")";
     else t += " / " + (state.ownership || "명의 미정");
     return t;
   }
@@ -1634,7 +1633,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   function accidentSummary(){
     if(state.quickCall) return "전화 상담에서 확인";
     if(!state.evasion && !state.acc3 && !state.prior) return "-";
-    return [state.evasion || "면탈할증 미확인", state.acc3 || "사고 이력 미확인", state.prior || "직전사고 미확인"].join(" · ");
+    return [state.evasion || "면탈할증 미확인", state.acc3 || "사고 이력 미확인", state.prior || "직전사고 미확인"].join(", ");
   }
   function reviewRows(){
     var rows = [];
@@ -1742,8 +1741,6 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   });
 
   function buildPayload(){
-    var rows = reviewRows();
-    var lines = rows.map(function(r){ return r.k + ": " + r.v; });
     var payload = {
       access_key: "b4aa34e0-c797-4a4c-a62c-1d68a7a95983",
       subject: "[자동차보험 견적요청] " + (($("#cName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
@@ -1751,7 +1748,11 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       "접수 구분": state.quickCall ? "전화 상담 우선 접수" : "12단계 견적 요청",
       "계약자": personText($("#cName").value, $("#cBirth").value),
       "피보험자": $("#sameAsContractor").checked ? "계약자와 동일" : personText($("#iName").value, $("#iBirth").value),
-      "계약 관계": relSummary(),
+      "계약자 관계": state.rel.holder,
+      "기명피보험자 관계": state.rel.insured,
+      "차량 명의자": state.rel.owner,
+      "보험금 받는 사람": state.rel.benef,
+      "공동명의자": state.ownership === "공동명의" ? ((state.rel.coOwner || "관계 미정") + " / 지분 " + $("#coShare").value) : "-",
       "명의 형태": state.ownership || "-",
       "차량 상태": state.vehicle === "owned" ? "현재 보유차량" : state.vehicle === "new" ? "신차 구입 예정" : state.vehicle === "used" ? "중고차 구입 예정" : "전화 상담에서 확인",
       "차량 정보": vehicleText(),
