@@ -1348,9 +1348,15 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
 
   var exclLink = $("#exclLink");
   if(exclLink){
-    exclLink.addEventListener("click", function(){
+    exclLink.addEventListener("click", function(e){
+      e.preventDefault();
       var d = $("#exclusions");
-      if(d) d.open = true;
+      if(!d) return;
+      d.open = true;
+      var bar = document.querySelector(".topbar");
+      var head = bar ? bar.offsetHeight : 0;
+      var y = d.getBoundingClientRect().top + window.pageYOffset - head - 10;
+      window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
     });
   }
 
