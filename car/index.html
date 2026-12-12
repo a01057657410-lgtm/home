@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자동차보험 비교견적 요청 | 한국보험금융 신후선 팀장</title>
+<meta name="description" content="차량과 운전 조건을 12단계로 알려주시면 자동차보험 비교견적을 전화로 안내드립니다. 한국보험금융 신후선 팀장.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFBF3">
+<style>
+:root{
+  --ink:#14304F; --ink-2:#1E3E63; --body:#4A5A70; --muted:#7C8A9C;
+  --ivory:#FFFBF3; --cream:#FFF5E6; --line:#E9E1D3; --line-2:#F1EADF;
+  --mint:#0E9F7E; --mint-deep:#0A7A60; --mint-soft:#E8F9F2; --mint-line:#BEEBDD;
+  --sky:#2F6BE8; --sky-soft:#EDF3FE; --sky-line:#CFE0FB;
+  --gold:#C98B12; --gold-soft:#FFF3D2; --gold-line:#F2DCA0;
+  --rose-soft:#FFF0F2; --rose-line:#F8D8DE;
+  --lilac-soft:#F3F0FD; --lilac-line:#E2DBF8;
+  --white:#fff; --radius:22px;
+  --shadow:0 22px 48px -30px rgba(20,48,79,.45);
+  --shadow-sm:0 10px 24px -18px rgba(20,48,79,.5);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--body);background:var(--ivory);
+  font-size:17px;line-height:1.65;word-break:keep-all;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------- 상단 명판 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,251,243,.94);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.topbar__inner{
+  max-width:760px;margin:0 auto;padding:10px 16px 12px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 12px;
+}
+.brand{grid-column:1;grid-row:1;display:flex;align-items:center;gap:10px;min-width:0}
+.brand__mark{
+  width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:23px;
+  background:linear-gradient(150deg,#DFF7EE,#EAF2FF);border:1px solid var(--mint-line);
+}
+.brand__txt{min-width:0}
+.brand__txt strong{display:block;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+.brand__txt small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.35;white-space:nowrap}
+.topbar__call{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;gap:8px}
+.copybtn{grid-column:2;grid-row:1;justify-self:end;align-self:center}
+.callbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;flex:1;
+  background:linear-gradient(135deg,#12A885,#0A7A60);color:#fff;font-weight:800;font-size:16.5px;
+  padding:12px 14px;border-radius:14px;letter-spacing:-.01em;box-shadow:var(--shadow-sm);
+  white-space:nowrap;
+}
+.callbtn:active{transform:translateY(1px)}
+.copybtn{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);font-weight:700;font-size:13.5px;
+  padding:10px 12px;border-radius:12px;cursor:pointer;white-space:nowrap;
+}
+.copybtn:active{background:var(--cream)}
+
+/* ---------- 본문 ---------- */
+main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:26px 22px 24px;margin-bottom:18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%,#E9F7FF 0%,rgba(233,247,255,0) 55%),
+    radial-gradient(110% 90% at 0% 100%,#EAFBF3 0%,rgba(234,251,243,0) 55%),
+    #FFFDF8;
+  border:1px solid var(--line-2);box-shadow:var(--shadow);
+}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--mint-line);
+  color:var(--mint-deep);font-weight:800;font-size:13.5px;padding:7px 13px;border-radius:999px;margin-bottom:14px;
+}
+.hero h1{color:var(--ink);font-size:29px;line-height:1.32;font-weight:900;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--gold-soft) 58%);padding:0 2px}
+.hero p{margin-top:12px;font-size:16.5px;color:var(--body)}
+.hero__car{
+  position:absolute;right:-6px;bottom:-10px;font-size:96px;line-height:1;opacity:.16;pointer-events:none;
+  transform:rotate(-6deg);
+}
+.hero__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero__chips span{
+  background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:8px 13px;
+  font-size:14px;font-weight:700;color:var(--ink-2);box-shadow:0 6px 14px -12px rgba(20,48,79,.6);
+}
+
+/* ---------- 진행 표시 ---------- */
+.progress{margin:0 2px 12px}
+.progress__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.progress__count{font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.progress__count b{color:var(--mint-deep);font-size:17px;font-weight:900}
+.progress__title{font-size:14.5px;font-weight:800;color:var(--ink-2);text-align:right}
+.progress__track{height:11px;border-radius:999px;background:#EFE7D8;overflow:hidden}
+.progress__fill{height:100%;width:10%;border-radius:999px;background:linear-gradient(90deg,#28C4A0,#0E8F74);transition:width .28s ease}
+
+/* ---------- 단계 카드 ---------- */
+.card{
+  background:var(--white);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:24px 20px 22px;box-shadow:var(--shadow);
+}
+.step[hidden]{display:none}
+.step__chip{
+  display:inline-block;background:var(--mint-soft);color:var(--mint-deep);border:1px solid var(--mint-line);
+  font-weight:900;font-size:13px;padding:6px 11px;border-radius:999px;letter-spacing:-.01em;
+}
+.step h2{
+  color:var(--ink);font-size:23px;line-height:1.36;font-weight:900;letter-spacing:-.03em;margin:11px 0 8px;
+}
+.step__help{font-size:15.5px;color:var(--body);margin-bottom:4px}
+.group{margin-top:22px}
+.group__title{
+  display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:15.5px;font-weight:900;margin-bottom:10px;
+}
+.group__title .num{
+  width:24px;height:24px;flex:none;border-radius:50%;background:var(--ink-2);color:#fff;
+  display:grid;place-items:center;font-size:12.5px;font-weight:800;
+}
+.q{color:var(--ink);font-size:18px;font-weight:900;margin-bottom:9px;letter-spacing:-.02em}
+.hint{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* 선택 버튼 */
+.choices{display:flex;flex-direction:column;gap:9px}
+.choices--grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;
+  min-height:60px;padding:15px 16px;border-radius:16px;border:2px solid var(--line);
+  background:#fff;color:var(--ink);font-size:18px;font-weight:800;text-align:left;cursor:pointer;
+  letter-spacing:-.02em;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.choices--grid .choice{justify-content:center;text-align:center;font-size:17.5px;min-height:56px;padding:13px 10px}
+.choice:hover{border-color:#D8CDB8}
+.choice:active{transform:translateY(1px)}
+.choice .dot{
+  width:19px;height:19px;flex:none;border-radius:50%;border:2px solid #D9D0BF;background:#fff;
+  display:grid;place-items:center;transition:all .15s ease;
+}.choice .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:transparent}
+.choice.is-on{border-color:var(--mint);background:var(--mint-soft);box-shadow:0 8px 18px -16px rgba(14,159,126,.9)}
+.choice.is-on .dot{border-color:var(--mint-deep);background:var(--mint-deep)}
+.choice.is-on .dot::after{background:#fff}
+.choice .sub{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.choice.is-on .sub{color:var(--mint-deep)}
+.choice__label{min-width:0}
+.choices--grid .choice .dot{display:none}
+
+/* 입력 */
+.field{margin-top:16px}
+.field:first-child{margin-top:0}
+.field label{display:block;color:var(--ink-2);font-size:16.5px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
+.field label em{font-style:normal;color:var(--mint-deep);font-size:12.5px;font-weight:800;margin-left:5px}
+.field label .opt{color:var(--muted);font-weight:700;font-size:12.5px;margin-left:5px}
+.field input[type=text],.field input[type=tel],.field input[type=date],.field select{
+  width:100%;min-height:58px;padding:14px 16px;border-radius:15px;border:2px solid var(--line);
+  background:#fff;color:var(--ink);font-size:18px;font-weight:700;font-family:inherit;letter-spacing:-.01em;
+  -webkit-appearance:none;appearance:none;
+}
+.field select{
+  background-image:linear-gradient(45deg,transparent 50%,#8B8577 50%),linear-gradient(135deg,#8B8577 50%,transparent 50%);
+  background-position:calc(100% - 22px) 25px,calc(100% - 16px) 25px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+  padding-right:46px;
+}
+.field input::placeholder{color:#A9B2BF;font-weight:600}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 4px rgba(14,159,126,.13)}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:#D5534A;background:#FFF7F6}
+.field--sm{max-width:240px}
+.preview{font-size:14px;color:var(--mint-deep);font-weight:700;margin-top:6px;min-height:0}
+.err{color:#C0392B;font-size:14.5px;font-weight:800;margin-top:7px}
+.err:empty{display:none}
+.check-row{
+  display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border-radius:15px;border:2px solid var(--line);
+  background:#FFFDF8;margin-top:15px;cursor:pointer;
+}
+.check-row input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#0E8F74}
+.check-row span{font-size:16px;font-weight:800;color:var(--ink);line-height:1.45}
+.check-row small{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.check-row:has(input:checked){border-color:var(--mint);background:var(--mint-soft)}
+
+/* 차량 상태 / 운전자 그룹 */
+.subpanel{margin-top:14px;padding:16px;border-radius:18px;border:1px dashed var(--line);background:#FFFDF8}
+.subpanel[hidden]{display:none}
+.subpanel--sky{background:var(--sky-soft);border-color:var(--sky-line)}
+.subpanel--rose{background:var(--rose-soft);border-color:var(--rose-line)}
+.subpanel--lilac{background:var(--lilac-soft);border-color:var(--lilac-line)}
+.person{padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line-2);margin-top:10px}
+.person h4{margin:0 0 10px;font-size:15px;font-weight:900;color:var(--ink-2)}
+.person .field{margin-top:10px}
+.person .field:first-of-type{margin-top:0}
+.mini-btn{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);font-weight:800;font-size:14.5px;
+  padding:9px 14px;border-radius:11px;cursor:pointer;margin-top:10px;
+}
+.mini-btn--del{border-color:#F0C9C4;color:#B03A2E;background:#FFF8F7}
+.quick-call{
+  width:100%;text-align:left;margin-top:18px;padding:16px 18px;border-radius:18px;cursor:pointer;
+  border:2px dashed #C9B894;background:var(--cream);
+}
+.quick-call strong{display:block;color:var(--ink);font-size:17px;font-weight:900;letter-spacing:-.02em}
+.quick-call small{display:block;color:var(--body);font-size:14px;font-weight:600;margin-top:3px}
+.quick-call:active{background:#FFF0D9}
+
+/* 고정 담보 */
+.fixed-cover{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:15px;
+  background:var(--mint-soft);border:1px solid var(--mint-line);margin-top:9px;
+}
+.fixed-cover span{font-size:15.5px;font-weight:800;color:var(--ink-2)}
+.fixed-cover strong{font-size:14.5px;font-weight:900;color:var(--mint-deep);text-align:right}
+
+/* 요약 */
+.review{margin-top:18px;border:1px solid var(--line-2);border-radius:18px;overflow:hidden}
+.review__row{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;background:#fff;border-bottom:1px solid var(--line-2)}
+.review__row:last-child{border-bottom:0}
+.review__row:nth-child(even){background:#FFFCF6}
+.review__k{flex:none;width:104px;font-size:14px;font-weight:800;color:var(--muted);padding-top:2px}
+.review__v{flex:1;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.5;min-width:0}
+.review__go{
+  flex:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12.5px;font-weight:800;
+  padding:7px 9px;border-radius:9px;cursor:pointer;margin-top:1px;
+}
+
+/* 선택 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;min-height:50px;padding:11px 15px;border-radius:999px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);font-size:16.5px;font-weight:800;cursor:pointer;
+  letter-spacing:-.02em;
+}
+.chip .dot{width:16px;height:16px;border:2px solid #D9D0BF;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.chip .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:transparent}
+.chip.is-on{border-color:var(--mint);background:var(--mint-soft);box-shadow:0 8px 18px -18px rgba(14,159,126,.9)}
+.chip.is-on .dot{border-color:var(--mint-deep);background:var(--mint-deep)}
+.chip.is-on .dot::after{background:#fff}
+.chip:active{transform:translateY(1px)}
+.note{
+  margin-top:14px;padding:14px 16px;border-radius:15px;background:var(--gold-soft);border:1px solid var(--gold-line);
+  font-size:14.5px;font-weight:700;color:#7A5400;line-height:1.6;
+}
+.field textarea{
+  width:100%;min-height:88px;padding:14px 16px;border-radius:15px;border:2px solid var(--line);
+  background:#fff;color:var(--ink);font-size:17px;font-weight:700;font-family:inherit;resize:vertical;line-height:1.6;
+}
+.field textarea::placeholder{color:#A9B2BF;font-weight:600}
+.field textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 4px rgba(14,159,126,.13)}
+.mini-note{font-size:13.5px;color:var(--muted);font-weight:600;margin-left:2px}
+
+/* 동의 */
+.consent-box{
+  margin-top:16px;border:1.5px solid var(--line);border-radius:18px;background:#FFFDF8;padding:16px;
+}
+.consent-box__title{font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.consent-box dl{margin:0;font-size:14px;line-height:1.7;color:var(--body)}
+.consent-box dt{float:left;width:74px;font-weight:800;color:var(--ink-2);clear:both}
+.consent-box dd{margin:0 0 2px 74px}
+.consent-box input{width:22px;height:22px;flex:none;accent-color:#0E8F74}
+
+/* 이동 버튼 */
+.nav{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+.nav--two{grid-template-columns:.85fr 1.15fr}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:16px 18px;
+  border-radius:18px;border:0;font-size:19px;font-weight:900;letter-spacing:-.02em;cursor:pointer;text-decoration:none;
+}
+.btn--primary{background:linear-gradient(135deg,#14AC88 0%,#0A7A60 100%);color:#fff;box-shadow:0 16px 30px -18px rgba(10,122,96,.9)}
+.btn--primary:active{transform:translateY(1px)}
+.btn--primary[disabled]{opacity:.62;cursor:default}
+.btn--ghost{background:#fff;color:var(--ink-2);border:2px solid var(--line)}
+.btn--ghost:active{background:var(--cream)}
+.nav__note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:10px}
+.tel-line{text-align:center;margin-top:14px;font-size:15px;color:var(--body)}
+.tel-line a{color:var(--mint-deep);font-weight:900;text-decoration:none;border-bottom:2px solid var(--mint-line)}
+
+/* 완료 화면 */
+.done{text-align:center;padding:34px 10px 10px}
+.done__mark{
+  width:92px;height:92px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:46px;
+  background:radial-gradient(circle at 35% 30%,#EAFBF3,#D8F4E9);border:2px solid var(--mint-line);
+}
+.done h2{color:var(--ink);font-size:26px;font-weight:900;line-height:1.36;letter-spacing:-.03em}
+.done p{margin-top:12px;font-size:16.5px;color:var(--body)}
+.done__box{
+  text-align:left;margin-top:22px;padding:16px;border-radius:18px;border:1px solid var(--line-2);background:#FFFDF8;
+}
+.done__box h3{font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.done__box pre{
+  margin:0;white-space:pre-wrap;word-break:break-all;font-family:var(--font);font-size:13.5px;line-height:1.7;color:var(--body);
+  max-height:230px;overflow:auto;
+}
+.done .nav{margin-top:18px}
+.done__warn{
+  margin-top:18px;padding:14px 16px;border-radius:16px;background:#FFF7E6;border:1px solid var(--gold-line);
+  font-size:14.5px;font-weight:700;color:#8A5B00;text-align:left;
+}
+
+/* 하단 */
+.site-foot{max-width:760px;margin:0 auto;padding:0 20px 46px;color:var(--muted);font-size:13px;line-height:1.75}
+.site-foot__name{color:var(--ink-2);font-weight:900;font-size:15px}
+.site-foot__name em{font-style:normal;color:var(--mint-deep);font-size:13px;font-weight:800;margin-left:4px}
+.site-foot__links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.site-foot__links a{
+  text-decoration:none;background:#fff;border:1px solid var(--line-2);border-radius:999px;
+  padding:8px 12px;font-weight:800;font-size:12.5px;color:var(--ink-2);
+}
+.site-foot__note{border-top:1px solid var(--line-2);padding-top:12px;margin-top:6px}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;
+  background:rgba(20,48,79,.95);color:#fff;font-size:15px;font-weight:700;padding:13px 20px;border-radius:14px;
+  opacity:0;pointer-events:none;transition:all .22s ease;max-width:calc(100vw - 40px);text-align:center;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:639px){
+  .review__row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k go" "v v";gap:4px 8px}
+  .review__k{width:auto;grid-area:k;font-size:13px;padding-top:0}
+  .review__v{grid-area:v;font-size:15px;line-height:1.5}
+  .review__go{grid-area:go;margin-top:0;align-self:start}
+}
+@media (min-width:720px){
+  body{font-size:17.5px}
+  .topbar__inner{display:flex;align-items:center;gap:14px;padding:12px 24px}
+  .brand{flex:1;grid-column:auto;grid-row:auto;order:1}
+  .topbar__call{flex:none;grid-column:auto;grid-row:auto;order:2}
+  .callbtn{flex:none;font-size:17px;padding:12px 18px}
+  .copybtn{grid-column:auto;grid-row:auto;order:3}
+  .brand__txt strong{font-size:19px}
+  .brand__txt small{font-size:13px}
+  .brand__mark{width:46px;height:46px;font-size:25px}
+  .brand__txt strong{font-size:19px}
+  .brand__txt small{font-size:13px}
+  .callbtn{font-size:17px;padding:12px 18px}
+  main{padding:26px 24px 54px}
+  .hero{padding:34px 32px 30px}
+  .hero h1{font-size:38px}
+  .hero p{font-size:18px}
+  .hero__car{font-size:150px;right:6px;bottom:-18px;opacity:.13}
+  .card{padding:30px 28px 26px}
+  .step h2{font-size:27px}
+  .choice{font-size:18.5px}
+  .choices--grid{grid-template-columns:repeat(3,1fr)}
+  .review__k{width:120px;font-size:14.5px}
+  .review__v{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">🚗</span>
+      <div class="brand__txt">
+        <strong>자동차보험 비교견적</strong>
+        <small>한국보험금융 · 신후선 팀장</small>
+      </div>
+    </div>
+    <div class="topbar__call">
+      <a class="callbtn" href="tel:01057657410"><span aria-hidden="true">📞</span> 010-5765-7410</a>
+    </div>
+    <button type="button" class="copybtn" id="copyPhoneBtn">번호 복사</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 첫 화면 안내 -->
+  <section class="hero" id="hero">
+    <span class="hero__eyebrow"><span aria-hidden="true">🍀</span> 갱신 전 무료 비교 상담</span>
+    <h1>자동차보험, 갱신 전에<br><em>한 번 비교</em>해 보세요</h1>
+    <p>차량과 운전 조건을 12단계로 알려주시면, 조건에 맞는 보험료를 비교해 전화로 안내드립니다.</p>
+    <div class="hero__chips">
+      <span>⏱ 12단계 · 약 4분</span>
+      <span>🙋 비교 상담 무료</span>
+      <span>🔒 입력 정보는 접수용으로만</span>
+    </div>
+    <span class="hero__car" aria-hidden="true">🚗</span>
+  </section>
+
+  <div class="progress" id="progress">
+    <div class="progress__top">
+      <span class="progress__count"><b id="progNow">1</b>단계 / 전체 12단계</span>
+      <span class="progress__title" id="progTitle">계약자 정보</span>
+    </div>
+    <div class="progress__track" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-label="진행 단계" id="progBar">
+      <div class="progress__fill" id="progFill"></div>
+    </div>
+  </div>
+
+  <form id="quoteForm" novalidate autocomplete="on">
+
+    <!-- 1 계약자 -->
+    <section class="card step" data-step="1" aria-labelledby="h1step">
+      <span class="step__chip">1단계</span>
+      <h2 id="h1step">보험료를 내실 분의 정보를<br>알려주세요</h2>
+      <p class="step__help">계약자는 보험료를 납부하는 분입니다. 보통 차량 소유자와 같습니다.</p>
+      <div class="field">
+        <label for="cName">계약자 성명 <em>필수</em></label>
+        <input type="text" id="cName" name="cName" placeholder="이름을 적어 주세요" autocomplete="name" aria-describedby="err-cName">
+        <p class="err" id="err-cName"></p>
+      </div>
+      <div class="field">
+        <label for="cBirth">생년월일 6자리 <em>필수</em></label>
+        <input type="text" id="cBirth" name="cBirth" inputmode="numeric" maxlength="6" placeholder="예: 720211" autocomplete="bday" aria-describedby="prev-cBirth err-cBirth">
+        <p class="preview" id="prev-cBirth"></p>
+        <p class="err" id="err-cBirth"></p>
+      </div>
+    </section>
+
+    <!-- 2 피보험자 -->
+    <section class="card step" data-step="2" aria-labelledby="h2step" hidden>
+      <span class="step__chip">2단계</span>
+      <h2 id="h2step">차량 소유자(피보험자)의<br>정보를 알려주세요</h2>
+      <p class="step__help">피보험자는 보험의 보호를 받는 분입니다. 차량 등록 명의와 같습니다.</p>
+      <label class="check-row" for="sameAsContractor">
+        <input type="checkbox" id="sameAsContractor" checked>
+        <span>계약자와 같은 사람이에요<small>체크되어 있으면 1단계에 적은 정보로 접수됩니다.</small></span>
+      </label>
+      <div id="insuredFields">
+        <div class="field">
+          <label for="iName">피보험자 성명 <em>필수</em></label>
+          <input type="text" id="iName" name="iName" placeholder="이름을 적어 주세요" aria-describedby="err-iName" disabled>
+          <p class="err" id="err-iName"></p>
+        </div>
+        <div class="field">
+          <label for="iBirth">생년월일 6자리 <em>필수</em></label>
+          <input type="text" id="iBirth" name="iBirth" inputmode="numeric" maxlength="6" placeholder="예: 750505" aria-describedby="prev-iBirth err-iBirth" disabled>
+          <p class="preview" id="prev-iBirth"></p>
+          <p class="err" id="err-iBirth"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 계약 관계·명의 -->
+    <section class="card step" data-step="3" aria-labelledby="h3step" hidden>
+      <span class="step__chip">3단계</span>
+      <h2 id="h3step">계약자·피보험자·차주의<br>관계를 알려주세요</h2>
+      <p class="step__help">이름은 앞에서 적었습니다. 서로 어떤 관계인지만 눌러 주세요.</p>
+
+      <div class="group">
+        <p class="group__title"><span class="num">1</span> ✍️ 계약자 <span class="mini-note">보험료를 내는 사람</span></p>
+        <div class="chips" data-chipgroup="holder" role="group" aria-label="계약자 관계">
+          <button type="button" class="chip is-on" data-v="본인"><span class="dot" aria-hidden="true"></span>본인</button>
+          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
+          <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
+          <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span>부모</button>
+          <button type="button" class="chip" data-v="법인"><span class="dot" aria-hidden="true"></span>법인</button>
+          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span>기타</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__title"><span class="num">2</span> 🧍 기명피보험자 <span class="mini-note">보장을 받는 사람</span></p>
+        <div class="chips" data-chipgroup="insured" role="group" aria-label="기명피보험자 관계">
+          <button type="button" class="chip is-on" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
+          <button type="button" class="chip" data-v="본인"><span class="dot" aria-hidden="true"></span>본인</button>
+          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
+          <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
+          <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span>부모</button>
+          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span>기타</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__title"><span class="num">3</span> 🔑 차량 명의자(차주) <span class="mini-note">자동차 등록 명의</span></p>
+        <div class="chips" data-chipgroup="owner" role="group" aria-label="차량 명의자 관계">
+          <button type="button" class="chip is-on" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
+          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
+          <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
+          <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span>부모</button>
+          <button type="button" class="chip" data-v="법인·리스"><span class="dot" aria-hidden="true"></span>법인·리스</button>
+          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span>기타</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__title"><span class="num">4</span> 🎁 수익자 <span class="mini-note">보험금을 받는 사람 · 선택</span></p>
+        <div class="chips" data-chipgroup="benef" role="group" aria-label="수익자 관계">
+          <button type="button" class="chip is-on" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
+          <button type="button" class="chip" data-v="피보험자와 동일"><span class="dot" aria-hidden="true"></span>피보험자와 동일</button>
+          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
+          <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
+          <button type="button" class="chip" data-v="법정상속"><span class="dot" aria-hidden="true"></span>법정상속</button>
+          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span>기타</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="q">명의 형태 <em style="font-style:normal;color:var(--mint-deep);font-size:12.5px;font-weight:800;margin-left:5px">필수</em></p>
+        <div class="choices choices--grid" id="ownFormGroup">
+          <button type="button" class="choice" data-own="단독명의"><span class="dot" aria-hidden="true"></span><span class="choice__label">👤 단독명의<small class="sub">한 사람 명의</small></span></button>
+          <button type="button" class="choice" data-own="공동명의"><span class="dot" aria-hidden="true"></span><span class="choice__label">🤝 공동명의<small class="sub">두 사람 이상 명의</small></span></button>
+          <button type="button" class="choice" data-own="명의변경"><span class="dot" aria-hidden="true"></span><span class="choice__label">🔄 명의변경<small class="sub">최근에 명의를 바꿈</small></span></button>
+        </div>
+        <p class="err" id="err-ownForm"></p>
+      </div>
+
+      <div class="subpanel" id="panelCoOwner" hidden>
+        <p class="q">공동명의자 관계</p>
+        <div class="chips" data-chipgroup="coOwner" role="group" aria-label="공동명의자 관계">
+          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
+          <button type="button" class="chip" data-v="가족"><span class="dot" aria-hidden="true"></span>가족</button>
+          <button type="button" class="chip" data-v="지인"><span class="dot" aria-hidden="true"></span>지인</button>
+          <button type="button" class="chip" data-v="법인"><span class="dot" aria-hidden="true"></span>법인</button>
+          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span>기타</button>
+        </div>
+        <p class="err" id="err-coOwner"></p>
+        <div class="field">
+          <label for="coShare">지분</label>
+          <select id="coShare">
+            <option>50 : 50</option>
+            <option>60 : 40</option>
+            <option>70 : 30</option>
+            <option>기타 (상담에서 정함)</option>
+          </select>
+          <p class="hint">지분은 보험료 계산에 필요합니다. 모르시면 그대로 두셔도 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="note" id="ownChangeNote" hidden>
+        🔄 <b>명의변경 차량</b>은 직전 사고 이력과 면탈할증 여부가 보험료에 영향을 줍니다. 다음 단계에서 확인해 주세요.
+      </div>
+    </section>
+
+    <!-- 4 차량 -->
+    <section class="card step" data-step="4" aria-labelledby="h4step" hidden>
+      <span class="step__chip">4단계</span>
+      <h2 id="h4step">견적을 받으실 차량 정보를<br>알려주세요</h2>
+      <p class="step__help">차량 상태부터 골라 주세요. 차량번호를 몰라도 접수할 수 있습니다.</p>
+
+      <div class="group">
+        <p class="q">차량 상태</p>
+        <div class="choices" id="vStatusGroup">
+          <button type="button" class="choice" data-v="owned"><span class="dot" aria-hidden="true"></span><span class="choice__label">지금 타고 있는 차<small class="sub">현재 보유 차량</small></span></button>
+          <button type="button" class="choice" data-v="new"><span class="dot" aria-hidden="true"></span><span class="choice__label">새 차를 살 예정<small class="sub">신차 구매 예정</small></span></button>
+          <button type="button" class="choice" data-v="used"><span class="dot" aria-hidden="true"></span><span class="choice__label">중고차를 살 예정<small class="sub">중고차 구입 예정</small></span></button>
+        </div>
+        <p class="err" id="err-vStatus"></p>
+      </div>
+
+      <div class="subpanel" id="panelPlate" hidden>
+        <div class="field">
+          <label for="vPlate">차량번호 <em id="plateReq">필수</em></label>
+          <input type="text" id="vPlate" name="vPlate" placeholder="예: 123가4567" maxlength="12" aria-describedby="err-vPlate">
+          <p class="hint">차량번호를 모르시면 비워 두고 아래 <b>‘전화로 상담 접수’</b>를 눌러 주세요.</p>
+          <p class="err" id="err-vPlate"></p>
+        </div>
+      </div>
+
+      <div class="subpanel subpanel--sky" id="panelNew" hidden>
+        <div class="field">
+          <label for="vMaker">제조사 <span class="opt">선택</span></label>
+          <input type="text" id="vMaker" name="vMaker" placeholder="예: 현대, 기아, 르노" aria-describedby="err-vMaker">
+        </div>
+        <div class="field">
+          <label for="vModel">차량명 <span class="opt">선택</span></label>
+          <input type="text" id="vModel" name="vModel" placeholder="예: 그랜저, 쏘렌토" aria-describedby="err-vModel">
+        </div>
+        <div class="field">
+          <label for="vYear">연식 <span class="opt">선택</span></label>
+          <input type="text" id="vYear" name="vYear" inputmode="numeric" maxlength="4" placeholder="예: 2027" aria-describedby="err-vYear">
+        </div>
+        <div class="field">
+          <label for="vTrim">세부 모델·트림 <span class="opt">선택</span></label>
+          <input type="text" id="vTrim" name="vTrim" placeholder="예: 2.5 터보 프리미엄" aria-describedby="err-vTrim">
+        </div>
+        <div class="field">
+          <label for="vVin">차대번호 17자리 <span class="opt">선택</span></label>
+          <input type="text" id="vVin" name="vVin" placeholder="차대번호를 알면 더 정확합니다" maxlength="20" aria-describedby="err-vVin">
+        </div>
+        <label class="check-row" for="vUnknown">
+          <input type="checkbox" id="vUnknown">
+          <span>차량 정보를 잘 모르겠어요<small>비워 두셔도 괜찮습니다. 상담할 때 함께 확인합니다.</small></span>
+        </label>
+        <p class="err" id="err-vDetail"></p>
+      </div>
+
+      <button type="button" class="quick-call" id="quickCallBtn">
+        <strong>차량 정보를 몰라도 괜찮아요, 그냥 전화로 상담할게요</strong>
+        <small>연락처만 남겨 주시면 차량 정보는 통화하면서 확인해 드립니다.</small>
+      </button>
+    </section>
+
+    <!-- 5 사고 이력·면탈할증 -->
+    <section class="card step" data-step="5" aria-labelledby="h5step" hidden>
+      <span class="step__chip">5단계</span>
+      <h2 id="h5step">사고 이력과 면탈할증을<br>확인할게요</h2>
+      <p class="step__help">보험료가 달라지는 부분이라 꼭 확인합니다. 잘 모르시면 ‘잘 모르겠음’을 골라 주세요.</p>
+
+      <div class="note" id="accidentNote" hidden>
+        이 차량은 <b>명의변경</b>을 고르셨습니다. 직전 사고와 면탈할증 여부를 꼭 확인해 주세요.
+      </div>
+
+      <div class="group">
+        <p class="q">면탈할증 여부</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">면탈할증은 사고 이력을 피하려고 명의를 바꾼 것으로 보일 때 보험료가 오르는 제도입니다.</p>
+        <div class="choices" id="evasionGroup">
+          <button type="button" class="choice" data-ev="해당 없음"><span class="dot" aria-hidden="true"></span><span class="choice__label">해당 없음<small class="sub">명의변경과 상관없는 경우</small></span></button>
+          <button type="button" class="choice" data-ev="면탈할증 적용"><span class="dot" aria-hidden="true"></span><span class="choice__label">면탈할증 적용<small class="sub">할증이 붙는다고 들었어요</small></span></button>
+          <button type="button" class="choice" data-ev="면탈할증 미적용(예외승인)"><span class="dot" aria-hidden="true"></span><span class="choice__label">면탈할증 미적용(예외승인)<small class="sub">예외로 인정받은 경우</small></span></button>
+          <button type="button" class="choice" data-ev="잘 모르겠음"><span class="dot" aria-hidden="true"></span><span class="choice__label">잘 모르겠음<small class="sub">상담에서 함께 확인해요</small></span></button>
+        </div>
+        <p class="err" id="err-evasion"></p>
+      </div>
+
+      <div class="group">
+        <p class="q">최근 3년간 사고 이력</p>
+        <div class="choices" id="acc3Group">
+          <button type="button" class="choice" data-acc="사고 없음"><span class="dot" aria-hidden="true"></span><span class="choice__label">사고 없음</span></button>
+          <button type="button" class="choice" data-acc="1건"><span class="dot" aria-hidden="true"></span><span class="choice__label">1건</span></button>
+          <button type="button" class="choice" data-acc="2건 이상"><span class="dot" aria-hidden="true"></span><span class="choice__label">2건 이상</span></button>
+          <button type="button" class="choice" data-acc="잘 모르겠음"><span class="dot" aria-hidden="true"></span><span class="choice__label">잘 모르겠음</span></button>
+        </div>
+        <p class="err" id="err-acc3"></p>
+      </div>
+
+      <div class="group">
+        <p class="q">직전사고 유무</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">가장 최근 계약에서 사고가 있었는지 알려 주세요. 명의변경·면탈할증 판단에 꼭 필요합니다.</p>
+        <div class="choices" id="priorGroup">
+          <button type="button" class="choice" data-pr="직전사고 없음"><span class="dot" aria-hidden="true"></span><span class="choice__label">직전사고 없음</span></button>
+          <button type="button" class="choice" data-pr="직전사고 있음"><span class="dot" aria-hidden="true"></span><span class="choice__label">직전사고 있음</span></button>
+          <button type="button" class="choice" data-pr="잘 모르겠음"><span class="dot" aria-hidden="true"></span><span class="choice__label">잘 모르겠음</span></button>
+        </div>
+        <p class="err" id="err-prior"></p>
+      </div>
+
+      <div class="field">
+        <label for="accMemo">사고 내용 메모 <span class="opt">선택</span></label>
+        <textarea id="accMemo" maxlength="300" placeholder="예: 2024년 접촉사고 1건, 물적사고만 처리"></textarea>
+        <p class="hint">적어 주시면 상담할 때 놓치지 않고 확인합니다.</p>
+      </div>
+    </section>
+
+    <!-- 6 보험 시작일 -->
+    <section class="card step" data-step="6" aria-labelledby="h6step" hidden>
+      <span class="step__chip">6단계</span>
+      <h2 id="h6step">보험을 언제부터<br>시작할까요?</h2>
+      <p class="step__help" id="s4help">갱신이면 지금 만기일에 맞추고, 새로 가입이면 원하는 날짜를 골라 주세요.</p>
+
+      <div class="group" id="startChoiceGroup">
+        <p class="q">시작 방법</p>
+        <div class="choices" id="sTypeGroup">
+          <button type="button" class="choice" data-v="renewal"><span class="dot" aria-hidden="true"></span><span class="choice__label">지금 보험 만기일에 맞춰 갱신<small class="sub">만기일은 상담할 때 확인합니다</small></span></button>
+          <button type="button" class="choice" data-v="specific"><span class="dot" aria-hidden="true"></span><span class="choice__label">원하는 날짜부터 시작<small class="sub">날짜를 직접 고릅니다</small></span></button>
+        </div>
+        <p class="err" id="err-sType"></p>
+      </div>
+
+      <div class="field" id="sDateField">
+        <label for="sDate" id="sDateLabel">가입 시작 날짜 <em>필수</em></label>
+        <input type="date" id="sDate" name="sDate" aria-describedby="err-sDate">
+        <p class="err" id="err-sDate"></p>
+      </div>
+    </section>
+
+    <!-- 7 보험회사 -->
+    <section class="card step" data-step="7" aria-labelledby="h7step" hidden>
+      <span class="step__chip">7단계</span>
+      <h2 id="h7step">보험회사는 어떻게<br>정할까요?</h2>
+      <p class="step__help">여러 보험사를 비교해 가장 알맞은 곳을 찾아 드립니다.</p>
+
+      <div class="group">
+        <p class="q">보험회사 선택 방법</p>
+        <div class="choices">
+          <button type="button" class="choice" data-ins="cheapest"><span class="dot" aria-hidden="true"></span><span class="choice__label">가장 저렴한 곳을 추천해 주세요<small class="sub">여러 보험사를 비교해 드립니다</small></span></button>
+          <button type="button" class="choice" data-ins="specific"><span class="dot" aria-hidden="true"></span><span class="choice__label">원하는 보험사가 있어요<small class="sub">희망하는 곳을 적어 주세요</small></span></button>
+        </div>
+        <p class="err" id="err-insPref"></p>
+      </div>
+
+      <div class="field" id="insCompanyField" hidden>
+        <label for="insCompany">원하는 보험회사 <em>필수</em></label>
+        <input type="text" id="insCompany" name="insCompany" placeholder="예: 삼성화재, DB손해보험, 현대해상" aria-describedby="err-insCompany">
+        <p class="err" id="err-insCompany"></p>
+      </div>
+    </section>
+
+    <!-- 8 운전자 범위 -->
+    <section class="card step" data-step="8" aria-labelledby="h8step" hidden>
+      <span class="step__chip">8단계</span>
+      <h2 id="h8step">운전하실 분의 범위를<br>골라 주세요</h2>
+      <p class="step__help">누가 운전하는지에 따라 보험료가 달라집니다. 해당하는 범위를 하나 골라 주세요.</p>
+
+      <div class="group">
+        <p class="group__title"><span class="num">1</span> 혼자 또는 자녀와 운전</p>
+        <div class="choices" id="driverGroup1">
+          <button type="button" class="choice" data-drv="기명피보험자"><span class="dot" aria-hidden="true"></span><span class="choice__label">나만 운전<small class="sub">기명피보험자 1인</small></span></button>
+          <button type="button" class="choice" data-drv="기명피보험자 + 지정1인"><span class="dot" aria-hidden="true"></span><span class="choice__label">나와 지정한 1명<small class="sub">기명피보험자 + 지정 1인</small></span></button>
+          <button type="button" class="choice" data-drv="기명피보험자 + 자녀"><span class="dot" aria-hidden="true"></span><span class="choice__label">나와 자녀<small class="sub">기명피보험자 + 자녀</small></span></button>
+          <button type="button" class="choice" data-drv="자녀한정"><span class="dot" aria-hidden="true"></span><span class="choice__label">자녀만 운전<small class="sub">자녀한정</small></span></button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__title"><span class="num">2</span> 부부가 함께 운전</p>
+        <div class="choices" id="driverGroup2">
+          <button type="button" class="choice" data-drv="부부"><span class="dot" aria-hidden="true"></span><span class="choice__label">부부만 운전<small class="sub">부부한정</small></span></button>
+          <button type="button" class="choice" data-drv="부부 + 지정1인"><span class="dot" aria-hidden="true"></span><span class="choice__label">부부와 지정한 1명<small class="sub">부부 + 지정 1인</small></span></button>
+          <button type="button" class="choice" data-drv="부부 + 자녀"><span class="dot" aria-hidden="true"></span><span class="choice__label">부부와 자녀<small class="sub">부부 + 자녀</small></span></button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__title"><span class="num">3</span> 가족·회사에서 함께 운전</p>
+        <div class="choices" id="driverGroup3">
+          <button type="button" class="choice" data-drv="임직원 한정"><span class="dot" aria-hidden="true"></span><span class="choice__label">회사 임직원만<small class="sub">임직원 한정</small></span></button>
+          <button type="button" class="choice" data-drv="가족(형제자매 제외)"><span class="dot" aria-hidden="true"></span><span class="choice__label">가족 (형제자매 제외)<small class="sub">배우자·부모·자녀 등</small></span></button>
+          <button type="button" class="choice" data-drv="가족(형제자매 포함)"><span class="dot" aria-hidden="true"></span><span class="choice__label">가족 (형제자매 포함)<small class="sub">형제·자매까지 포함</small></span></button>
+          <button type="button" class="choice" data-drv="가족 + 지정1인"><span class="dot" aria-hidden="true"></span><span class="choice__label">가족과 지정한 1명<small class="sub">가족 + 지정 1인</small></span></button>
+          <button type="button" class="choice" data-drv="누구나 운전"><span class="dot" aria-hidden="true"></span><span class="choice__label">누구나 운전<small class="sub">가족 외 다른 사람도 운전</small></span></button>
+        </div>
+        <p class="err" id="err-driver"></p>
+      </div>
+
+      <div class="subpanel subpanel--rose" id="panelSpouse" hidden>
+        <p class="q">배우자 정보</p>
+        <div class="person">
+          <h4>배우자</h4>
+          <div class="field">
+            <label for="spName">성명 <em>필수</em></label>
+            <input type="text" id="spName" placeholder="배우자 이름" aria-describedby="err-spouse">
+          </div>
+          <div class="field">
+            <label for="spBirth">생년월일 6자리 <em>필수</em></label>
+            <input type="text" id="spBirth" inputmode="numeric" maxlength="6" placeholder="예: 750505" aria-describedby="err-spouse">
+          </div>
+        </div>
+        <p class="err" id="err-spouse"></p>
+      </div>
+
+      <div class="subpanel subpanel--lilac" id="panelDesig" hidden>
+        <p class="q">지정 1인 정보</p>
+        <div class="person">
+          <h4>지정 1인</h4>
+          <div class="field">
+            <label for="dgName">성명 <em>필수</em></label>
+            <input type="text" id="dgName" placeholder="지정하실 분 이름" aria-describedby="err-desig">
+          </div>
+          <div class="field">
+            <label for="dgBirth">생년월일 6자리 <em>필수</em></label>
+            <input type="text" id="dgBirth" inputmode="numeric" maxlength="6" placeholder="예: 900303" aria-describedby="err-desig">
+          </div>
+        </div>
+        <p class="err" id="err-desig"></p>
+      </div>
+
+      <div class="subpanel subpanel--sky" id="panelChild" hidden>
+        <p class="q">자녀 정보</p>
+        <div id="childList"></div>
+        <button type="button" class="mini-btn" id="addChildBtn">+ 자녀 추가</button>
+        <p class="err" id="err-child"></p>
+      </div>
+
+      <div class="subpanel subpanel--rose" id="panelYoungest" hidden>
+        <p class="q">가장 어린 운전자 정보</p>
+        <p class="hint" style="margin-top:0;margin-bottom:8px">가족 범위는 가장 어린 운전자의 나이로 보험료를 계산합니다.</p>
+        <div class="person">
+          <h4>가장 어린 운전자</h4>
+          <div class="field">
+            <label for="ygName">성명 <em>필수</em></label>
+            <input type="text" id="ygName" placeholder="이름" aria-describedby="err-youngest">
+          </div>
+          <div class="field">
+            <label for="ygBirth">생년월일 6자리 <em>필수</em></label>
+            <input type="text" id="ygBirth" inputmode="numeric" maxlength="6" placeholder="예: 990909" aria-describedby="err-youngest">
+          </div>
+        </div>
+        <p class="err" id="err-youngest"></p>
+      </div>
+
+      <label class="check-row" for="compareRange">
+        <input type="checkbox" id="compareRange">
+        <span>다른 운전자 범위도 함께 비교하고 싶어요<small>두 가지 조건의 보험료를 같이 확인해 드립니다.</small></span>
+      </label>
+      <div class="field" id="secondRangeField" hidden>
+        <label for="secondRange">두 번째로 비교할 운전자 범위</label>
+        <select id="secondRange">
+          <option value="">골라 주세요</option>
+          <option>기명피보험자</option>
+          <option>기명피보험자 + 지정1인</option>
+          <option>기명피보험자 + 자녀</option>
+          <option>자녀한정</option>
+          <option>부부</option>
+          <option>부부 + 지정1인</option>
+          <option>부부 + 자녀</option>
+          <option>임직원 한정</option>
+          <option>가족(형제자매 제외)</option>
+          <option>가족(형제자매 포함)</option>
+          <option>가족 + 지정1인</option>
+          <option>누구나 운전</option>
+        </select>
+        <p class="err" id="err-second"></p>
+      </div>
+    </section>
+
+    <!-- 9 가입 방식 -->
+    <section class="card step" data-step="9" aria-labelledby="h9step" hidden>
+      <span class="step__chip">9단계</span>
+      <h2 id="h9step">가입 방법을<br>골라 주세요</h2>
+      <p class="step__help">보장 내용을 직접 고르시거나, 플랜 하나로 간단히 정하실 수 있습니다.</p>
+
+      <div class="group">
+        <p class="q">가입 방식</p>
+        <div class="choices">
+          <button type="button" class="choice" data-qm="direct"><span class="dot" aria-hidden="true"></span><span class="choice__label">담보를 직접 하나씩 고를게요<small class="sub">보장 항목을 자세히 선택</small></span></button>
+          <button type="button" class="choice" data-qm="simple"><span class="dot" aria-hidden="true"></span><span class="choice__label">플랜만 간단히 고를게요<small class="sub">실속형·표준형·고급형 중 선택</small></span></button>
+        </div>
+        <p class="err" id="err-quoteMode"></p>
+      </div>
+
+      <div class="subpanel" id="panelPlan" hidden>
+        <p class="q">원하시는 플랜</p>
+        <div class="choices" id="planGroup">
+          <button type="button" class="choice" data-plan="실속형"><span class="dot" aria-hidden="true"></span><span class="choice__label">실속형<small class="sub">꼭 필요한 보장 중심</small></span></button>
+          <button type="button" class="choice" data-plan="표준형"><span class="dot" aria-hidden="true"></span><span class="choice__label">표준형<small class="sub">일반적인 보장 수준</small></span></button>
+          <button type="button" class="choice" data-plan="고급형"><span class="dot" aria-hidden="true"></span><span class="choice__label">고급형<small class="sub">보장을 넉넉하게</small></span></button>
+        </div>
+        <p class="err" id="err-simplePlan"></p>
+      </div>
+    </section>
+
+    <!-- 10 가입담보 -->
+    <section class="card step" data-step="10" aria-labelledby="h10step" hidden>
+      <span class="step__chip">10단계</span>
+      <h2 id="h10step">보장 조건을<br>차례대로 골라 주세요</h2>
+      <p class="step__help">아래 두 가지는 법으로 정해져 있어 자동으로 가입됩니다.</p>
+
+      <div class="fixed-cover"><span>대인배상 1</span><strong>자동차손해배상 보장법 한도 · 의무가입</strong></div>
+      <div class="fixed-cover"><span>대인배상 2</span><strong>무한</strong></div>
+
+      <div class="group">
+        <p class="q">대물배상 한도</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">다른 차나 시설물에 입힌 손해를 보상하는 한도입니다.</p>
+        <div class="choices choices--grid" id="propGroup">
+          <button type="button" class="choice" data-val="2억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">2억원</span></button>
+          <button type="button" class="choice" data-val="3억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">3억원</span></button>
+          <button type="button" class="choice" data-val="5억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">5억원</span></button>
+          <button type="button" class="choice" data-val="10억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">10억원</span></button>
+          <button type="button" class="choice" data-val="20억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">20억원</span></button>
+        </div>
+        <p class="err" id="err-prop"></p>
+      </div>
+
+      <div class="group" id="injuryTypeGroup" hidden>
+        <p class="q">운전자·탑승자 보장</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">내 차에 탄 사람이 다쳤을 때 받는 보장입니다.</p>
+        <div class="choices">
+          <button type="button" class="choice" data-it="self"><span class="dot" aria-hidden="true"></span><span class="choice__label">자기신체사고<small class="sub">정해진 금액만큼 보장</small></span></button>
+          <button type="button" class="choice" data-it="auto"><span class="dot" aria-hidden="true"></span><span class="choice__label">자동차상해<small class="sub">치료비를 넉넉하게 보장</small></span></button>
+        </div>
+        <p class="err" id="err-injuryType"></p>
+      </div>
+
+      <div class="subpanel" id="panelSelf" hidden>
+        <div class="field">
+          <label for="selfAmount">자기신체사고 가입금액 <em>필수</em></label>
+          <select id="selfAmount" aria-describedby="err-selfAmount">
+            <option value="">골라 주세요</option>
+            <option>3천만원</option>
+            <option>5천만원</option>
+            <option>1억원</option>
+            <option>기타 (상담에서 정함)</option>
+          </select>
+          <p class="err" id="err-selfAmount"></p>
+        </div>
+      </div>
+
+      <div class="subpanel" id="panelAuto" hidden>
+        <div class="field">
+          <label for="deathLimit">사망·후유장해 한도 <em>필수</em></label>
+          <select id="deathLimit" aria-describedby="err-deathLimit">
+            <option value="">골라 주세요</option>
+            <option>1억원</option>
+            <option>2억원</option>
+            <option>3억원</option>
+            <option>5억원</option>
+          </select>
+          <p class="err" id="err-deathLimit"></p>
+        </div>
+        <div class="field">
+          <label for="injuryLimit">부상 한도 <em>필수</em></label>
+          <select id="injuryLimit" aria-describedby="err-injuryLimit">
+            <option value="">골라 주세요</option>
+            <option>1천만원</option>
+            <option>2천만원</option>
+            <option>3천만원</option>
+            <option>5천만원</option>
+          </select>
+          <p class="err" id="err-injuryLimit"></p>
+        </div>
+      </div>
+
+      <div class="group" id="uninsuredGroup" hidden>
+        <p class="q">무보험자동차상해</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">무보험 차나 뺑소니 차에 다쳤을 때 내 보험으로 보상받는 담보입니다.</p>
+        <div class="choices choices--grid" id="uninsuredChoices">
+          <button type="button" class="choice" data-val="1억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">1억원</span></button>
+          <button type="button" class="choice" data-val="2억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">2억원</span></button>
+          <button type="button" class="choice" data-val="5억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">5억원</span></button>
+          <button type="button" class="choice" data-val="10억원"><span class="dot" aria-hidden="true"></span><span class="choice__label">10억원</span></button>
+          <button type="button" class="choice" data-val="미가입"><span class="dot" aria-hidden="true"></span><span class="choice__label">미가입</span></button>
+        </div>
+        <p class="err" id="err-uninsured"></p>
+      </div>
+    </section>
+
+    <!-- 11 자차·긴급출동·특약 -->
+    <section class="card step" data-step="11" aria-labelledby="h11step" hidden>
+      <span class="step__chip">11단계</span>
+      <h2 id="h11step">마지막으로 자차와<br>할인 특약을 골라 주세요</h2>
+      <p class="step__help">내 차 수리 보장과 긴급출동 서비스, 받고 싶은 할인을 확인해 주세요.</p>
+
+      <div class="group">
+        <p class="q">자기차량손해(자차)</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">내 차가 다쳤을 때 수리비를 보상받는 담보입니다.</p>
+        <div class="choices" id="ownDamageGroup">
+          <button type="button" class="choice" data-val="가입"><span class="dot" aria-hidden="true"></span><span class="choice__label">가입할게요</span></button>
+          <button type="button" class="choice" data-val="미가입"><span class="dot" aria-hidden="true"></span><span class="choice__label">가입하지 않을게요</span></button>
+        </div>
+        <p class="err" id="err-ownDamage"></p>
+      </div>
+
+      <div class="group">
+        <p class="q">긴급출동 서비스</p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">세부 서비스와 출동 가능 횟수는 보험사마다 다를 수 있습니다.</p>
+        <div class="choices" id="roadsideGroup">
+          <button type="button" class="choice" data-val="표준형"><span class="dot" aria-hidden="true"></span><span class="choice__label">표준형<small class="sub">기본 서비스</small></span></button>
+          <button type="button" class="choice" data-val="고급형"><span class="dot" aria-hidden="true"></span><span class="choice__label">고급형<small class="sub">서비스를 더 넓게</small></span></button>
+        </div>
+        <p class="err" id="err-roadside"></p>
+      </div>
+
+      <div class="group">
+        <p class="q">받고 싶은 할인 특약 <span class="opt" style="font-weight:700;font-size:13px;color:var(--muted)">여러 개 선택 가능</span></p>
+        <p class="hint" style="margin-top:0;margin-bottom:9px">해당되는 항목을 모두 골라 주세요. 없으면 ‘해당 없음’을 골라 주세요.</p>
+        <div class="choices" id="discountGroup">
+          <button type="button" class="choice" data-disc="주행거리 할인"><span class="dot" aria-hidden="true"></span><span class="choice__label">주행거리 할인<small class="sub">연간 주행거리가 짧으면 할인</small></span></button>
+          <button type="button" class="choice" data-disc="블랙박스 할인"><span class="dot" aria-hidden="true"></span><span class="choice__label">블랙박스 할인<small class="sub">블랙박스를 장착한 차</small></span></button>
+          <button type="button" class="choice" data-disc="자녀 할인"><span class="dot" aria-hidden="true"></span><span class="choice__label">자녀 할인<small class="sub">자녀가 있는 경우</small></span></button>
+          <button type="button" class="choice" data-disc="커넥티드카 할인"><span class="dot" aria-hidden="true"></span><span class="choice__label">커넥티드카 할인<small class="sub">통신형 차량 서비스 가입 차</small></span></button>
+          <button type="button" class="choice" data-disc="해당 없음"><span class="dot" aria-hidden="true"></span><span class="choice__label">해당 없음</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 연락처·확인 -->
+    <section class="card step" data-step="12" aria-labelledby="h12step" hidden>
+      <span class="step__chip">12단계</span>
+      <h2 id="h12step">연락처를 남겨 주시면<br>바로 확인해 드려요</h2>
+      <p class="step__help" id="step10help">거의 다 되었습니다. 입력하신 내용을 마지막으로 확인해 주세요.</p>
+
+      <p class="err" id="err-quicknote" style="display:none"></p>
+
+      <div class="field">
+        <label for="phone">휴대폰 번호 <em>필수</em></label>
+        <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" aria-describedby="err-phone">
+        <p class="hint">상담을 위해 연락드릴 번호입니다. 숫자만 적으셔도 됩니다.</p>
+        <p class="err" id="err-phone"></p>
+      </div>
+
+      <div class="review" id="review" aria-label="입력 내용 확인"></div>
+
+      <div class="consent-box">
+        <p class="consent-box__title">개인정보 수집·이용 안내</p>
+        <dl>
+          <dt>수집하는 곳</dt><dd>한국보험금융 신후선 팀장</dd>
+          <dt>이용 목적</dt><dd>자동차보험 비교견적 산출 및 상담 안내</dd>
+          <dt>수집 항목</dt><dd>입력하신 계약자·피보험자·운전자 정보, 차량 정보, 연락처</dd>
+          <dt>보유 기간</dt><dd>상담 완료 시까지 (법령에서 정한 경우 해당 기간)</dd>
+          <dt>거부 권리</dt><dd>동의를 거부하실 수 있습니다. 다만 이 경우 비교견적 접수가 어렵습니다.</dd>
+        </dl>
+        <label class="check-row" for="consent" style="margin-top:14px">
+          <input type="checkbox" id="consent">
+          <span>위 내용을 확인했고, 개인정보 수집·이용에 동의합니다 <em style="font-style:normal;color:#C0392B;font-size:12.5px">필수</em></span>
+        </label>
+        <p class="err" id="err-consent"></p>
+      </div>
+
+      <div class="nav nav--two">
+        <button type="button" class="btn btn--ghost" id="prevFromFinal">이전</button>
+        <button type="submit" class="btn btn--primary" id="submitBtn">견적 요청 보내기</button>
+      </div>
+      <p class="nav__note">보내기 전에 위 내용을 한 번만 확인해 주세요.</p>
+      <p class="tel-line">급하시면 <a href="tel:01057657410">010-5765-7410</a>으로 바로 전화 주셔도 됩니다.</p>
+    </section>
+
+  </form>
+
+  <!-- 완료 화면 -->
+  <section class="card" id="doneScreen" hidden>
+    <div class="done">
+      <div class="done__mark" aria-hidden="true">📨</div>
+      <h2 id="doneTitle">견적 요청이<br>접수되었습니다</h2>
+      <p id="doneMsg">보내주신 내용을 확인한 뒤, 접수 순서대로 전화드립니다.</p>
+      <div class="done__warn" id="doneWarn" hidden>
+        자동 접수가 되지 않았습니다. 아래 <b>‘접수 내용 복사’</b> 또는 <b>‘문자로 보내기’</b>로 보내주시면 바로 확인하겠습니다.
+      </div>
+      <div class="done__box">
+        <h3>보내신 내용</h3>
+        <pre id="doneText"></pre>
+      </div>
+      <div class="nav nav--two">
+        <button type="button" class="btn btn--ghost" id="copyAllBtn">접수 내용 복사</button>
+        <a class="btn btn--primary" id="smsBtn" href="sms:01057657410">문자로 보내기</a>
+      </div>
+      <div class="nav">
+        <a class="btn btn--ghost" href="tel:01057657410">전화로 바로 상담하기</a>
+      </div>
+      <p class="nav__note"><button type="button" id="restartBtn" style="border:0;background:none;color:var(--muted);font-size:13.5px;text-decoration:underline;cursor:pointer;font-weight:700">처음으로 돌아가기</button></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p class="site-foot__name">한국보험금융 · 신후선 팀장 <em>매일그대와🪷</em></p>
+  <p>010-5765-7410 · 자동차보험 비교견적 상담</p>
+  <div class="site-foot__links">
+    <a href="https://a01057657410-lgtm.github.io/home/" target="_blank" rel="noopener">소개 페이지</a>
+    <a href="https://a01057657410-lgtm.github.io/card/" target="_blank" rel="noopener">모바일 명함</a>
+    <a href="https://a01057657410-lgtm.github.io/saju/" target="_blank" rel="noopener">꽃길 생활 만능 쉼터</a>
+  </div>
+  <p class="site-foot__note">
+    보험료는 보험사와 차량·운전자 조건에 따라 달라지며, 비교 결과는 상담을 통해 안내드립니다.
+    이 페이지는 보험 상품을 권유하는 곳이 아니라 상담 접수를 받는 창구입니다.
+    입력하신 정보는 비교견적 상담 목적으로만 사용합니다.
+  </p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var TITLES = ["계약자 정보","피보험자 정보","계약 관계·명의","차량 정보","사고 이력·면탈할증","보험 시작일","보험회사 선택","운전자 범위","가입 방식 선택","가입담보","자차 및 긴급출동","연락처 및 확인"];
+  var TOTAL = 12;
+
+  var state = {
+    step: 1,
+    vehicle: "",
+    startType: "",
+    insurer: "",
+    driver: "",
+    quoteMode: "",
+    simplePlan: "",
+    injuryType: "",
+    ownDamage: "",
+    roadside: "",
+    prop: "",
+    uninsured: "",
+    discounts: [],
+    compare: false,
+    quickCall: false,
+    done: false,
+    rel: {holder:"본인", insured:"계약자와 동일", owner:"계약자와 동일", benef:"계약자와 동일", coOwner:""},
+    ownership: "",
+    evasion: "",
+    acc3: "",
+    prior: ""
+  };
+
+  /* ---------- helpers ---------- */
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("is-on"); }, 2200);
+  }
+  function digits(v, max){ return String(v||"").replace(/\D/g,"").slice(0, max||20); }
+  function birthText(v){
+    var d = digits(v,6);
+    if(d.length !== 6) return "";
+    var yy = parseInt(d.slice(0,2),10), mm = parseInt(d.slice(2,4),10), dd = parseInt(d.slice(4,6),10);
+    if(mm < 1 || mm > 12 || dd < 1 || dd > 31) return "생년월일을 다시 확인해 주세요";
+    var thisYY = new Date().getFullYear() % 100;
+    var year = yy <= thisYY ? 1900 + yy : 1900 + yy; // 2자리 연도는 1900년대로 표기
+    return year + "년 " + mm + "월 " + dd + "일생으로 접수됩니다";
+  }
+  function birthValid(v){
+    var d = digits(v,6);
+    if(d.length !== 6) return false;
+    var mm = parseInt(d.slice(2,4),10), dd = parseInt(d.slice(4,6),10);
+    var yy = parseInt(d.slice(0,2),10);
+    var year = yy <= (new Date().getFullYear()%100) ? 1900+yy : 1900+yy;
+    var dt = new Date(year, mm-1, dd);
+    return mm >= 1 && mm <= 12 && dd >= 1 && dt.getDate() === dd;
+  }
+  function phoneText(v){
+    var d = digits(v,11);
+    if(d.length < 4) return d;
+    if(d.length < 8) return d.slice(0,3) + "-" + d.slice(3);
+    if(d.length < 11) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+  }
+  function phoneValid(v){
+    var d = digits(v,11);
+    return /^01[016789]\d{7,8}$/.test(d);
+  }
+  function setErr(id, msg){
+    var el = $("#err-" + id);
+    if(!el) return;
+    el.textContent = msg || "";
+    var field = el.previousElementSibling;
+    var input = null;
+    if(field && (field.tagName === "INPUT" || field.tagName === "SELECT")) input = field;
+    else if(field && field.querySelector) input = field.querySelector("input,select");
+    if(input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+  function clearErrs(scope){
+    $$(".err", scope||document).forEach(function(e){ e.textContent = ""; });
+    $$("[aria-invalid]", scope||document).forEach(function(e){ e.setAttribute("aria-invalid","false"); });
+  }
+  function firstErrorIn(sel){
+    var el = $(sel + " .err:not(:empty)");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    return !!el;
+  }
+
+  /* ---------- step navigation ---------- */
+  function showStep(n, opts){
+    opts = opts || {};
+    state.step = n;
+    $$(".step").forEach(function(s){ s.hidden = Number(s.dataset.step) !== n; });
+    $("#hero").hidden = n !== 1;
+    $("#doneScreen").hidden = true;
+    $("#quoteForm").hidden = false;
+    $$("#progress, .site-foot").forEach(function(el){ el.hidden = false; });
+    $("#progNow").textContent = n;
+    $("#progTitle").textContent = TITLES[n-1];
+    $("#progFill").style.width = (n/TOTAL*100) + "%";
+    $("#progBar").setAttribute("aria-valuenow", String(n));
+    document.title = n + "단계 · " + TITLES[n-1] + " | 자동차보험 비교견적";
+    if(!opts.keepScroll){
+      var headerH = document.querySelector(".topbar").offsetHeight;
+      var top = $("#progress").getBoundingClientRect().top + window.pageYOffset - headerH - 8;
+      window.scrollTo({top: Math.max(0, top), behavior: opts.instant ? "auto" : "smooth"});
+    }
+    if(n === 12) buildReview();
+    saveDraft();
+  }
+  function prevTarget(){
+    if(state.step === 12 && state.quickCall) return 4;
+    return state.step - 1;
+  }
+  function goNext(){
+    var n = state.step;
+    if(!validateStep(n)) return;
+    if(n === 4 && state.quickCall){ showStep(12); return; }
+    if(n < TOTAL) showStep(n + 1);
+  }
+
+  /* ---------- step 1/2 birth preview ---------- */
+  function bindBirth(inputId, previewId){
+    var input = $("#" + inputId), prev = $("#" + previewId);
+    input.addEventListener("input", function(){
+      var d = digits(input.value, 6);
+      input.value = d;
+      prev.textContent = d.length === 6 ? birthText(d) : "";
+      setErr(inputId, "");
+    });
+  }
+  bindBirth("cBirth","prev-cBirth");
+  bindBirth("iBirth","prev-iBirth");
+
+  $("#cName").addEventListener("input", function(){
+    if($("#sameAsContractor").checked){ syncInsured(); }
+    setErr("cName","");
+  });
+
+  function syncInsured(){
+    $("#iName").value = $("#cName").value;
+    $("#iBirth").value = $("#cBirth").value;
+    $("#prev-iBirth").textContent = $("#cBirth").value.length === 6 ? birthText($("#cBirth").value) : "";
+  }
+  $("#sameAsContractor").addEventListener("change", function(){
+    var same = this.checked;
+    $("#iName").disabled = same;
+    $("#iBirth").disabled = same;
+    if(same){ syncInsured(); setErr("iName",""); setErr("iBirth",""); }
+  });
+
+  /* ---------- step 3 vehicle ---------- */
+  function paintChoice(groupSel, attr, value){
+    $$(groupSel + " .choice").forEach(function(b){
+      b.classList.toggle("is-on", b.dataset[attr] === value);
+      b.setAttribute("aria-pressed", b.dataset[attr] === value ? "true" : "false");
+    });
+  }
+  $$("#vStatusGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.vehicle = btn.dataset.v;
+      paintChoice("#vStatusGroup","v",state.vehicle);
+      setErr("vStatus","");
+      $("#panelPlate").hidden = state.vehicle === "new";
+      $("#panelNew").hidden = state.vehicle !== "new";
+      $("#plateReq").textContent = state.vehicle === "owned" ? "필수" : "선택";
+      // step 4 문구
+      if(state.vehicle === "owned"){
+        $("#sTypeGroup").parentElement.hidden = false;
+        $("#s4help").textContent = "갱신이면 지금 만기일에 맞추고, 새로 가입이면 원하는 날짜를 골라 주세요.";
+        $("#sDateLabel").textContent = "가입 시작 날짜";
+      } else {
+        $("#sTypeGroup").parentElement.hidden = true;
+        $("#s4help").textContent = "차를 받으실 날짜를 알려주세요. 그 날짜에 맞춰 보험을 안내드립니다.";
+        $("#sDateLabel").textContent = "차량 구입 예정일";
+      }
+      updateStartDateVisibility();
+    });
+  });
+  $("#vPlate").addEventListener("input", function(){ setErr("vPlate",""); });
+  $("#vUnknown").addEventListener("change", function(){
+    var on = this.checked;
+    ["vMaker","vModel","vYear","vTrim","vVin"].forEach(function(id){ $("#"+id).disabled = on; });
+    setErr("vDetail","");
+  });
+  $("#quickCallBtn").addEventListener("click", function(){
+    state.quickCall = true;
+    state.vehicle = state.vehicle || "unknown";
+    toast("연락처만 남겨 주시면 전화로 안내해 드립니다");
+    showStep(12);
+  });
+
+  /* ---------- step 3 계약 관계 · 명의 ---------- */
+  $$(".chips[data-chipgroup]").forEach(function(group){
+    var key = group.dataset.chipgroup;
+    group.addEventListener("click", function(e){
+      var btn = e.target.closest(".chip");
+      if(!btn) return;
+      $$(".chip", group).forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      state.rel[key] = btn.dataset.v;
+      if(key === "coOwner") setErr("coOwner","");
+    });
+  });
+  $$("#ownFormGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.ownership = btn.dataset.own;
+      paintChoice("#ownFormGroup","own",state.ownership);
+      $("#panelCoOwner").hidden = state.ownership !== "공동명의";
+      $("#ownChangeNote").hidden = state.ownership !== "명의변경";
+      $("#accidentNote").hidden = state.ownership !== "명의변경";
+      setErr("ownForm","");
+    });
+  });
+
+  /* ---------- step 5 사고 이력 · 면탈할증 ---------- */
+  $$("#evasionGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.evasion = btn.dataset.ev;
+      paintChoice("#evasionGroup","ev",state.evasion);
+      setErr("evasion","");
+    });
+  });
+  $$("#acc3Group .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.acc3 = btn.dataset.acc;
+      paintChoice("#acc3Group","acc",state.acc3);
+      setErr("acc3","");
+    });
+  });
+  $$("#priorGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.prior = btn.dataset.pr;
+      paintChoice("#priorGroup","pr",state.prior);
+      setErr("prior","");
+    });
+  });
+
+  /* ---------- step 6 start ---------- */
+  $$("#sTypeGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.startType = btn.dataset.v;
+      paintChoice("#sTypeGroup","v",state.startType);
+      $("#sDateField").hidden = state.startType !== "specific";
+      setErr("sType","");
+      setErr("sDate","");
+    });
+  });
+  $("#sDate").addEventListener("change", function(){ setErr("sDate",""); });
+  function updateStartDateVisibility(){
+    if(state.vehicle === "new" || state.vehicle === "used"){
+      $("#sDateField").hidden = false;
+      $("#sDate").min = todayStr(1);
+    } else {
+      $("#sDateField").hidden = state.startType !== "specific";
+    }
+  }
+  function todayStr(offset){
+    var d = new Date();
+    d.setDate(d.getDate() + (offset||0));
+    return d.toISOString().slice(0,10);
+  }
+
+  /* ---------- step 5 insurer ---------- */
+  $$("[data-ins]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.insurer = btn.dataset.ins;
+      $$("[data-ins]").forEach(function(b){ b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true":"false"); });
+      $("#insCompanyField").hidden = state.insurer !== "specific";
+      setErr("insPref","");
+    });
+  });
+  $("#insCompany").addEventListener("input", function(){ setErr("insCompany",""); });
+
+  /* ---------- step 6 driver ---------- */
+  var allDrv = $$("[data-drv]");
+  allDrv.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.driver = btn.dataset.drv;
+      allDrv.forEach(function(b){ b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true":"false"); });
+      setErr("driver","");
+      var d = state.driver;
+      $("#panelSpouse").hidden = d.indexOf("부부") !== 0;
+      $("#panelDesig").hidden = d.indexOf("지정1인") < 0;
+      $("#panelChild").hidden = d.indexOf("자녀") < 0;
+      $("#panelYoungest").hidden = d.indexOf("가족") !== 0;
+      if(d.indexOf("자녀") >= 0 && !$("#childList").children.length){ addChild(); }
+    });
+  });
+  function personBlock(prefix, label){
+    var wrap = document.createElement("div");
+    wrap.className = "person child-block";
+    wrap.innerHTML = '<h4>' + label + ' <span style="display:none">자녀</span></h4>' +
+      '<div class="field"><label for="' + prefix + 'Name">성명 <em>필수</em></label>' +
+      '<input type="text" id="' + prefix + 'Name" placeholder="자녀 이름" aria-describedby="err-child"></div>' +
+      '<div class="field"><label for="' + prefix + 'Birth">생년월일 6자리 <em>필수</em></label>' +
+      '<input type="text" id="' + prefix + 'Birth" inputmode="numeric" maxlength="6" placeholder="예: 050505" aria-describedby="err-child"></div>' +
+      '<button type="button" class="mini-btn mini-btn--del">삭제</button>';
+    var del = wrap.querySelector(".mini-btn--del");
+    del.addEventListener("click", function(){
+      if($$("#childList .child-block").length <= 1){ toast("자녀 정보는 한 명 이상 필요합니다"); return; }
+      wrap.remove(); renumberChildren();
+    });
+    wrap.querySelector("input").addEventListener("input", function(){ setErr("child",""); });
+    wrap.querySelectorAll("input")[1].addEventListener("input", function(){ setErr("child",""); });
+    return wrap;
+  }
+  function addChild(){
+    var n = $$("#childList .child-block").length + 1;
+    if(n > 5){ toast("자녀는 5명까지 적을 수 있습니다"); return; }
+    var block = personBlock("child" + n, "자녀 " + n);
+    $("#childList").appendChild(block);
+    renumberChildren();
+  }
+  function renumberChildren(){
+    $$("#childList .child-block").forEach(function(b, i){
+      b.querySelector("h4").textContent = "자녀 " + (i+1);
+      var ins = b.querySelectorAll("input");
+      ins[0].dataset.idx = i; ins[1].dataset.idx = i;
+    });
+  }
+  $("#addChildBtn").addEventListener("click", addChild);
+  $("#compareRange").addEventListener("change", function(){
+    state.compare = this.checked;
+    $("#secondRangeField").hidden = !this.checked;
+    if(!this.checked) setErr("second","");
+  });
+
+  /* ---------- step 7 quote mode ---------- */
+  $$("[data-qm]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.quoteMode = btn.dataset.qm;
+      $$("[data-qm]").forEach(function(b){ b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true":"false"); });
+      $("#panelPlan").hidden = state.quoteMode !== "simple";
+      setErr("quoteMode","");
+    });
+  });
+  $$("[data-plan]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.simplePlan = btn.dataset.plan;
+      $$("[data-plan]").forEach(function(b){ b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true":"false"); });
+      setErr("simplePlan","");
+    });
+  });
+
+  /* ---------- step 8 coverage ---------- */
+  $$("#propGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.prop = btn.dataset.val;
+      paintChoice("#propGroup","val",state.prop);
+      $("#injuryTypeGroup").hidden = false;
+      setErr("prop","");
+    });
+  });
+  $$("[data-it]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.injuryType = btn.dataset.it;
+      $$("[data-it]").forEach(function(b){ b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true":"false"); });
+      $("#panelSelf").hidden = state.injuryType !== "self";
+      $("#panelAuto").hidden = state.injuryType !== "auto";
+      $("#uninsuredGroup").hidden = false;
+      setErr("injuryType","");
+    });
+  });
+  $$("#uninsuredChoices .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.uninsured = btn.dataset.val;
+      paintChoice("#uninsuredChoices","val",state.uninsured);
+      setErr("uninsured","");
+    });
+  });
+  $("#selfAmount").addEventListener("change", function(){ setErr("selfAmount",""); });
+  $("#deathLimit").addEventListener("change", function(){ setErr("deathLimit",""); });
+  $("#injuryLimit").addEventListener("change", function(){ setErr("injuryLimit",""); });
+
+  /* ---------- step 9 own damage / roadside / discounts ---------- */
+  $$("#ownDamageGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.ownDamage = btn.dataset.val;
+      paintChoice("#ownDamageGroup","val",state.ownDamage);
+      setErr("ownDamage","");
+    });
+  });
+  $$("#roadsideGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.roadside = btn.dataset.val;
+      paintChoice("#roadsideGroup","val",state.roadside);
+      setErr("roadside","");
+    });
+  });
+  $$("#discountGroup .choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.dataset.disc;
+      if(v === "해당 없음"){
+        state.discounts = state.discounts.indexOf("해당 없음") >= 0 ? [] : ["해당 없음"];
+      } else {
+        state.discounts = state.discounts.filter(function(x){ return x !== "해당 없음"; });
+        var i = state.discounts.indexOf(v);
+        if(i >= 0) state.discounts.splice(i,1); else state.discounts.push(v);
+      }
+      $$("#discountGroup .choice").forEach(function(b){
+        var on = state.discounts.indexOf(b.dataset.disc) >= 0;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true":"false");
+      });
+    });
+  });
+
+  /* ---------- step 10 ---------- */
+  $("#phone").addEventListener("input", function(){
+    var pos = this.selectionStart;
+    this.value = phoneText(this.value);
+    setErr("phone","");
+  });
+  $("#consent").addEventListener("change", function(){ if(this.checked) setErr("consent",""); });
+
+  /* ---------- validation ---------- */
+  function validateStep(n){
+    clearErrs($('.step[data-step="' + n + '"]'));
+    var ok = true;
+    var need = function(cond, id, msg){ if(!cond){ setErr(id, msg); ok = false; } };
+
+    if(n === 1){
+      need($("#cName").value.trim().length >= 2, "cName", "계약자 성명을 적어 주세요");
+      var cb = digits($("#cBirth").value,6);
+      need(cb.length === 6, "cBirth", "생년월일을 숫자 6자리로 적어 주세요");
+      if(cb.length === 6) need(birthValid(cb), "cBirth", "생년월일을 다시 확인해 주세요 (예: 720211)");
+    }
+    if(n === 2){
+      if(!$("#sameAsContractor").checked){
+        need($("#iName").value.trim().length >= 2, "iName", "피보험자 성명을 적어 주세요");
+        var ib = digits($("#iBirth").value,6);
+        need(ib.length === 6, "iBirth", "생년월일을 숫자 6자리로 적어 주세요");
+        if(ib.length === 6) need(birthValid(ib), "iBirth", "생년월일을 다시 확인해 주세요 (예: 750505)");
+      }
+    }
+    if(n === 3){
+      need(!!state.ownership, "ownForm", "명의 형태를 골라 주세요");
+      if(state.ownership === "공동명의") need(!!state.rel.coOwner, "coOwner", "공동명의자 관계를 골라 주세요");
+    }
+    if(n === 4){
+      need(!!state.vehicle, "vStatus", "차량 상태를 골라 주세요");
+      if(state.vehicle === "owned"){
+        need($("#vPlate").value.trim().length >= 4, "vPlate", "차량번호를 적어 주세요 (모르시면 ‘전화로 상담’을 눌러 주세요)");
+      }
+      if(state.vehicle === "new" && !$("#vUnknown").checked){
+        var any = ["vMaker","vModel","vYear","vTrim","vVin"].some(function(id){ return $("#"+id).value.trim(); });
+        need(any, "vDetail", "차량 정보를 한 가지라도 적어 주시거나, ‘차량 정보를 잘 모르겠어요’를 체크해 주세요");
+      }
+    }
+    if(n === 5){
+      need(!!state.evasion, "evasion", "면탈할증 여부를 골라 주세요");
+      need(!!state.acc3, "acc3", "최근 3년간 사고 이력을 골라 주세요");
+      need(!!state.prior, "prior", "직전사고 유무를 골라 주세요");
+    }
+    if(n === 6){
+      var purchase = state.vehicle === "new" || state.vehicle === "used";
+      if(purchase){
+        need(!!$("#sDate").value, "sDate", "차량 구입 예정일을 골라 주세요");
+      } else {
+        need(!!state.startType, "sType", "보험 시작 방법을 골라 주세요");
+        if(state.startType === "specific") need(!!$("#sDate").value, "sDate", "가입 시작 날짜를 골라 주세요");
+      }
+    }
+    if(n === 7){
+      need(!!state.insurer, "insPref", "보험회사 선택 방법을 골라 주세요");
+      if(state.insurer === "specific") need($("#insCompany").value.trim().length >= 1, "insCompany", "원하시는 보험회사 이름을 적어 주세요");
+    }
+    if(n === 8){
+      need(!!state.driver, "driver", "운전자 범위를 골라 주세요");
+      var d = state.driver;
+      if(d.indexOf("부부") === 0){
+        need($("#spName").value.trim().length >= 1 && birthValid($("#spBirth").value), "spouse", "배우자 성명과 생년월일 6자리를 적어 주세요");
+      }
+      if(d.indexOf("지정1인") >= 0){
+        need($("#dgName").value.trim().length >= 1 && birthValid($("#dgBirth").value), "desig", "지정 1인의 성명과 생년월일 6자리를 적어 주세요");
+      }
+      if(d.indexOf("자녀") >= 0){
+        var childOk = $$("#childList .child-block").every(function(b){
+          var ins = b.querySelectorAll("input");
+          return ins[0].value.trim().length >= 1 && birthValid(ins[1].value);
+        });
+        need(childOk, "child", "자녀의 성명과 생년월일 6자리를 적어 주세요");
+      }
+      if(d.indexOf("가족") === 0){
+        need($("#ygName").value.trim().length >= 1 && birthValid($("#ygBirth").value), "youngest", "가장 어린 운전자의 성명과 생년월일 6자리를 적어 주세요");
+      }
+      if(state.compare) need(!!$("#secondRange").value, "second", "두 번째로 비교할 운전자 범위를 골라 주세요");
+    }
+    if(n === 9){
+      need(!!state.quoteMode, "quoteMode", "가입 방법을 골라 주세요");
+      if(state.quoteMode === "simple") need(!!state.simplePlan, "simplePlan", "원하시는 플랜을 골라 주세요");
+    }
+    if(n === 10){
+      need(!!state.prop, "prop", "대물배상 한도를 골라 주세요");
+      if(state.quoteMode === "direct"){
+        need(!!state.injuryType, "injuryType", "운전자·탑승자 보장을 골라 주세요");
+        if(state.injuryType === "self") need(!!$("#selfAmount").value, "selfAmount", "가입금액을 골라 주세요");
+        if(state.injuryType === "auto"){
+          need(!!$("#deathLimit").value, "deathLimit", "사망·후유장해 한도를 골라 주세요");
+          need(!!$("#injuryLimit").value, "injuryLimit", "부상 한도를 골라 주세요");
+        }
+        need(!!state.uninsured, "uninsured", "무보험자동차상해 가입금액을 골라 주세요");
+      }
+    }
+    if(n === 11){
+      need(!!state.ownDamage, "ownDamage", "자기차량손해 가입 여부를 골라 주세요");
+      need(!!state.roadside, "roadside", "긴급출동 서비스를 골라 주세요");
+    }
+    if(n === 12){
+      need(phoneValid($("#phone").value), "phone", "연락 가능한 휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)");
+      need($("#consent").checked, "consent", "개인정보 수집·이용에 동의해 주세요");
+    }
+    if(!ok){
+      var box = $('.step[data-step="' + n + '"]');
+      var err = box.querySelector(".err:not(:empty)");
+      if(err) setTimeout(function(){ err.scrollIntoView({behavior:"smooth", block:"center"}); }, 30);
+    }
+    return ok;
+  }
+
+  /* ---------- summary ---------- */
+  function fmtBirth(v){ var d = digits(v,6); if(d.length !== 6) return d || "-"; return d.slice(0,2) + "." + d.slice(2,4) + "." + d.slice(4,6); }
+  function personText(name, birth){ return (name||"-") + " (" + fmtBirth(birth) + ")"; }
+  function driverDetail(){
+    var parts = [];
+    if(state.driver.indexOf("부부") === 0) parts.push("배우자 " + personText($("#spName").value, $("#spBirth").value));
+    if(state.driver.indexOf("지정1인") >= 0) parts.push("지정1인 " + personText($("#dgName").value, $("#dgBirth").value));
+    if(state.driver.indexOf("자녀") >= 0){
+      parts.push("자녀 " + $$("#childList .child-block").map(function(b){
+        var ins = b.querySelectorAll("input");
+        return personText(ins[0].value, ins[1].value);
+      }).join(", "));
+    }
+    if(state.driver.indexOf("가족") === 0) parts.push("가장 어린 운전자 " + personText($("#ygName").value, $("#ygBirth").value));
+    return parts.join(" / ");
+  }
+  function vehicleText(){
+    if(state.quickCall) return "전화 상담에서 확인";
+    if(state.vehicle === "owned") return "보유 차량 · " + ($("#vPlate").value.trim() || "-");
+    if(state.vehicle === "used") return "중고차 구입 예정" + ($("#vPlate").value.trim() ? " · " + $("#vPlate").value.trim() : "");
+    if(state.vehicle === "new"){
+      if($("#vUnknown").checked) return "신차 · 상세 정보 미확인";
+      var t = [$("#vMaker").value, $("#vModel").value, $("#vYear").value ? $("#vYear").value + "년" : "", $("#vTrim").value].filter(Boolean).join(" ");
+      return "신차" + (t ? " · " + t : "") + ($("#vVin").value ? " · 차대번호 " + $("#vVin").value : "");
+    }
+    return "-";
+  }
+  function startText(){
+    if(state.quickCall) return "전화 상담에서 확인";
+    if(state.vehicle === "new" || state.vehicle === "used") return "구입 예정일 " + ($("#sDate").value || "-");
+    if(state.startType === "renewal") return "현재 보험 만기일에 맞춰 갱신";
+    return "가입 시작일 " + ($("#sDate").value || "-");
+  }
+  function coverageText(){
+    if(state.quoteMode === "simple") return "간편 플랜 · " + state.simplePlan;
+    var parts = ["대물 " + state.prop];
+    if(state.injuryType === "self") parts.push("자기신체사고 " + ($("#selfAmount").value || "-"));
+    if(state.injuryType === "auto") parts.push("자동차상해 사망·후유장해 " + ($("#deathLimit").value || "-") + " / 부상 " + ($("#injuryLimit").value || "-"));
+    parts.push("무보험차 " + state.uninsured);
+    parts.push("자차 " + state.ownDamage);
+    parts.push("긴급출동 " + state.roadside);
+    return parts.join(" · ");
+  }
+  function relSummary(){
+    var r = state.rel;
+    function short(v){ return v === "계약자와 동일" ? "동일" : v; }
+    var t = "계약자 " + r.holder + " · 피보험자 " + short(r.insured) + " · 차주 " + short(r.owner) + " · 수익자 " + short(r.benef);
+    if(state.ownership === "공동명의") t += " / 공동명의(" + (r.coOwner || "관계 미정") + ", 지분 " + ($("#coShare").value || "-") + ")";
+    else t += " / " + (state.ownership || "명의 미정");
+    return t;
+  }
+  function ownSummary(){
+    if(!state.ownership) return "-";
+    return state.ownership;
+  }
+  function accidentSummary(){
+    if(state.quickCall) return "전화 상담에서 확인";
+    if(!state.evasion && !state.acc3 && !state.prior) return "-";
+    return [state.evasion || "면탈할증 미확인", state.acc3 || "사고 이력 미확인", state.prior || "직전사고 미확인"].join(" · ");
+  }
+  function reviewRows(){
+    var rows = [];
+    rows.push({k:"계약자", v:personText($("#cName").value, $("#cBirth").value), s:1});
+    rows.push({k:"피보험자", v:$("#sameAsContractor").checked ? "계약자와 같음" : personText($("#iName").value, $("#iBirth").value), s:2});
+    if(!state.quickCall){
+      rows.push({k:"관계·명의", v:relSummary(), s:3});
+    }
+    rows.push({k:"차량", v:vehicleText(), s:4});
+    if(!state.quickCall){
+      rows.push({k:"사고 이력", v:accidentSummary(), s:5});
+      rows.push({k:"보험 시작", v:startText(), s:6});
+      rows.push({k:"보험회사", v:state.insurer === "cheapest" ? "가장 저렴한 곳 추천" : ("희망 " + ($("#insCompany").value || "-")), s:7});
+      rows.push({k:"운전자 범위", v:state.driver + (state.compare ? " / " + $("#secondRange").value + " 함께 비교" : ""), s:8});
+      if(state.quoteMode === "simple"){
+        rows.push({k:"가입 플랜", v:state.simplePlan, s:9});
+        rows.push({k:"추가 담보", v:"자차 " + state.ownDamage + " · 긴급출동 " + state.roadside + " · 특약 " + (state.discounts.length ? state.discounts.join(", ") : "선택 안 함"), s:11});
+      } else {
+        rows.push({k:"가입 방식", v:"담보 직접 설정", s:9});
+        rows.push({k:"가입담보", v:coverageText(), s:10});
+        rows.push({k:"자차·할인", v:"자차 " + state.ownDamage + " · 긴급출동 " + state.roadside + " · 특약 " + (state.discounts.length ? state.discounts.join(", ") : "선택 안 함"), s:11});
+      }
+    } else {
+      rows.push({k:"접수 방식", v:"전화 상담 우선 (차량·담보는 통화에서 확인)", s:4});
+    }
+    rows.push({k:"휴대폰", v:$("#phone").value || "-", s:12});
+    return rows;
+  }
+  function buildReview(){
+    var rows = reviewRows();
+    var box = $("#review");
+    box.innerHTML = "";
+    rows.forEach(function(r){
+      var row = document.createElement("div");
+      row.className = "review__row";
+      row.innerHTML = '<span class="review__k">' + r.k + '</span><span class="review__v"></span>' +
+        '<button type="button" class="review__go">고치기</button>';
+      row.querySelector(".review__v").textContent = r.v;
+      row.querySelector(".review__go").addEventListener("click", function(){ showStep(r.s); });
+      box.appendChild(row);
+    });
+    $("#step10help").textContent = state.quickCall
+      ? "차량 정보는 전화 상담에서 확인합니다. 연락처만 남겨 주세요."
+      : "거의 다 되었습니다. 입력하신 내용을 마지막으로 확인해 주세요.";
+  }
+
+  /* ---------- previous/next buttons (1~11단계) ---------- */
+  $$(".step").forEach(function(sec){
+    var n = Number(sec.dataset.step);
+    if(n === TOTAL) return;            // 12단계는 HTML의 이전·보내기 버튼을 그대로 사용
+    var nav = document.createElement("div");
+    nav.className = "nav" + (n > 1 ? " nav--two" : "");
+    if(n > 1){
+      var prev = document.createElement("button");
+      prev.type = "button";
+      prev.className = "btn btn--ghost";
+      prev.textContent = "이전";
+      prev.addEventListener("click", function(){ showStep(prevTarget()); });
+      nav.appendChild(prev);
+    }
+    var next = document.createElement("button");
+    next.type = "button";
+    next.className = "btn btn--primary";
+    next.innerHTML = (n === 11 ? "연락처 적으러 가기" : "다음") + ' <span aria-hidden="true">→</span>';
+    next.addEventListener("click", goNext);
+    nav.appendChild(next);
+    sec.appendChild(nav);
+  });
+  $("#prevFromFinal").addEventListener("click", function(){ showStep(prevTarget()); });
+
+  /* ---------- submit ---------- */
+  var submitting = false;
+  $("#quoteForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(submitting) return;
+    if(!validateStep(12)) return;
+    submitting = true;
+    var btn = $("#submitBtn");
+    var original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+    var payload = buildPayload();
+    fetch("https://formsubmit.co/ajax/hooo2000@naver.com", {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        var ok = res.ok && (data.success === true || data.success === "true");
+        showDone(ok, data.message || "");
+      });
+    }).catch(function(){
+      showDone(false, "");
+    }).then(function(){
+      submitting = false;
+      btn.disabled = false;
+      btn.textContent = original;
+    });
+  });
+
+  function buildPayload(){
+    var rows = reviewRows();
+    var lines = rows.map(function(r){ return r.k + ": " + r.v; });
+    var payload = {
+      _subject: "[자동차보험 견적요청] " + (($("#cName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
+      _template: "table",
+      _captcha: "false",
+      _honey: "",
+      "접수 구분": state.quickCall ? "전화 상담 우선 접수" : "12단계 견적 요청",
+      "계약자": personText($("#cName").value, $("#cBirth").value),
+      "피보험자": $("#sameAsContractor").checked ? "계약자와 동일" : personText($("#iName").value, $("#iBirth").value),
+      "계약 관계": relSummary(),
+      "명의 형태": state.ownership || "-",
+      "차량 상태": state.vehicle === "owned" ? "현재 보유차량" : state.vehicle === "new" ? "신차 구입 예정" : state.vehicle === "used" ? "중고차 구입 예정" : "전화 상담에서 확인",
+      "차량 정보": vehicleText(),
+      "면탈할증": state.evasion || "-",
+      "최근 3년 사고": state.acc3 || "-",
+      "직전사고": state.prior || "-",
+      "사고 메모": $("#accMemo").value.trim() || "-",
+      "보험 시작": startText(),
+      "보험회사": state.insurer === "cheapest" ? "가장 저렴한 곳 추천" : ("희망 " + ($("#insCompany").value || "-")),
+      "운전자 범위": state.driver + (state.compare ? (" / 함께 비교: " + $("#secondRange").value) : ""),
+      "운전자 상세": driverDetail() || "-",
+      "가입 방식": state.quoteMode === "simple" ? ("간편 플랜 (" + state.simplePlan + ")") : "담보 직접 설정",
+      "가입담보": coverageText(),
+      "할인 특약": state.discounts.length ? state.discounts.join(", ") : "선택 안 함",
+      "휴대폰": $("#phone").value,
+      "개인정보 동의": $("#consent").checked ? "동의함" : "동의하지 않음",
+      "접수 시각": new Date().toLocaleString("ko-KR", {timeZone:"Asia/Seoul"}),
+      "접수 경로": location.href
+    };
+    if(state.quickCall){
+      payload["차량 상태"] = "전화 상담 우선 (차량 정보 미입력)";
+      payload["요청 사항"] = "차량 정보를 몰라 연락처만 남김. 전화로 차량 정보 확인 후 견적 안내 요청.";
+    }
+    return payload;
+  }
+
+  function summaryText(){
+    var rows = reviewRows();
+    return "【자동차보험 비교견적 요청】\n" + rows.map(function(r){ return "· " + r.k + ": " + r.v; }).join("\n") +
+      "\n\n보낸 곳: 한국보험금융 신후선 팀장 010-5765-7410";
+  }
+
+  function showDone(ok, message){
+    state.done = true;
+    $("#quoteForm").hidden = true;
+    $("#hero").hidden = true;
+    $("#progress").hidden = true;
+    $("#doneScreen").hidden = false;
+    $("#doneTitle").innerHTML = ok ? "견적 요청이<br>접수되었습니다" : "접수 내용을<br>확인해 주세요";
+    $("#doneMsg").textContent = ok
+      ? "보내주신 내용을 확인한 뒤, 접수 순서대로 전화드립니다."
+      : "자동 접수가 지금은 되지 않았습니다. 아래 방법으로 보내주시면 바로 확인하겠습니다.";
+    $("#doneWarn").hidden = !!ok;
+    var text = summaryText();
+    $("#doneText").textContent = text;
+    var sms = $("#smsBtn");
+    sms.href = "sms:01057657410?body=" + encodeURIComponent(text);
+    var top = $("#doneScreen").getBoundingClientRect().top + window.pageYOffset - 12;
+    window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+    document.title = ok ? "견적 요청 접수 완료 | 자동차보험 비교견적" : "접수 안내 | 자동차보험 비교견적";
+    if(!ok && message) { /* 서버 메시지는 노출하지 않고 안내 문구로 대체 */ }
+  }
+
+  function copyText(text, okMsg){
+    var done = function(){ toast(okMsg || "복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("복사가 되지 않았습니다. 화면의 내용을 길게 눌러 복사해 주세요"); }
+    document.body.removeChild(ta);
+  }
+
+  $("#copyPhoneBtn").addEventListener("click", function(){
+    copyText("010-5765-7410", "전화번호 010-5765-7410을 복사했습니다");
+  });
+  $("#copyAllBtn").addEventListener("click", function(){
+    copyText(summaryText(), "접수 내용을 복사했습니다. 문자나 메시지에 붙여 넣어 주세요");
+  });
+  $("#restartBtn").addEventListener("click", function(){
+    location.href = location.pathname;
+  });
+
+  /* ---------- draft (되돌아와도 입력 유지) ---------- */
+  function saveDraft(){
+    try{
+      var d = {
+        v:$("#cName").value, b:$("#cBirth").value, ph:$("#phone").value,
+        step: state.step, vehicle: state.vehicle, driver: state.driver
+      };
+      sessionStorage.setItem("carQuoteDraft", JSON.stringify(d));
+    }catch(e){}
+  }
+  try{
+    var saved = JSON.parse(sessionStorage.getItem("carQuoteDraft") || "null");
+    if(saved && saved.v){ $("#cName").value = saved.v; }
+    if(saved && saved.b){ $("#cBirth").value = saved.b; $("#prev-cBirth").textContent = birthText(saved.b); }
+    if(saved && saved.ph){ $("#phone").value = phoneText(saved.ph); }
+  }catch(e){}
+
+  /* ---------- start ---------- */
+  var today = todayStr(1);
+  $("#sDate").min = today;
+  $("#sDate").value = "";
+  $("#sTypeGroup").parentElement.hidden = true;
+  updateStartDateVisibility();
+  showStep(1, {instant:true, keepScroll:true});
+  window.scrollTo(0,0);
+})();
+</script>
+</body>
+</html>
