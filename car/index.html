@@ -1712,13 +1712,15 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     btn.disabled = true;
     btn.textContent = "보내는 중…";
     var payload = buildPayload();
-    fetch("https://formsubmit.co/ajax/hooo2000@naver.com", {
+    var formData = new FormData();
+    Object.keys(payload).forEach(function(k){ formData.append(k, payload[k]); });
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: {"Content-Type":"application/json","Accept":"application/json"},
-      body: JSON.stringify(payload)
+      headers: {"Accept":"application/json"},
+      body: formData
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(data){
-        var ok = res.ok && (data.success === true || data.success === "true");
+        var ok = !!(res.ok && data.success === true);
         showDone(ok, data.message || "");
       });
     }).catch(function(){
@@ -1734,10 +1736,10 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     var rows = reviewRows();
     var lines = rows.map(function(r){ return r.k + ": " + r.v; });
     var payload = {
-      _subject: "[자동차보험 견적요청] " + (($("#cName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
-      _template: "table",
-      _captcha: "false",
-      _honey: "",
+      access_key: "b4aa34e0-c797-4a4c-a62c-1d68a7a95983",
+      subject: "[자동차보험 견적요청] " + (($("#cName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
+      from_name: "자동차보험 비교견적 요청",
+      botcheck: false,
       "접수 구분": state.quickCall ? "전화 상담 우선 접수" : "12단계 견적 요청",
       "계약자": personText($("#cName").value, $("#cBirth").value),
       "피보험자": $("#sameAsContractor").checked ? "계약자와 동일" : personText($("#iName").value, $("#iBirth").value),
