@@ -1026,6 +1026,9 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
 
 </main>
 
+<iframe name="quoteSink" id="quoteSink" title="전송 결과" style="position:absolute;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0" aria-hidden="true"></iframe>
+<form id="relayForm" method="POST" action="https://api.web3forms.com/submit" target="quoteSink" style="display:none" aria-hidden="true"></form>
+
 <footer class="site-foot">
   <p class="site-foot__name">한국보험금융 · 신후선 팀장 <em>매일그대와🪷</em></p>
   <p>010-5765-7410 · 자동차보험 비교견적 상담</p>
@@ -1705,8 +1708,9 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   });
   $("#prevFromFinal").addEventListener("click", function(){ showStep(prevTarget()); });
 
-  /* ---------- submit ---------- */
+  /* ---------- submit (CORS 없는 hidden form POST + 도착 확인) ---------- */
   var submitting = false;
+  var relayTimer = null;
   $("#quoteForm").addEventListener("submit", function(e){
     e.preventDefault();
     if(submitting) return;
@@ -1716,25 +1720,50 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     var original = btn.textContent;
     btn.disabled = true;
     btn.textContent = "보내는 중…";
+
     var payload = buildPayload();
-    var formData = new FormData();
-    Object.keys(payload).forEach(function(k){ formData.append(k, payload[k]); });
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {"Accept":"application/json"},
-      body: formData
-    }).then(function(res){
-      return res.json().catch(function(){ return {}; }).then(function(data){
-        var ok = !!(res.ok && data.success === true);
-        showDone(ok, data.message || "");
-      });
-    }).catch(function(){
-      showDone(false, "");
-    }).then(function(){
+    payload.redirect = location.origin + location.pathname + "?sent=1";
+
+    var form = $("#relayForm");
+    form.innerHTML = "";
+    Object.keys(payload).forEach(function(k){
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = k;
+      input.value = payload[k];
+      form.appendChild(input);
+    });
+
+    var settled = false;
+    function finish(ok){
+      if(settled) return;
+      settled = true;
+      if(relayTimer){ clearInterval(relayTimer); relayTimer = null; }
       submitting = false;
       btn.disabled = false;
       btn.textContent = original;
-    });
+      showDone(ok, "");
+    }
+    function landed(){
+      try{
+        var frame = window.frames["quoteSink"];
+        var href = frame.location.href;
+        if(href && href.indexOf("sent=1") >= 0){ finish(true); return true; }
+      }catch(err){ /* 다른 사이트(전송 처리 중) */ }
+      return false;
+    }
+
+    var iframe = document.getElementById("quoteSink");
+    iframe.onload = function(){ setTimeout(landed, 80); };
+
+    form.submit();
+
+    var started = Date.now();
+    relayTimer = setInterval(function(){
+      if(settled) return;
+      if(landed()) return;
+      if(Date.now() - started > 15000) finish(false);
+    }, 400);
   });
 
   function buildPayload(){
