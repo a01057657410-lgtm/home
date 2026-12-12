@@ -414,7 +414,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       </div>
       <div class="field">
         <label for="cBirth">생년월일 6자리 <em>필수</em></label>
-        <input type="text" id="cBirth" name="cBirth" inputmode="numeric" maxlength="6" placeholder="예: 800101" autocomplete="bday" aria-describedby="prev-cBirth err-cBirth">
+        <input type="text" id="cBirth" name="cBirth" inputmode="numeric" maxlength="6" placeholder="예: 950101" autocomplete="bday" aria-describedby="prev-cBirth err-cBirth">
         <p class="preview" id="prev-cBirth"></p>
         <p class="err" id="err-cBirth"></p>
       </div>
@@ -1496,7 +1496,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       need($("#cName").value.trim().length >= 2, "cName", "계약자 성명을 적어 주세요");
       var cb = digits($("#cBirth").value,6);
       need(cb.length === 6, "cBirth", "생년월일을 숫자 6자리로 적어 주세요");
-      if(cb.length === 6) need(birthValid(cb), "cBirth", "생년월일을 다시 확인해 주세요 (예: 800101)");
+      if(cb.length === 6) need(birthValid(cb), "cBirth", "생년월일을 다시 확인해 주세요 (예: 950101)");
     }
     if(n === 2){
       if(!$("#sameAsContractor").checked){
