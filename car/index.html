@@ -1737,7 +1737,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     btn.textContent = "보내는 중…";
 
     var payload = buildPayload();
-    var formData = new FormData();
+    var formData = new URLSearchParams();
     Object.keys(payload).forEach(function(k){ formData.append(k, payload[k]); });
 
     function finish(ok){
