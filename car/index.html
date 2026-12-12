@@ -453,7 +453,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       <div class="group">
         <p class="group__title"><span class="num">1</span> ✍️ 계약자 <span class="mini-note">보험료를 내는 사람</span></p>
         <div class="chips" data-chipgroup="holder" role="group" aria-label="계약자 관계">
-          <button type="button" class="chip is-on" data-v="본인"><span class="dot" aria-hidden="true"></span>본인</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="본인"><span class="dot" aria-hidden="true"></span>본인</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
           <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span>부모</button>
@@ -465,7 +465,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       <div class="group">
         <p class="group__title"><span class="num">2</span> 🧍 기명피보험자 <span class="mini-note">보장을 받는 사람</span></p>
         <div class="chips" data-chipgroup="insured" role="group" aria-label="기명피보험자 관계">
-          <button type="button" class="chip is-on" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
           <button type="button" class="chip" data-v="본인"><span class="dot" aria-hidden="true"></span>본인</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
@@ -477,7 +477,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       <div class="group">
         <p class="group__title"><span class="num">3</span> 🔑 차량 명의자(차주) <span class="mini-note">자동차 등록 명의</span></p>
         <div class="chips" data-chipgroup="owner" role="group" aria-label="차량 명의자 관계">
-          <button type="button" class="chip is-on" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
           <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span>부모</button>
@@ -489,7 +489,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       <div class="group">
         <p class="group__title"><span class="num">4</span> 🎁 수익자 <span class="mini-note">보험금을 받는 사람 · 선택</span></p>
         <div class="chips" data-chipgroup="benef" role="group" aria-label="수익자 관계">
-          <button type="button" class="chip is-on" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span>계약자와 동일</button>
           <button type="button" class="chip" data-v="피보험자와 동일"><span class="dot" aria-hidden="true"></span>피보험자와 동일</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span>배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span>자녀</button>
@@ -1025,9 +1025,6 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   </section>
 
 </main>
-
-<iframe name="quoteSink" id="quoteSink" title="전송 결과" style="position:absolute;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0" aria-hidden="true"></iframe>
-<form id="relayForm" method="POST" action="https://api.web3forms.com/submit" target="quoteSink" style="display:none" aria-hidden="true"></form>
 
 <footer class="site-foot">
   <p class="site-foot__name">한국보험금융 · 신후선 팀장 <em>매일그대와🪷</em></p>
@@ -1708,9 +1705,8 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   });
   $("#prevFromFinal").addEventListener("click", function(){ showStep(prevTarget()); });
 
-  /* ---------- submit (CORS 없는 hidden form POST + 도착 확인) ---------- */
+  /* ---------- submit ---------- */
   var submitting = false;
-  var relayTimer = null;
   $("#quoteForm").addEventListener("submit", function(e){
     e.preventDefault();
     if(submitting) return;
@@ -1722,48 +1718,27 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     btn.textContent = "보내는 중…";
 
     var payload = buildPayload();
-    payload.redirect = location.origin + location.pathname + "?sent=1";
+    var formData = new FormData();
+    Object.keys(payload).forEach(function(k){ formData.append(k, payload[k]); });
 
-    var form = $("#relayForm");
-    form.innerHTML = "";
-    Object.keys(payload).forEach(function(k){
-      var input = document.createElement("input");
-      input.type = "hidden";
-      input.name = k;
-      input.value = payload[k];
-      form.appendChild(input);
-    });
-
-    var settled = false;
     function finish(ok){
-      if(settled) return;
-      settled = true;
-      if(relayTimer){ clearInterval(relayTimer); relayTimer = null; }
       submitting = false;
       btn.disabled = false;
       btn.textContent = original;
       showDone(ok, "");
     }
-    function landed(){
-      try{
-        var frame = window.frames["quoteSink"];
-        var href = frame.location.href;
-        if(href && href.indexOf("sent=1") >= 0){ finish(true); return true; }
-      }catch(err){ /* 다른 사이트(전송 처리 중) */ }
-      return false;
-    }
 
-    var iframe = document.getElementById("quoteSink");
-    iframe.onload = function(){ setTimeout(landed, 80); };
-
-    form.submit();
-
-    var started = Date.now();
-    relayTimer = setInterval(function(){
-      if(settled) return;
-      if(landed()) return;
-      if(Date.now() - started > 15000) finish(false);
-    }, 400);
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Accept": "application/json"},
+      body: formData
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        finish(!!(res.ok && data.success === true));
+      });
+    }).catch(function(){
+      finish(false);
+    });
   });
 
   function buildPayload(){
