@@ -1463,6 +1463,11 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     var pos = this.selectionStart;
     this.value = phoneText(this.value);
     setErr("phone","");
+    var rows = $$("#review .review__row");
+    var last = rows[rows.length - 1];
+    if(last && last.querySelector(".review__k").textContent === "휴대폰"){
+      last.querySelector(".review__v").textContent = this.value || "-";
+    }
   });
   $("#consent").addEventListener("change", function(){ if(this.checked) setErr("consent",""); });
 
@@ -1739,7 +1744,6 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       access_key: "b4aa34e0-c797-4a4c-a62c-1d68a7a95983",
       subject: "[자동차보험 견적요청] " + (($("#cName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
       from_name: "자동차보험 비교견적 요청",
-      botcheck: false,
       "접수 구분": state.quickCall ? "전화 상담 우선 접수" : "12단계 견적 요청",
       "계약자": personText($("#cName").value, $("#cBirth").value),
       "피보험자": $("#sameAsContractor").checked ? "계약자와 동일" : personText($("#iName").value, $("#iBirth").value),
