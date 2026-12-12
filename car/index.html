@@ -1653,7 +1653,9 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   function accidentSummary(){
     if(state.quickCall) return "전화 상담에서 확인";
     if(!state.evasion && !state.acc3 && !state.prior) return "-";
-    return ["면탈할증 " + (state.evasion || "미확인"), "3년 사고 " + (state.acc3 || "미확인"), "직전사고 " + (state.prior || "미확인")].join(", ");
+    function a3(v){ return v === "사고 없음" ? "없음" : (v || "미확인"); }
+    function pr(v){ return v === "직전사고 없음" ? "없음" : v === "직전사고 있음" ? "있음" : (v || "미확인"); }
+    return "면탈할증 " + (state.evasion || "미확인") + " / 3년 사고 " + a3(state.acc3) + " / 직전사고 " + pr(state.prior);
   }
   function reviewRows(){
     var rows = [];
@@ -1820,7 +1822,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     $("#doneText").textContent = text;
     var sms = $("#smsBtn");
     sms.href = "sms:01057657410?body=" + encodeURIComponent(text);
-    var top = $("#doneScreen").getBoundingClientRect().top + window.pageYOffset - 12;
+    var top = $("#doneScreen").getBoundingClientRect().top + window.pageYOffset - $(".topbar").offsetHeight - 12;
     window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
     document.title = ok ? "견적 요청 접수 완료 | 자동차보험 비교견적" : "접수 안내 | 자동차보험 비교견적";
     if(!ok && message) { /* 서버 메시지는 노출하지 않고 안내 문구로 대체 */ }
