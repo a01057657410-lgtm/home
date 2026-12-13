@@ -71,7 +71,7 @@ a{color:inherit}
 /* ---------- 본문 ---------- */
 main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
 .hero{
-  position:relative;overflow:hidden;border-radius:26px;padding:26px 22px 24px;margin-bottom:18px;
+  position:relative;overflow:hidden;border-radius:26px;padding:26px 18px 24px;margin-bottom:18px;
   background:
     radial-gradient(120% 90% at 100% 0%,#E9F7FF 0%,rgba(233,247,255,0) 55%),
     radial-gradient(110% 90% at 0% 100%,#EAFBF3 0%,rgba(234,251,243,0) 55%),
@@ -82,8 +82,10 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--mint-line);
   color:var(--mint-deep);font-weight:800;font-size:15px;padding:7px 13px;border-radius:999px;margin-bottom:14px;
 }
-.hero h1{color:var(--ink);font-size:29px;line-height:1.32;font-weight:900;letter-spacing:-.035em}
+.hero h1{color:var(--ink);font-size:clamp(15px,4.75vw,26px);line-height:1.32;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
+.br-wide{display:none}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--gold-soft) 58%);padding:0 2px}
+@media (max-width:719px){.hero h1 em{background:linear-gradient(transparent 26%,var(--gold-soft) 26%,var(--gold-soft) 86%,transparent 86%)}}
 .hero p{margin-top:12px;font-size:16.5px;color:var(--body)}
 .hero__car{
   position:absolute;right:-6px;bottom:-10px;font-size:96px;line-height:1;opacity:.16;pointer-events:none;
@@ -399,7 +401,8 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   .callbtn{font-size:17px;padding:12px 18px}
   main{padding:26px 24px 54px}
   .hero{padding:34px 32px 30px}
-  .hero h1{font-size:38px}
+  .hero h1{font-size:38px;letter-spacing:-.035em;white-space:normal}
+  .br-wide{display:inline}
   .hero p{font-size:18px}
   .hero__car{font-size:150px;right:6px;bottom:-18px;opacity:.13}
   .card{padding:30px 28px 26px}
@@ -425,6 +428,26 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
 .excl:not([open])>summary .excl__more::after{content:"펼쳐 보기"}
 .excl__body{padding:6px 18px 20px}
 .excl__lead{font-size:16.5px;font-weight:800;color:#334155;line-height:1.6;margin:10px 0 14px}
+.excl__hot{
+  margin:16px 0 6px;padding:16px 15px 14px;border-radius:16px;border:2.5px solid #E2502F;
+  background:#fff;box-shadow:0 12px 24px -20px rgba(160,40,20,.9);
+}
+.excl__hot-h{font-size:19px;font-weight:900;color:#B91C1C;line-height:1.42;letter-spacing:-.03em;margin-bottom:10px}
+.excl__hot-h .hot-ico{display:inline-block;margin-right:2px}
+.excl__hot-p{font-size:16.5px;font-weight:800;color:#25384F;line-height:1.6}
+.excl__hot-p + .excl__hot-p{margin-top:9px}
+.excl__hot b{color:#1D4ED8;font-weight:900;background:none}
+.excl__hot-src{margin-top:12px;padding-top:9px;border-top:1px dashed #EFC3B6;font-size:14.5px;font-weight:700;color:#4A5A70;line-height:1.6}
+.excl__hot-row{margin-top:12px;padding-top:11px;border-top:1px dashed #EFC3B6}
+.excl__hot-row:first-of-type{border-top:0;padding-top:0;margin-top:12px}
+.excl__hot-tag{display:inline-block;background:#FDECEA;border:1.5px solid #F0B4A8;color:#B91C1C;font-size:16px;font-weight:900;border-radius:9px;padding:3px 11px;margin-bottom:6px;letter-spacing:-.01em}
+/* 강조 색 위계: 빨강(최핵심) → 파랑(다음 중요) → 진한 핑크(예외·확인사항) */
+.excl .em-red{font-size:18.5px;font-weight:900;color:#B91C1C;letter-spacing:-.02em;line-height:1.45;display:block}
+.excl li .em-red{display:inline;font-size:17.5px}
+.excl__hot-h .em-red{display:inline}
+.excl__h .em-red{display:inline;font-size:18.5px}
+.excl .em-blue{font-weight:900;color:#1D4ED8}
+.excl .em-pink{font-weight:900;color:#BE185D}
 .excl__item{border-top:1px dashed #F0D4CC;padding-top:14px;margin-top:14px}
 .excl__item:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .excl__h{display:flex;align-items:center;gap:8px;font-size:17.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
@@ -473,7 +496,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
   <!-- 첫 화면 안내 -->
   <section class="hero" id="hero">
     <span class="hero__eyebrow"><span aria-hidden="true">🍀</span> 갱신 전 무료 비교 상담</span>
-    <h1>자동차보험, 갱신 전에<br><em>한 번 비교</em>해 보세요</h1>
+    <h1>자동차보험, 갱신 전에 <br class="br-wide"><em>한 번 비교</em>해 보세요</h1>
     <p>차량과 운전 조건을 12단계로 알려주시면, 조건에 맞는 보험료를 비교해 전화로 안내드립니다.</p>
     <div class="hero__chips">
       <span>⏱ 12단계 · 약 4분</span>
@@ -487,6 +510,30 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
     <summary>⚠️ 자동차보험에서 보상하지 않는 손해<span class="excl__more" aria-hidden="true"></span></summary>
     <div class="excl__body">
       <p class="excl__lead">표준약관에서 정한 <b>주요 면책사항</b>만 60대 눈높이로 골랐습니다. 내 보험으로 해결되지 않는 경우를 미리 알아 두시면 좋습니다.</p>
+
+      <div class="excl__hot">
+        <p class="excl__hot-h"><span class="hot-ico" aria-hidden="true">👉</span> 영업용 차량·건설기계는 <span class="em-red">‘작업 중 사고’가 보상에서 빠질 수 있습니다</span></p>
+        <p class="excl__hot-p">레미콘·화물·특수차(지게차·굴착기·펌프카)는 <span class="em-blue">도로 주행 중 사고만</span> 자동차보험으로 보상합니다.</p>
+        <p class="excl__hot-p"><span class="em-red">레미콘 타설·화물 하역·굴착 작업 중 생긴 손해는 ‘운행’이 아니라 대인·대물 배상에서 빠집니다.</span></p>
+        <p class="excl__hot-p">작업 위험은 <b>건설기계 종합보험·영업배상책임</b>으로 따로 준비하시고, 상담할 때 차의 쓰임(영업용·건설기계)을 꼭 알려 주세요.</p>
+        <p class="excl__hot-src">근거: 자동차손해배상 보장법 제2조 제2호(‘운행’= 자동차를 그 용법에 따라 사용·관리), 대법원 2009. 8. 20. 선고 2009다39585(건설기계는 작업기능이 본래 목적, 교통기능은 부수적). <span class="em-pink">사고 당시 작업장치를 썼는지에 따라 판단이 갈릴 수 있어, 실제 보상 여부는 사안별로 확인이 필요합니다.</span></p>
+      </div>
+
+      <div class="excl__hot">
+        <p class="excl__hot-h"><span class="hot-ico" aria-hidden="true">👉</span> 같은 회사 동료·회사 차량과의 <span class="em-red">사업장 안 사고도 빠지는 몫이 있습니다</span></p>
+        <p class="excl__hot-p">업무 중에 난 사고는 표준약관 제8조에 따라 아래 손해가 보상에서 빠집니다.</p>
+        <div class="excl__hot-row">
+          <p class="excl__hot-tag">대물배상</p>
+          <p class="excl__hot-p"><span class="em-red">업무 중 회사 차량·회사 시설을 망가뜨린 손해는 보상하지 않습니다.</span></p>
+          <p class="excl__hot-p">회사가 소유·사용·관리하는 재물이 대상이고, 동료의 <span class="em-blue">개인 차량은 회사 재물이 아니라 대물배상 대상</span>입니다.</p>
+        </div>
+        <div class="excl__hot-row">
+          <p class="excl__hot-tag">대인배상</p>
+          <p class="excl__hot-p"><span class="em-red">대인Ⅱ는 다친 동료가 산재보험 대상이면 원칙적으로 보상하지 않습니다.</span></p>
+          <p class="excl__hot-p"><span class="em-blue">대인Ⅰ(책임보험)은 가입 한도 안에서 보상</span>되고, <span class="em-blue">산재 보상 범위를 넘는 초과 손해만</span> 대인Ⅱ에서 보상합니다.</p>
+        </div>
+        <p class="excl__hot-src">근거: 자동차보험 표준약관 제8조 제2항(대인Ⅱ에서 빠지는 사람)·제3항(대물배상에서 빠지는 재물). 사업장 안이라도 ‘운행 중’ 사고면 대인Ⅰ은 보상됩니다. <span class="em-pink">회사 재물인지·산재 대상인지는 계약과 사안에 따라 확인이 필요합니다.</span></p>
+      </div>
 
       <div class="excl__item">
         <p class="excl__h"><span class="tag">대인·대물</span> 다른 사람에게 물어 주는 손해</p>
@@ -509,9 +556,9 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       <div class="excl__item">
         <p class="excl__h"><span class="tag">자차</span> 내 차 수리비(자기차량손해)</p>
         <ul>
-          <li><b>무면허·음주·마약(약물) 운전</b> 중 사고는 보상하지 않습니다</li>
-          <li>자연 마모·부식·녹, <b>부속품만 도난</b>, 동파·전기·기계 손해</li>
-          <li><b>주정차 중 타이어·튜브만 파손</b>(다른 차 충돌·화재·가해자가 확인된 사고는 보상)</li>
+          <li><span class="em-red">무면허·음주·마약(약물) 운전 중 사고는 보상하지 않습니다</span></li>
+          <li><span class="em-blue">자연 마모·부식·녹</span>, 부속품만 도난, 동파·전기·기계 손해</li>
+          <li><span class="em-blue">주정차 중 타이어·튜브만 파손</span>(다른 차 충돌·화재·가해자가 확인된 사고는 보상)</li>
           <li>고의, 전쟁·폭동, 천재지변, 사기·횡령, 압류, 시험·경기용, 운송·상하차 중 손해</li>
         </ul>
       </div>
@@ -525,11 +572,11 @@ main{max-width:760px;margin:0 auto;padding:18px 18px 44px}
       </div>
 
       <div class="excl__item">
-        <p class="excl__h"><span class="tag">사고부담금</span> 음주·무면허·약물·뺑소니 사고</p>
+        <p class="excl__h"><span class="tag">사고부담금</span> <span class="em-red">음주·무면허·약물·뺑소니 사고</span></p>
         <ul>
           <li>대인·대물은 피해자에게 보상되지만, <b>가해 운전자가 사고부담금</b>을 보험회사에 냅니다</li>
-          <li>대인배상Ⅰ: 지급 보험금 전액 · 대인배상Ⅱ: <b>1사고당 1억원</b></li>
-          <li>대물배상: 의무가입금액 이하 지급 보험금 + 초과분 <b>1사고당 5,000만원</b></li>
+          <li>대인배상Ⅰ: 지급 보험금 전액 · 대인배상Ⅱ: <span class="em-blue">1사고당 1억원</span></li>
+          <li>대물배상: 의무가입금액 이하 지급 보험금 + 초과분 <span class="em-blue">1사고당 5,000만원</span></li>
         </ul>
       </div>
 
