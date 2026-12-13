@@ -1015,6 +1015,9 @@ main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
 
   /* ---------- 입력 이벤트 ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('input[type="number"]'), function(el){
+    el.addEventListener('focus', function(){
+      try{ el.select(); }catch(e){}
+    });
     el.addEventListener('input', update);
     el.addEventListener('blur', function(){
       var min = parseInt(el.getAttribute('min'), 10);
