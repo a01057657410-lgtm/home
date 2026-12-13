@@ -813,7 +813,7 @@ table.rates tr.on td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 
     setBig(el.taxFinal, finalTax);
     el.taxSub.innerHTML = base > 0
-      ? '과세표준 <b>' + fmtWon(base) + '</b> · <span class="nw">' + Math.round(band.rate*100) + '% 구간</span> <span class="nw">· 누진공제 ' + fmtWon(band.ded) + '</span>'
+      ? '과세표준 <b>' + fmtWon(base) + '</b> · <span class="nw">' + Math.round(band.rate*100) + '% 구간</span> <span class="nw">누진공제 ' + fmtWon(band.ded) + '</span>'
       : '공제 안에 들어 <b>낼 세금이 없습니다</b>';
 
     rateRows.forEach(function(tr){
