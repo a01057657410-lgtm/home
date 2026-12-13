@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 집 상속세 간이 계산기 | 신후선 팀장</title>
+<meta name="description" content="집 한 채와 예금만 넣으면 예상 상속세와 6개월 안에 필요한 현금을 바로 계산해 드립니다. 상속플랜 구조와 유고 시 체크리스트까지. 신후선 팀장 010-5765-7410.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFBF3">
+<meta name="format-detection" content="telephone=yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 집 상속세 간이 계산기 | 신후선 팀장">
+<meta property="og:description" content="20억 아파트, 상속세는 얼마일까요? 예상 상속세와 6개월 안에 필요한 현금을 바로 계산합니다. 신후선 팀장 010-5765-7410.">
+<meta property="og:image" content="https://a01057657410-lgtm.github.io/home/assets/og-inherit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="우리 집 상속세 간이 계산기 — 신후선 팀장">
+<meta property="og:url" content="https://a01057657410-lgtm.github.io/home/inherit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a01057657410-lgtm.github.io/home/assets/og-inherit.jpg">
+<link rel="canonical" href="https://a01057657410-lgtm.github.io/home/inherit/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#14304F; --ink-2:#1E3E63; --body:#334155; --muted:#5B6B7F;
+  --ivory:#FFFBF3; --line:#E9E1D3; --line-2:#F1EADF;
+  --mint:#0E9F7E; --mint-deep:#0A7A60; --mint-soft:#E8F9F2; --mint-line:#BEEBDD;
+  --sky:#2F6BE8; --sky-deep:#1E4FBF; --sky-soft:#EDF3FE; --sky-line:#CFE0FB;
+  --gold:#A96F06; --gold-soft:#FFF3D2; --gold-line:#F0D69B;
+  --rose:#B8324A; --rose-deep:#8E1F35; --rose-soft:#FFF0F2; --rose-line:#F6D3DA;
+  --white:#fff; --shadow:0 22px 48px -32px rgba(20,48,79,.5);
+  --shadow-sm:0 12px 26px -20px rgba(20,48,79,.55);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{font-size:17px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (min-width:720px){html{font-size:18px}}
+html[data-fs="lg"]{font-size:19px}
+html[data-fs="xl"]{font-size:21.5px}
+@media (min-width:720px){html[data-fs="lg"]{font-size:20px}html[data-fs="xl"]{font-size:23px}}
+body{margin:0;font-family:var(--font);font-size:1rem;line-height:1.66;color:var(--body);
+  background:var(--ivory);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,dt,ul,li{margin:0}
+button{font-family:inherit}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 46px}
+@media (min-width:720px){.wrap{padding:0 20px 60px}}
+
+/* ---------- 상단 명판 ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,251,243,.96);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line-2)}
+.topbar__inner{max-width:720px;margin:0 auto;padding:8px 14px;display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px 8px;align-items:center}
+.brand{grid-column:1 / -1;display:flex;align-items:center;gap:9px;min-width:0}
+.brand__mark{width:2.3rem;height:2.3rem;flex:none;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(150deg,#E9F1FF,#FFF6E3);border:1px solid var(--sky-line)}
+.brand__txt{min-width:0}
+.brand__txt strong{display:block;color:var(--ink);font-size:1.06rem;font-weight:900;letter-spacing:-.045em;line-height:1.15;white-space:nowrap}
+.brand__txt small{display:block;color:var(--ink-2);font-size:.78rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;margin-top:1px}
+.topbar__call{grid-column:1;display:flex;min-width:0}
+.callbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;flex:1;min-width:0;
+  background:linear-gradient(135deg,#12A885,#0A7A60);color:#fff;font-weight:800;font-size:.9rem;
+  padding:.52rem .55rem;border-radius:11px;letter-spacing:-.02em;box-shadow:var(--shadow-sm);white-space:nowrap;line-height:1.2}
+.callbtn:active{transform:translateY(1px)}
+.copybtn{grid-column:2;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);font-weight:900;
+  font-size:.84rem;border-radius:11px;padding:.5rem .4rem;cursor:pointer;line-height:1.2}
+.copybtn:active{transform:translateY(1px)}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative;overflow:hidden;border-radius:26px;margin-top:14px;padding:1.35rem 1.15rem 1.25rem;
+  background:
+    radial-gradient(120% 100% at 100% 0%,rgba(255,214,138,.30) 0%,rgba(255,214,138,0) 58%),
+    radial-gradient(120% 100% at 0% 100%,rgba(106,160,255,.18) 0%,rgba(106,160,255,0) 60%),
+    linear-gradient(160deg,#16375C 0%,#102944 62%,#0C1F35 100%);
+  box-shadow:0 26px 54px -34px rgba(12,31,53,.75)}
+.hero::after{content:"";position:absolute;right:-38px;bottom:-46px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);pointer-events:none}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.28);color:#FFE8B8;font-weight:800;font-size:.8rem;
+  padding:.28rem .7rem;border-radius:999px;letter-spacing:-.01em}
+.hero h1{margin-top:.7rem;color:#fff;font-size:clamp(1.62rem,7vw,2.32rem);line-height:1.22;font-weight:900;letter-spacing:-.05em}
+.hero h1 em{font-style:normal;color:#FFD479}
+.hero__lead{margin-top:.6rem;font-size:.95rem;line-height:1.66;color:#D6E3F2;max-width:32rem}
+.hero__lead b{color:#fff;font-weight:900;box-shadow:inset 0 -0.5em 0 rgba(255,196,84,.22)}
+.hero__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:.85rem}
+.hero__chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#E9F1FA;
+  font-size:.79rem;font-weight:800;padding:.22rem .6rem;border-radius:999px}
+.hero__note{margin-top:.8rem;font-size:.79rem;color:#9FB4CD;font-weight:700}
+
+/* ---------- 글씨 크기 ---------- */
+.fsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0 12px;padding:8px 10px;
+  background:#fff;border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow-sm)}
+.fsbar__label{font-size:.84rem;font-weight:900;color:var(--ink-2);white-space:nowrap}
+.fsbar__btns{display:flex;gap:5px;margin-left:auto}
+.fsbar__btns button{font-size:.84rem;font-weight:900;padding:.36rem .7rem;border-radius:999px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.fsbar__btns button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- 카드·섹션 ---------- */
+.card{background:#fff;border:1px solid var(--line-2);border-radius:24px;padding:1.1rem 1rem 1.2rem;
+  box-shadow:var(--shadow);margin-bottom:13px;scroll-margin-top:200px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:.35rem}
+.sec-num{flex:none;width:2.5rem;height:2.5rem;border-radius:14px;display:grid;place-items:center;
+  font-weight:900;font-size:1.02rem;color:#fff;letter-spacing:-.03em;background:linear-gradient(145deg,#2F6BE8,#1E4FBF);
+  box-shadow:0 10px 18px -12px rgba(30,79,191,.9)}
+.sec-num.mint{background:linear-gradient(145deg,#12A885,#0A7A60);box-shadow:0 10px 18px -12px rgba(10,122,96,.9)}
+.sec-num.rose{background:linear-gradient(145deg,#C9435C,#8E1F35);box-shadow:0 10px 18px -12px rgba(142,31,53,.9)}
+.sec-num.ink{background:linear-gradient(145deg,#315C86,#14304F);box-shadow:0 10px 18px -12px rgba(20,48,79,.9)}
+.sec-head h2{font-size:1.16rem;line-height:1.3;color:var(--ink);font-weight:900;letter-spacing:-.045em}
+.sec-head p{font-size:.8rem;color:var(--muted);font-weight:800;margin-top:2px}
+.sec-lead{margin:.55rem 0 .9rem;font-size:.92rem;color:var(--body);line-height:1.62}
+.sec-lead b{color:var(--ink);font-weight:900}
+
+/* ---------- 입력 ---------- */
+.field{padding:.95rem 0;border-top:1px dashed var(--line)}
+.field--first{border-top:0;padding-top:.2rem}
+.field > label{display:block;font-size:.98rem;font-weight:900;color:var(--ink);letter-spacing:-.03em;margin-bottom:.5rem;line-height:1.35}
+.lab-sub{display:block;font-size:.79rem;font-weight:800;color:var(--muted);margin-top:2px}
+.numrow{display:grid;grid-template-columns:2.9rem minmax(0,1fr) 2.9rem;gap:7px;align-items:stretch}
+.numrow--wide{grid-template-columns:2.9rem minmax(0,1fr) 2.9rem}
+.step{width:100%;border:1.5px solid var(--line);background:#FBF7EF;color:var(--ink);border-radius:13px;
+  font-size:1.35rem;font-weight:900;cursor:pointer;line-height:1;display:grid;place-items:center;min-height:3.1rem;padding:0}
+.step:active{transform:translateY(1px);background:#F3EDE1}
+.numbox{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:13px;background:#fff;padding:0 .6rem;min-width:0}
+.numbox:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-soft)}
+.numbox input{border:0;background:transparent;font-family:inherit;font-size:1.32rem;font-weight:900;color:var(--ink);
+  width:100%;min-width:0;text-align:right;padding:.55rem 0;letter-spacing:-.03em;appearance:textfield}
+.numbox input::-webkit-outer-spin-button,.numbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.numbox .unit{font-size:.86rem;font-weight:900;color:var(--muted);white-space:nowrap;flex:none}
+.kr-amount{margin-top:.4rem;font-size:.9rem;font-weight:900;color:var(--sky-deep);letter-spacing:-.02em}
+.kr-amount.muted{color:var(--muted);font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:.55rem}
+.chips button{border:1.5px solid var(--line);background:#fff;color:var(--ink-2);font-weight:900;font-size:.85rem;
+  padding:.4rem .2rem;border-radius:11px;cursor:pointer;letter-spacing:-.02em;white-space:nowrap;min-width:0}
+.chips button.on{background:var(--sky-soft);border-color:var(--sky);color:var(--sky-deep)}
+.chips button:active{transform:translateY(1px)}
+
+/* 배우자 토글 */
+.spouse{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spouse button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:.7rem .5rem;
+  font-weight:900;font-size:.95rem;color:var(--ink-2);cursor:pointer;line-height:1.3;letter-spacing:-.03em}
+.spouse button small{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin-top:2px}
+.spouse button.on{background:linear-gradient(150deg,#EDF3FE,#E8F9F2);border-color:var(--mint);color:var(--ink);
+  box-shadow:0 10px 20px -18px rgba(10,122,96,.9)}
+.spouse button.on small{color:var(--mint-deep)}
+
+.check{display:flex;align-items:flex-start;gap:.6rem;margin-top:.1rem;border:1.5px solid var(--mint-line);
+  background:var(--mint-soft);border-radius:14px;padding:.75rem .8rem;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:1.5rem;height:1.5rem;margin:1px 0 0;
+  border:2px solid #9FC8BA;border-radius:7px;background:#fff;cursor:pointer;position:relative;display:grid;place-items:center}
+.check input:checked{background:var(--mint);border-color:var(--mint)}
+.check input:checked::after{content:"";width:.42rem;height:.78rem;border:solid #fff;border-width:0 3px 3px 0;
+  transform:rotate(42deg) translate(-1px,-1px)}
+.check span{font-size:.92rem;font-weight:900;color:var(--ink);line-height:1.45;letter-spacing:-.02em}
+.check span small{display:block;font-size:.79rem;font-weight:800;color:var(--mint-deep);margin-top:1px}
+
+/* ---------- 결과 ---------- */
+.result{border-radius:20px;overflow:hidden;border:1px solid #17395C;
+  background:linear-gradient(158deg,#16375C 0%,#102944 100%);box-shadow:0 22px 40px -30px rgba(16,41,68,.9)}
+.result__top{padding:1.1rem 1.05rem 1.15rem;position:relative}
+.result__top::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(255,205,110,.22),rgba(255,205,110,0) 70%)}
+.result__tag{font-size:.82rem;font-weight:900;color:#FFD479;letter-spacing:-.01em}
+.big{margin-top:.3rem;color:#fff;font-weight:900;font-size:clamp(2rem,10.5vw,2.9rem);line-height:1.14;letter-spacing:-.055em;
+  font-variant-numeric:tabular-nums}
+.big small{font-size:.5em;font-weight:900;letter-spacing:-.03em;margin-left:.1em}
+.big__sub{margin-top:.45rem;font-size:.85rem;font-weight:800;color:#A9C0D8}
+.big__sub b{color:#FFE8B8}
+.big__sub .nw{white-space:nowrap}
+
+.steps{background:#fff;border-top:1px solid var(--line-2);padding:.35rem .95rem .5rem}
+.steps dl{display:grid;gap:0}
+.steps .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:.58rem 0;
+  border-bottom:1px dashed var(--line-2)}
+.steps .row:last-child{border-bottom:0}
+.steps dt{font-size:.88rem;font-weight:800;color:var(--muted);letter-spacing:-.03em;white-space:nowrap}
+.steps dd{font-size:1.02rem;font-weight:900;color:var(--ink);letter-spacing:-.035em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps .row.is-key dt{color:var(--ink-2);font-weight:900}
+.steps .row.is-key dd{color:var(--sky-deep);font-size:1.1rem}
+.steps .row.is-minus dd{color:var(--mint-deep)}
+.steps .row.is-zero dd{color:var(--muted)}
+
+details.ratebox{border-top:1px solid var(--line-2);background:#FCFAF5}
+details.ratebox summary{list-style:none;cursor:pointer;padding:.7rem .95rem;font-size:.86rem;font-weight:900;
+  color:var(--sky-deep);display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.ratebox summary::-webkit-details-marker{display:none}
+details.ratebox summary::after{content:"＋";font-size:1rem;color:var(--sky)}
+details.ratebox[open] summary::after{content:"−"}
+table.rates{width:100%;border-collapse:collapse;font-size:.84rem}
+table.rates th,table.rates td{border-top:1px solid var(--line-2);padding:.5rem .95rem;text-align:right;font-variant-numeric:tabular-nums}
+table.rates th{background:#F7F3EA;color:var(--ink-2);font-weight:900;font-size:.79rem}
+table.rates td:first-child,table.rates th:first-child{text-align:left}
+table.rates tr.on td{background:#FFF7DE;color:var(--ink);font-weight:900}
+table.rates tr.on td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+
+/* 현금 카드 */
+.cash{margin-top:12px;border-radius:20px;border:1.5px solid var(--gold-line);background:linear-gradient(150deg,#FFFAEE,#FFF4DC);
+  padding:1rem .95rem 1.05rem;box-shadow:0 16px 30px -28px rgba(169,111,6,.7)}
+.cash__head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cash__head h3{font-size:1rem;font-weight:900;color:var(--ink);letter-spacing:-.04em}
+.cash__head span{font-size:.75rem;font-weight:900;color:var(--gold);background:#fff;border:1px solid var(--gold-line);
+  padding:.1rem .45rem;border-radius:999px}
+.cash__big{margin-top:.35rem;font-size:clamp(1.5rem,8vw,2rem);font-weight:900;color:var(--rose-deep);letter-spacing:-.05em;
+  line-height:1.16;font-variant-numeric:tabular-nums}
+.cash__big small{font-size:.52em;font-weight:900;margin-left:.1em}
+.cash ul{list-style:none;margin-top:.6rem;display:grid;gap:0}
+.cash li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:.44rem 0;
+  border-top:1px dashed rgba(169,111,6,.25);font-size:.87rem}
+.cash li:first-child{border-top:0}
+.cash li span{color:var(--body);font-weight:800;letter-spacing:-.02em}
+.cash li b{color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cash li.total span{color:var(--ink);font-weight:900}
+.cash li.total b{color:var(--rose-deep);font-size:1.05rem}
+.note{margin-top:.55rem;font-size:.77rem;line-height:1.6;color:var(--muted);font-weight:700}
+.cash .note{color:#8A6A2C}
+
+/* 1차 vs 2차 */
+.vs{margin-top:14px}
+.vs__none{border-radius:14px;border:1.5px dashed var(--line);background:#FBF7EF;padding:.75rem .8rem;
+  font-size:.86rem;font-weight:800;color:var(--ink-2);line-height:1.55;letter-spacing:-.02em;margin-top:.5rem}
+.vs__head{font-size:.95rem;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.vs__head b{color:var(--rose-deep)}
+.vs__row{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin-top:.55rem}
+.vs__item{border-radius:16px;padding:.75rem .7rem;border:1.5px solid var(--line);background:#fff;min-width:0}
+.vs__item.is-a{border-color:var(--mint-line);background:linear-gradient(160deg,#F3FCF8,#FFF)}
+.vs__item.is-b{border-color:var(--rose-line);background:linear-gradient(160deg,#FFF5F6,#FFF)}
+.vs__lab{font-size:.76rem;font-weight:900;color:var(--muted);letter-spacing:-.02em;line-height:1.35}
+.vs__item.is-a .vs__lab{color:var(--mint-deep)}
+.vs__item.is-b .vs__lab{color:var(--rose-deep)}
+.vs__num{margin-top:.25rem;font-size:1.12rem;font-weight:900;color:var(--ink);letter-spacing:-.045em;line-height:1.2;
+  font-variant-numeric:tabular-nums;word-break:keep-all}
+.vs__item.is-b .vs__num{color:var(--rose-deep)}
+.vs__sub{margin-top:.3rem;font-size:.75rem;font-weight:800;color:var(--muted);line-height:1.4}
+.vs__sub b{color:var(--ink)}
+.vs__arrow{align-self:center;font-size:1.1rem;color:#B7C3D2;font-weight:900}
+.vs__totals{display:grid;gap:6px;margin-top:.6rem}
+.vs__sum{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .5rem;
+  font-size:.86rem;font-weight:900;color:var(--body);background:#FBF7EF;border:1px dashed var(--line);
+  border-radius:13px;padding:.6rem .7rem;letter-spacing:-.02em}
+.vs__sum b{color:var(--rose-deep);font-size:1.06rem;letter-spacing:-.04em;white-space:nowrap}
+.vs__sum.is-once{background:#fff;border-style:solid;border-color:var(--line-2)}
+.vs__sum.is-once b{color:var(--ink-2)}
+
+/* ---------- 상속플랜 구조 ---------- */
+.plan{display:grid;gap:10px;margin-top:.2rem}
+@media (min-width:640px){.plan{grid-template-columns:1fr 1fr}}
+.plan__box{border-radius:18px;border:1.5px solid;padding:.9rem .85rem 1rem}
+.plan__box.good{border-color:var(--mint-line);background:linear-gradient(160deg,#F1FCF7,#FFF)}
+.plan__box.bad{border-color:var(--rose-line);background:linear-gradient(160deg,#FFF4F5,#FFF)}
+.plan__title{display:flex;align-items:center;gap:7px;font-size:.98rem;font-weight:900;letter-spacing:-.04em}
+.plan__box.good .plan__title{color:var(--mint-deep)}
+.plan__box.bad .plan__title{color:var(--rose-deep)}
+.plan__title span{font-size:1.1rem}
+.plan dl{margin-top:.55rem}
+.plan .prow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:.42rem 0;
+  border-top:1px solid rgba(20,48,79,.08)}
+.plan .prow:first-child{border-top:0}
+.plan dt{font-size:.82rem;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.plan dd{font-size:.95rem;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.plan__res{margin-top:.55rem;font-size:.82rem;font-weight:900;line-height:1.5;letter-spacing:-.02em;
+  border-radius:12px;padding:.55rem .6rem}
+.plan__box.good .plan__res{background:#DFF6EC;color:var(--mint-deep)}
+.plan__box.bad .plan__res{background:#FFE3E7;color:var(--rose-deep)}
+.caution{margin-top:11px;border-left:4px solid var(--gold);background:#FFF9E9;border-radius:0 14px 14px 0;padding:.75rem .85rem}
+.caution h4{margin:0 0 .25rem;font-size:.86rem;font-weight:900;color:var(--gold);letter-spacing:-.02em}
+.caution ul{list-style:none;display:grid;gap:.3rem}
+.caution li{font-size:.84rem;font-weight:700;color:var(--body);line-height:1.55;padding-left:1rem;position:relative}
+.caution li::before{content:"";position:absolute;left:0;top:.55em;width:.4rem;height:.4rem;border-radius:50%;background:var(--gold-line)}
+
+/* ---------- 타임라인 ---------- */
+.tl{margin-top:.3rem;position:relative;padding-left:1.65rem}
+.tl::before{content:"";position:absolute;left:.5rem;top:.55rem;bottom:.7rem;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#BFD4F5,#CFE9DF 55%,#F6D3DA)}
+.tl__item{position:relative;padding:.55rem 0 .7rem}
+.tl__item::before{content:"";position:absolute;left:-1.42rem;top:.82rem;width:.9rem;height:.9rem;border-radius:50%;
+  background:#fff;border:3px solid var(--sky);box-shadow:0 0 0 3px #FFF}
+.tl__item:nth-child(2)::before{border-color:#3E7BE0}
+.tl__item:nth-child(3)::before{border-color:var(--mint)}
+.tl__item:nth-child(4)::before{border-color:var(--rose)}
+.tl__when{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:900;color:var(--sky-deep);
+  background:var(--sky-soft);border:1px solid var(--sky-line);padding:.12rem .5rem;border-radius:999px}
+.tl__item:nth-child(3) .tl__when{color:var(--mint-deep);background:var(--mint-soft);border-color:var(--mint-line)}
+.tl__item:nth-child(4) .tl__when{color:var(--rose-deep);background:var(--rose-soft);border-color:var(--rose-line)}
+.tl__body{margin-top:.35rem;font-size:.9rem;font-weight:800;color:var(--ink);line-height:1.55;letter-spacing:-.02em}
+.tl__body small{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* 금지 3 */
+.ban{margin-top:14px;border-radius:18px;background:linear-gradient(160deg,#2A1120,#1B0A14);padding:.9rem .85rem 1rem;
+  color:#fff;box-shadow:0 20px 40px -32px rgba(27,10,20,.9)}
+.ban__head{display:flex;align-items:center;gap:7px;font-size:.98rem;font-weight:900;letter-spacing:-.03em;color:#FFC2CE}
+.ban ol{list-style:none;margin-top:.6rem;display:grid;gap:.55rem;counter-reset:ban}
+.ban li{counter-increment:ban;position:relative;padding-left:2rem;font-size:.9rem;font-weight:800;line-height:1.5;
+  color:#FFF;letter-spacing:-.02em}
+.ban li::before{content:counter(ban);position:absolute;left:0;top:0;width:1.45rem;height:1.45rem;border-radius:8px;
+  display:grid;place-items:center;background:#FF5C77;color:#fff;font-size:.82rem;font-weight:900}
+.ban li small{display:block;font-size:.79rem;font-weight:700;color:#D9B9C3;margin-top:2px;line-height:1.5}
+.do{margin-top:11px;border-radius:16px;border:1.5px solid var(--mint-line);background:var(--mint-soft);padding:.8rem .85rem}
+.do h4{font-size:.88rem;font-weight:900;color:var(--mint-deep);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.do ul{list-style:none;margin-top:.4rem;display:grid;gap:.32rem}
+.do li{font-size:.85rem;font-weight:800;color:var(--ink);line-height:1.5;padding-left:1.15rem;position:relative;letter-spacing:-.02em}
+.do li::before{content:"●";position:absolute;left:0;top:0;font-size:.55rem;color:var(--mint);line-height:2.2}
+
+/* ---------- CTA ---------- */
+.cta{border-radius:24px;padding:1.25rem 1.05rem 1.2rem;margin-top:4px;text-align:center;
+  background:linear-gradient(155deg,#16375C,#0F2A45);box-shadow:0 24px 46px -34px rgba(12,31,53,.9)}
+.cta h2{color:#fff;font-size:1.2rem;font-weight:900;letter-spacing:-.045em;line-height:1.35}
+.cta p{margin-top:.4rem;font-size:.88rem;color:#C6D6E6;font-weight:700;line-height:1.6}
+.cta__btns{display:grid;gap:8px;margin-top:.9rem}
+.cta__call{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  background:linear-gradient(135deg,#14B08B,#0A7A60);color:#fff;font-weight:900;font-size:1.12rem;
+  padding:.95rem 1rem;border-radius:16px;letter-spacing:-.02em;box-shadow:0 16px 30px -20px rgba(10,122,96,.9)}
+.cta__call b{letter-spacing:.01em}
+.cta__copy{border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:900;
+  font-size:.92rem;padding:.7rem;border-radius:14px;cursor:pointer}
+.cta__name{margin-top:.85rem;font-size:.88rem;font-weight:900;color:#FFD479;letter-spacing:-.01em}
+
+.foot{padding:1.1rem .4rem 0;text-align:center}
+.foot p{font-size:.74rem;line-height:1.7;color:var(--muted);font-weight:700}
+.foot p + p{margin-top:.5rem}
+.foot b{color:var(--ink-2)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;font-size:.86rem;font-weight:900;padding:.6rem 1rem;border-radius:999px;
+  box-shadow:0 18px 30px -18px rgba(20,48,79,.9);transition:opacity .18s,transform .18s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">🏛️</span>
+      <div class="brand__txt">
+        <strong>신후선 팀장</strong>
+        <small>우리 집 상속세 간이 계산기</small>
+      </div>
+    </div>
+    <div class="topbar__call">
+      <a class="callbtn" href="tel:01057657410"><span aria-hidden="true">📞</span> 010-5765-7410</a>
+    </div>
+    <button type="button" class="copybtn" id="copyPhoneBtn">번호 복사</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <span class="hero__eyebrow"><span aria-hidden="true">🧾</span> 1분 모의계산 · 가입 없음</span>
+    <h1>우리 집 <em>상속세</em>,<br>얼마일까요?</h1>
+    <p class="hero__lead">집 한 채와 예금만 넣어 보세요. <b>예상 상속세</b>와 <b>6개월 안에 필요한 현금</b>을 바로 보여 드립니다.</p>
+    <div class="hero__chips">
+      <span>아파트 20억 예시</span>
+      <span>배우자 생존</span>
+      <span>신고 3% 공제</span>
+    </div>
+    <p class="hero__note">현행 「상속세 및 증여세법」 세율·공제 기준</p>
+  </section>
+
+  <div class="fsbar" role="group" aria-label="글씨 크기 조절">
+    <span class="fsbar__label">글씨 크기</span>
+    <div class="fsbar__btns">
+      <button type="button" data-fs="base" class="on" aria-pressed="true">기본</button>
+      <button type="button" data-fs="lg" aria-pressed="false">크게</button>
+      <button type="button" data-fs="xl" aria-pressed="false">아주 크게</button>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <section class="card" id="sec1">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div>
+        <h2>우리 집 재산 입력</h2>
+        <p>아는 만큼만 넣으셔도 됩니다</p>
+      </div>
+    </div>
+    <p class="sec-lead">집 시세를 <b>20억</b>으로 놓고 먼저 눌러 보세요. 숫자는 <b>만 원</b> 단위입니다.</p>
+
+    <div class="field field--first">
+      <label for="prop">부동산 · 아파트 시세
+        <span class="lab-sub">지금 시세로 넣으세요</span>
+      </label>
+      <div class="numrow">
+        <button type="button" class="step" data-t="prop" data-d="-1" data-step="1000" aria-label="부동산 시세 1,000만 원 줄이기">−</button>
+        <div class="numbox"><input id="prop" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="200000" data-def="200000"><span class="unit">만원</span></div>
+        <button type="button" class="step" data-t="prop" data-d="1" data-step="1000" aria-label="부동산 시세 1,000만 원 늘리기">+</button>
+      </div>
+      <p class="kr-amount" id="propKr">= 20억 원</p>
+      <div class="chips" data-for="prop" role="group" aria-label="부동산 시세 빠른 선택">
+        <button type="button" data-v="30000">3억</button>
+        <button type="button" data-v="50000">5억</button>
+        <button type="button" data-v="100000">10억</button>
+        <button type="button" data-v="150000">15억</button>
+        <button type="button" data-v="200000" class="on">20억</button>
+        <button type="button" data-v="300000">30억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fin">금융재산
+        <span class="lab-sub">예금 · 주식 · 보험금 · 퇴직금</span>
+      </label>
+      <div class="numrow">
+        <button type="button" class="step" data-t="fin" data-d="-1" data-step="500" aria-label="금융재산 500만 원 줄이기">−</button>
+        <div class="numbox"><input id="fin" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="0" data-def="0"><span class="unit">만원</span></div>
+        <button type="button" class="step" data-t="fin" data-d="1" data-step="500" aria-label="금융재산 500만 원 늘리기">+</button>
+      </div>
+      <p class="kr-amount muted" id="finKr">= 0원</p>
+      <div class="chips" data-for="fin" role="group" aria-label="금융재산 빠른 선택">
+        <button type="button" data-v="0" class="on">없음</button>
+        <button type="button" data-v="5000">5,000만</button>
+        <button type="button" data-v="10000">1억</button>
+        <button type="button" data-v="30000">3억</button>
+        <button type="button" data-v="50000">5억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="gift">10년 안에 미리 준 사전증여 재산
+        <span class="lab-sub">상속인에게 준 것은 10년, 그 외는 5년까지 합산됩니다</span>
+      </label>
+      <div class="numrow">
+        <button type="button" class="step" data-t="gift" data-d="-1" data-step="1000" aria-label="사전증여 재산 1,000만 원 줄이기">−</button>
+        <div class="numbox"><input id="gift" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="0" data-def="0"><span class="unit">만원</span></div>
+        <button type="button" class="step" data-t="gift" data-d="1" data-step="1000" aria-label="사전증여 재산 1,000만 원 늘리기">+</button>
+      </div>
+      <p class="kr-amount muted" id="giftKr">= 0원</p>
+      <div class="chips" data-for="gift" role="group" aria-label="사전증여 빠른 선택">
+        <button type="button" data-v="0" class="on">없음</button>
+        <button type="button" data-v="10000">1억</button>
+        <button type="button" data-v="30000">3억</button>
+        <button type="button" data-v="50000">5억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="debt">빼야 할 빚
+        <span class="lab-sub">대출 · 임대보증금 · 카드 미결제액</span>
+      </label>
+      <div class="numrow">
+        <button type="button" class="step" data-t="debt" data-d="-1" data-step="500" aria-label="빚 500만 원 줄이기">−</button>
+        <div class="numbox"><input id="debt" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="0" data-def="0"><span class="unit">만원</span></div>
+        <button type="button" class="step" data-t="debt" data-d="1" data-step="500" aria-label="빚 500만 원 늘리기">+</button>
+      </div>
+      <p class="kr-amount muted" id="debtKr">= 0원</p>
+      <div class="chips" data-for="debt" role="group" aria-label="빚 빠른 선택">
+        <button type="button" data-v="0" class="on">없음</button>
+        <button type="button" data-v="10000">1억</button>
+        <button type="button" data-v="30000">3억</button>
+        <button type="button" data-v="50000">5억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>배우자 생존 여부</label>
+      <div class="spouse" role="group" aria-label="배우자 생존 여부">
+        <button type="button" data-spouse="yes" class="on" aria-pressed="true">배우자 생존<small>최소 5억 공제</small></button>
+        <button type="button" data-spouse="no" aria-pressed="false">배우자 없음<small>일괄 5억만 공제</small></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="check" for="credit">
+        <input type="checkbox" id="credit" checked>
+        <span>자진신고세액공제 3% 적용<small>기한 안에 신고하면 산출세액의 3%를 깎아 줍니다</small></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="card" id="sec2">
+    <div class="sec-head">
+      <span class="sec-num rose" aria-hidden="true">02</span>
+      <div>
+        <h2>예상 상속세 · 6개월 현금</h2>
+        <p>입력하는 대로 바로 바뀝니다</p>
+      </div>
+    </div>
+    <p class="sec-lead">계산 순서는 <b>(재산 − 빚 + 사전증여 − 공제) × 세율 − 누진공제</b>입니다. 여기서 신고 공제 3%를 뺍니다.</p>
+
+    <div class="result">
+      <div class="result__top">
+        <p class="result__tag">예상 상속세 (신고세액공제 후)</p>
+        <p class="big" id="taxFinal">2억 3,280만<small> 원</small></p>
+        <p class="big__sub" id="taxSub">과세표준 <b>10억 원</b> · 40% 구간</p>
+      </div>
+      <div class="steps">
+        <dl>
+          <div class="row"><dt>상속재산</dt><dd id="rEstate">20억 원</dd></div>
+          <div class="row is-minus"><dt>상속공제</dt><dd id="rDed">− 10억 원</dd></div>
+          <div class="row is-key"><dt>과세표준</dt><dd id="rBase">10억 원</dd></div>
+          <div class="row"><dt>산출세액</dt><dd id="rTax">2억 4,000만 원</dd></div>
+          <div class="row is-minus"><dt>자진신고세액공제 3%</dt><dd id="rCredit">− 720만 원</dd></div>
+        </dl>
+      </div>
+      <details class="ratebox">
+        <summary>상속세 세율표 보기 (5단계 누진)</summary>
+        <table class="rates">
+          <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr></thead>
+          <tbody>
+            <tr data-band="1"><td>1억 원 이하</td><td>10%</td><td>없음</td></tr>
+            <tr data-band="2"><td>1억 ~ 5억 원</td><td>20%</td><td>1,000만 원</td></tr>
+            <tr data-band="3"><td>5억 ~ 10억 원</td><td>30%</td><td>6,000만 원</td></tr>
+            <tr data-band="4"><td>10억 ~ 30억 원</td><td>40%</td><td>1억 6,000만 원</td></tr>
+            <tr data-band="5"><td>30억 원 초과</td><td>50%</td><td>4억 6,000만 원</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+
+    <div class="cash">
+      <div class="cash__head">
+        <h3>6개월 안에 실제로 필요한 현금</h3>
+        <span>참고</span>
+      </div>
+      <p class="cash__big" id="cashTotal">6억 9,200만<small> 원</small></p>
+      <ul>
+        <li><span>상속세</span><b id="cashTax">2억 3,280만 원</b></li>
+        <li><span>취득세 참고 (주택 3.16%)</span><b id="cashAcq">6,320만 원</b></li>
+        <li><span>등기 · 법무 참고 (0.3%)</span><b id="cashFee">600만 원</b></li>
+        <li class="total"><span>합계</span><b id="cashSum">6억 9,200만 원</b></li>
+      </ul>
+      <p class="note" id="cashNote">세금은 집이 아니라 <b>현금</b>으로 냅니다. 6개월 안에 이 돈이 없으면 집을 급하게 팔아야 할 수 있습니다.</p>
+    </div>
+
+    <div class="vs" id="vsBox">
+      <p class="vs__head">배우자 공제로 <b>1차</b>를 줄여도, <b>2차</b>에서는 공제가 5억뿐입니다</p>
+      <div class="vs__row">
+        <div class="vs__item is-a">
+          <p class="vs__lab">1차 상속 (배우자 생존)</p>
+          <p class="vs__num" id="c1tax">2억 3,280만 원</p>
+          <p class="vs__sub">공제 <b id="c1ded">10억 원</b> 적용</p>
+        </div>
+        <div class="vs__arrow" aria-hidden="true">→</div>
+        <div class="vs__item is-b">
+          <p class="vs__lab">2차 상속 (자녀)</p>
+          <p class="vs__num" id="c2tax">4억 2,680만 원</p>
+          <p class="vs__sub">공제 <b>5억 원</b>만 적용</p>
+        </div>
+      </div>
+      <div class="vs__totals">
+        <p class="vs__sum"><span>두 번 합계</span> <b id="cSum">6억 5,960만 원</b></p>
+        <p class="vs__sum is-once"><span>배우자 없이 한 번에</span> <b id="cOnce">4억 2,680만 원</b></p>
+      </div>
+      <p class="vs__none" id="vsNone" hidden>배우자가 없으면 1차 상속에서 바로 자녀에게 넘어갑니다. 2차 상속은 없습니다.</p>
+      <p class="note" id="vsNote">2차는 같은 재산이 그대로 다시 상속된다고 본 계산입니다. 배우자가 실제로 물려받은 몫에만 세금이 매겨지면 2차 세액은 더 적고, 집값이 오르면 더 커집니다. 배우자 공제는 세금을 없애는 제도가 아니라 <b>다음 상속으로 미루는</b> 제도입니다.</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="card" id="sec3">
+    <div class="sec-head">
+      <span class="sec-num mint" aria-hidden="true">03</span>
+      <div>
+        <h2>6개월 현금, 이렇게 준비합니다</h2>
+        <p>상속플랜의 계약 구조</p>
+      </div>
+    </div>
+    <p class="sec-lead">같은 보험이라도 <b>누가 계약자(납입자)냐</b>에 따라 상속재산에 들어가기도, 빠지기도 합니다.</p>
+
+    <div class="plan">
+      <div class="plan__box good">
+        <p class="plan__title"><span aria-hidden="true">✅</span> 올바른 구조</p>
+        <dl>
+          <div class="prow"><dt>계약자 (보험료 납입)</dt><dd>자녀</dd></div>
+          <div class="prow"><dt>피보험자</dt><dd>부모님</dd></div>
+          <div class="prow"><dt>수익자 (보험금 받는 사람)</dt><dd>자녀</dd></div>
+        </dl>
+        <p class="plan__res">자녀가 자기 소득으로 납입 → 사망보험금은 자녀 재산 → 상속재산에서 빠짐</p>
+      </div>
+      <div class="plan__box bad">
+        <p class="plan__title"><span aria-hidden="true">⚠️</span> 잘못된 구조</p>
+        <dl>
+          <div class="prow"><dt>계약자 (보험료 납입)</dt><dd>부모님</dd></div>
+          <div class="prow"><dt>피보험자</dt><dd>부모님</dd></div>
+          <div class="prow"><dt>수익자 (보험금 받는 사람)</dt><dd>자녀</dd></div>
+        </dl>
+        <p class="plan__res">부모님이 낸 보험 → 사망보험금이 상속재산에 합산 → 상속세가 늘어남</p>
+      </div>
+    </div>
+
+    <div class="caution">
+      <h4>가입 전에 꼭 확인하세요</h4>
+      <ul>
+        <li>부모님이 <b>75세를 넘으면</b> 가입 자체가 어려울 수 있습니다. 보험사·상품별 가입 연령을 먼저 확인하세요.</li>
+        <li>나중에 계약자를 자녀로 <b>바꾸면</b> 그 시점에 증여로 보아 증여세가 생길 수 있습니다. 처음부터 자녀 계약자로 시작해야 합니다.</li>
+        <li>자녀가 미성년이면 계약자·수익자 지정에 제한이 있을 수 있습니다.</li>
+        <li>세법과 약관은 사람마다 다릅니다. 설계 전에 세무·보험 전문가 확인이 필요합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="card" id="sec4">
+    <div class="sec-head">
+      <span class="sec-num ink" aria-hidden="true">04</span>
+      <div>
+        <h2>가족 유고 시 체크리스트</h2>
+        <p>순서를 놓치면 되돌릴 수 없습니다</p>
+      </div>
+    </div>
+
+    <div class="tl">
+      <div class="tl__item">
+        <span class="tl__when">즉시</span>
+        <p class="tl__body">사망진단서를 넉넉히(10부 이상) 떼고, 가족관계증명서를 준비합니다.
+          <small>유언장이 있는지 먼저 확인하고, 봉인은 열지 말고 그대로 둡니다.</small></p>
+      </div>
+      <div class="tl__item">
+        <span class="tl__when">1개월 안</span>
+        <p class="tl__body">금융거래 조회로 예금·대출·보험을 한 번에 확인합니다.
+          <small>상속재산 목록과 빚 목록을 표로 만들어 두면 세금과 분할이 훨씬 쉬워집니다.</small></p>
+      </div>
+      <div class="tl__item">
+        <span class="tl__when">3개월 안</span>
+        <p class="tl__body">빚이 많으면 상속포기·한정승인을 결정합니다.
+          <small>기한이 지나면 빚을 그대로 떠안습니다. 유언장이 있으면 가정법원 검인도 받습니다.</small></p>
+      </div>
+      <div class="tl__item">
+        <span class="tl__when">6개월 안</span>
+        <p class="tl__body">상속세와 취득세를 신고·납부합니다.
+          <small>사망일이 속한 달의 말일부터 6개월(배우자가 있거나 외국 거주면 9개월)입니다. 한 번에 못 내면 분납·연부연납을 신청하세요.</small></p>
+      </div>
+    </div>
+
+    <div class="ban">
+      <p class="ban__head"><span aria-hidden="true">🚫</span> 절대 금지 3가지</p>
+      <ol>
+        <li>전원 상속포기하지 마세요
+          <small>모두 포기하면 다음 순위(형제·조카)에게 빚이 넘어갑니다. 빚이 많으면 한 사람만 한정승인하고 나머지는 포기하세요.</small></li>
+        <li>부모님 계좌에서 돈을 빼지 마세요
+          <small>사망 후 인출은 상속재산 침해로 형사 문제가 될 수 있고, 세무조사에서도 불리합니다. 장례비도 증빙을 남기세요.</small></li>
+        <li>휴대폰을 해지하거나 잃어버리지 마세요
+          <small>본인인증과 금융 조회에 필요합니다. 통신사에 사망 사실을 알리되 회선은 약 1년 유지하세요.</small></li>
+      </ol>
+    </div>
+
+    <div class="do">
+      <h4><span aria-hidden="true">💡</span> 이렇게 하세요 (DO)</h4>
+      <ul>
+        <li>사망진단서·가족관계증명서를 먼저 넉넉히 확보</li>
+        <li>금융거래 조회로 예금·대출·보험을 한 번에 확인</li>
+        <li>재산과 빚을 표로 정리하고 가족회의를 한 번 엽니다</li>
+        <li>세금을 낼 현금이 있는지부터 확인하고, 없으면 분납·연부연납을 검토</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>숫자 하나 바뀌면<br>결론이 달라집니다</h2>
+    <p>집 시세·공제·보험 구조는 사람마다 다릅니다.<br>우리 집 기준으로 같이 한번 계산해 보시죠.</p>
+    <div class="cta__btns">
+      <a class="cta__call" href="tel:01057657410"><span aria-hidden="true">📞</span> <b>신후선 팀장 010-5765-7410</b></a>
+      <button type="button" class="cta__copy" id="copyPhoneBtn2">번호 복사하기</button>
+    </div>
+    <p class="cta__name">상담은 무료입니다 · 부담 없이 연락 주세요</p>
+  </section>
+
+  <footer class="foot">
+    <p><b>본 계산기는 현행 「상속세 및 증여세법」 기본 세율을 바탕으로 한 참고용 모의계산이며, 배우자 법정상속분·금융재산 공제·세법 개정 여부에 따라 실제 세액은 달라지므로 신고·설계 전 세무 전문가 확인이 필요합니다.</b></p>
+    <p>상속공제는 일괄공제 5억 원과 배우자 최소공제 5억 원만 반영했습니다. 자녀·연로자·장애인 공제, 금융재산 공제(최대 2억 원), 동거주택 공제는 넣지 않았습니다. 취득세는 시세와 공시가격의 차이, 1가구 1주택 특례(0.96%), 전용면적에 따라 달라집니다.</p>
+    <p>신후선 팀장 · 010-5765-7410</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">전화번호를 복사했습니다</div>
+
+<script>
+(function(){
+  "use strict";
+  var html = document.documentElement;
+
+  /* ---------- 글씨 크기 ---------- */
+  var fsBtns = Array.prototype.slice.call(document.querySelectorAll('.fsbar__btns button'));
+  fsBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-fs');
+      if (v === 'base') html.removeAttribute('data-fs');
+      else html.setAttribute('data-fs', v);
+      fsBtns.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ---------- 숫자 포맷 ---------- */
+  function won(v){ return Math.round(v); }
+  function fmtWon(w){
+    w = Math.max(0, Math.round(w / 10000) * 10000);
+    if (w === 0) return '0원';
+    var eok = Math.floor(w / 100000000);
+    var man = Math.round((w % 100000000) / 10000);
+    if (eok > 0 && man > 0) return eok.toLocaleString('ko-KR') + '억 ' + man.toLocaleString('ko-KR') + '만 원';
+    if (eok > 0) return eok.toLocaleString('ko-KR') + '억 원';
+    return man.toLocaleString('ko-KR') + '만 원';
+  }
+  function fmtShort(w){
+    w = Math.max(0, Math.round(w / 10000) * 10000);
+    if (w === 0) return {n:'0', u:'원'};
+    var eok = Math.floor(w / 100000000);
+    var man = Math.round((w % 100000000) / 10000);
+    if (eok > 0 && man > 0) return {n: eok.toLocaleString('ko-KR') + '억 ' + man.toLocaleString('ko-KR') + '만', u:' 원'};
+    if (eok > 0) return {n: eok.toLocaleString('ko-KR') + '억', u:' 원'};
+    return {n: man.toLocaleString('ko-KR') + '만', u:' 원'};
+  }
+
+  /* ---------- 상속세 계산 ---------- */
+  var BANDS = [
+    {max:100000000,  rate:0.10, ded:0,        label:'10% 구간',      band:'1'},
+    {max:500000000,  rate:0.20, ded:10000000, label:'20% 구간',      band:'2'},
+    {max:1000000000, rate:0.30, ded:60000000, label:'30% 구간',      band:'3'},
+    {max:3000000000, rate:0.40, ded:160000000,label:'40% 구간',      band:'4'},
+    {max:Infinity,   rate:0.50, ded:460000000,label:'50% 구간',      band:'5'}
+  ];
+  function bandOf(base){
+    for (var i=0;i<BANDS.length;i++){ if (base <= BANDS[i].max) return BANDS[i]; }
+    return BANDS[BANDS.length-1];
+  }
+  function taxOf(base){
+    if (base <= 0) return 0;
+    var b = bandOf(base);
+    return Math.max(0, base * b.rate - b.ded);
+  }
+
+  var inputs = {
+    prop: document.getElementById('prop'),
+    fin: document.getElementById('fin'),
+    gift: document.getElementById('gift'),
+    debt: document.getElementById('debt')
+  };
+  var krOut = {
+    prop: document.getElementById('propKr'),
+    fin: document.getElementById('finKr'),
+    gift: document.getElementById('giftKr'),
+    debt: document.getElementById('debtKr')
+  };
+  var spouse = 'yes';
+
+  var el = {
+    taxFinal: document.getElementById('taxFinal'),
+    taxSub: document.getElementById('taxSub'),
+    rEstate: document.getElementById('rEstate'),
+    rDed: document.getElementById('rDed'),
+    rBase: document.getElementById('rBase'),
+    rTax: document.getElementById('rTax'),
+    rCredit: document.getElementById('rCredit'),
+    cashTotal: document.getElementById('cashTotal'),
+    cashTax: document.getElementById('cashTax'),
+    cashAcq: document.getElementById('cashAcq'),
+    cashFee: document.getElementById('cashFee'),
+    cashSum: document.getElementById('cashSum'),
+    cashNote: document.getElementById('cashNote'),
+    c1tax: document.getElementById('c1tax'),
+    c1ded: document.getElementById('c1ded'),
+    c2tax: document.getElementById('c2tax'),
+    cSum: document.getElementById('cSum'),
+    cOnce: document.getElementById('cOnce')
+  };
+  var credit = document.getElementById('credit');
+  var vsBox = document.getElementById('vsBox');
+  var vsNone = document.getElementById('vsNone');
+  var rateRows = Array.prototype.slice.call(document.querySelectorAll('table.rates tbody tr'));
+
+  function setBig(node, wonValue){
+    var s = fmtShort(wonValue);
+    node.innerHTML = s.n + '<small>' + s.u + '</small>';
+  }
+
+  function render(){
+    var prop = Math.max(0, Number(inputs.prop.value) || 0) * 10000;
+    var fin  = Math.max(0, Number(inputs.fin.value) || 0) * 10000;
+    var gift = Math.max(0, Number(inputs.gift.value) || 0) * 10000;
+    var debt = Math.max(0, Number(inputs.debt.value) || 0) * 10000;
+
+    ['prop','fin','gift','debt'].forEach(function(k){
+      var v = Math.max(0, Number(inputs[k].value) || 0) * 10000;
+      krOut[k].textContent = '= ' + fmtWon(v);
+      krOut[k].classList.toggle('muted', v === 0);
+      var chips = document.querySelectorAll('.chips[data-for="' + k + '"] button');
+      Array.prototype.forEach.call(chips, function(c){
+        c.classList.toggle('on', String(Number(inputs[k].value) || 0) === c.getAttribute('data-v'));
+      });
+    });
+
+    var gross = Math.max(0, prop + fin + gift - debt);
+    var dedTotal = spouse === 'yes' ? 1000000000 : 500000000;
+    var ded = Math.min(dedTotal, gross);
+    var base = Math.max(0, gross - ded);
+    var band = bandOf(base);
+    var grossTax = taxOf(base);
+    var creditAmt = credit.checked ? grossTax * 0.03 : 0;
+    var finalTax = Math.max(0, grossTax - creditAmt);
+
+    el.rEstate.textContent = fmtWon(gross);
+    el.rDed.textContent = '− ' + fmtWon(ded);
+    el.rBase.textContent = fmtWon(base);
+    el.rTax.textContent = fmtWon(grossTax);
+    el.rCredit.textContent = '− ' + fmtWon(creditAmt);
+    el.rCredit.parentNode.classList.toggle('is-zero', creditAmt === 0);
+
+    setBig(el.taxFinal, finalTax);
+    el.taxSub.innerHTML = base > 0
+      ? '과세표준 <b>' + fmtWon(base) + '</b> · <span class="nw">' + Math.round(band.rate*100) + '% 구간</span> <span class="nw">· 누진공제 ' + fmtWon(band.ded) + '</span>'
+      : '공제 안에 들어 <b>낼 세금이 없습니다</b>';
+
+    rateRows.forEach(function(tr){
+      tr.classList.toggle('on', base > 0 && tr.getAttribute('data-band') === band.band);
+    });
+
+    /* 6개월 현금 */
+    var acq = prop * 0.0316;
+    var fee = prop * 0.003;
+    var cash = finalTax + acq + fee;
+    setBig(el.cashTotal, cash);
+    el.cashTax.textContent = fmtWon(finalTax);
+    el.cashAcq.textContent = fmtWon(acq);
+    el.cashFee.textContent = fmtWon(fee);
+    el.cashSum.textContent = fmtWon(cash);
+    el.cashNote.innerHTML = prop === 0
+      ? '부동산을 넣으시면 <b>취득세</b>까지 함께 계산해 드립니다. 세금은 집이 아니라 <b>현금</b>으로 냅니다.'
+      : '세금은 집이 아니라 <b>현금</b>으로 냅니다. 6개월 안에 이 돈이 없으면 집을 급하게 팔아야 할 수 있습니다.';
+
+    /* 1차 vs 2차 */
+    var secondDed = Math.min(500000000, gross);
+    var secondBase = Math.max(0, gross - secondDed);
+    var secondTax = Math.max(0, taxOf(secondBase) * (credit.checked ? 0.97 : 1));
+    var sum = finalTax + secondTax;
+    el.c1tax.textContent = fmtWon(finalTax);
+    el.c1ded.textContent = fmtWon(ded);
+    el.c2tax.textContent = fmtWon(secondTax);
+    el.cSum.textContent = fmtWon(sum);
+    el.cOnce.textContent = fmtWon(secondTax);
+
+    /* 배우자가 없으면 2차 상속이 없으므로 비교 숨김 */
+    var hasSpouse = spouse === 'yes';
+    Array.prototype.forEach.call(vsBox.children, function(ch){
+      ch.hidden = (ch === vsNone) ? hasSpouse : !hasSpouse;
+    });
+  }
+
+  /* ---------- 입력 이벤트 ---------- */
+  ['prop','fin','gift','debt'].forEach(function(k){
+    inputs[k].addEventListener('input', render);
+    inputs[k].addEventListener('change', render);
+    inputs[k].addEventListener('focus', function(){ inputs[k].select(); });
+    inputs[k].addEventListener('blur', function(){
+      var v = Number(inputs[k].value) || 0;
+      if (v < 0) inputs[k].value = 0;
+      render();
+    });
+  });
+
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  steps.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-t');
+      var d = Number(btn.getAttribute('data-d'));
+      var s = Number(btn.getAttribute('data-step'));
+      var cur = Number(inputs[t].value) || 0;
+      var next = Math.max(0, cur + d * s);
+      inputs[t].value = next;
+      render();
+    });
+  });
+
+  var chipsAll = Array.prototype.slice.call(document.querySelectorAll('.chips button'));
+  chipsAll.forEach(function(c){
+    c.addEventListener('click', function(){
+      var wrap = c.closest('.chips');
+      var t = wrap.getAttribute('data-for');
+      inputs[t].value = c.getAttribute('data-v');
+      render();
+    });
+  });
+
+  var spouseBtns = Array.prototype.slice.call(document.querySelectorAll('.spouse button'));
+  spouseBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      spouse = b.getAttribute('data-spouse');
+      spouseBtns.forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  credit.addEventListener('change', render);
+
+  /* ---------- 번호 복사 ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function copyPhone(){
+    var num = '010-5765-7410';
+    function done(){
+      toast.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1900);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = num;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+  document.getElementById('copyPhoneBtn').addEventListener('click', copyPhone);
+  document.getElementById('copyPhoneBtn2').addEventListener('click', copyPhone);
+
+  render();
+})();
+</script>
+</body>
+</html>
