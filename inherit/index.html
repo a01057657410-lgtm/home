@@ -257,7 +257,9 @@ table.rates tr.on td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 .plan__title{display:flex;align-items:center;gap:7px;font-size:.98rem;font-weight:900;letter-spacing:-.04em}
 .plan__box.good .plan__title{color:var(--mint-deep)}
 .plan__box.bad .plan__title{color:var(--rose-deep)}
-.plan__title span{font-size:1.1rem}
+.plan__title .badge{font-size:.7rem;font-weight:900;letter-spacing:-.01em;padding:.1rem .45rem;border-radius:999px;line-height:1.35}
+.plan__title .badge.ok{background:#0E9F7E;color:#fff}
+.plan__title .badge.no{background:#B8324A;color:#fff}
 .plan dl{margin-top:.55rem}
 .plan .prow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:.42rem 0;
   border-top:1px solid rgba(20,48,79,.08)}
@@ -569,7 +571,7 @@ table.rates tr.on td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 
     <div class="plan">
       <div class="plan__box good">
-        <p class="plan__title"><span aria-hidden="true">✅</span> 올바른 구조</p>
+        <p class="plan__title">올바른 구조 <span class="badge ok">권장</span></p>
         <dl>
           <div class="prow"><dt>계약자 (보험료 납입)</dt><dd>자녀</dd></div>
           <div class="prow"><dt>피보험자</dt><dd>부모님</dd></div>
@@ -578,7 +580,7 @@ table.rates tr.on td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
         <p class="plan__res">자녀가 자기 소득으로 납입 → 사망보험금은 자녀 재산 → 상속재산에서 빠짐</p>
       </div>
       <div class="plan__box bad">
-        <p class="plan__title"><span aria-hidden="true">⚠️</span> 잘못된 구조</p>
+        <p class="plan__title">잘못된 구조 <span class="badge no">주의</span></p>
         <dl>
           <div class="prow"><dt>계약자 (보험료 납입)</dt><dd>부모님</dd></div>
           <div class="prow"><dt>피보험자</dt><dd>부모님</dd></div>
