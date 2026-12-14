@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko" data-theme="mint" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>자전거도로 중앙선 침범 사고 판결 핵심 정리</title>
+<meta name="description" content="배상책임 80%·기왕증 50% 판결 요약 및 음성 안내">
+<meta name="theme-color" content="#EAF8E3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자전거도로 중앙선 침범 사고 판결 핵심 정리">
+<meta property="og:description" content="배상책임 80%·기왕증 50% 판결 요약 및 음성 안내">
+<meta name="twitter:card" content="summary">
+<meta name="format-detection" content="telephone=yes">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --r:18px; --shadow:0 6px 22px rgba(30,60,40,.09); --barh:0px;
+  --bg:#F3FAEF; --bg2:#E6F5DE; --hero1:#EAF8E3; --hero2:#D3EEC7;
+  --ink:#1B3D29; --sub:#40604C; --accent:#17663F; --accent2:#2F8A5A;
+  --line:#BFE0B1; --chip:#EFF9E9; --num:#0E5734; --hl:#DCF2CD; --hl2:#EDFAE5;
+  --white:#fff;
+}
+html[data-theme="peach"]{
+  --bg:#FFF9F1; --bg2:#FDEFDC; --hero1:#FDF2E5; --hero2:#F9DFC2;
+  --ink:#472F1D; --sub:#6A4A31; --accent:#A2571F; --accent2:#C27539;
+  --line:#EDCFAC; --chip:#FDF3E7; --num:#8A4517; --hl:#FBE4C8; --hl2:#FFF5EA;
+}
+html[data-theme="sky"]{
+  --bg:#F6FAFE; --bg2:#E5F1FB; --hero1:#E9F3FC; --hero2:#D2E5F7;
+  --ink:#19374F; --sub:#3E5D78; --accent:#2A6591; --accent2:#4A86B4;
+  --line:#BAD4EA; --chip:#EFF7FE; --num:#1E5887; --hl:#D7EAF9; --hl2:#EAF4FD;
+}
+html[data-theme="ivory"]{
+  --bg:#FDFCF7; --bg2:#F3EEDF; --hero1:#F8F4E8; --hero2:#ECE5D0;
+  --ink:#3A3527; --sub:#5D5745; --accent:#7A6636; --accent2:#9A8450;
+  --line:#DCD3BC; --chip:#FAF7EE; --num:#6C582B; --hl:#EFE8D2; --hl2:#FAF6EA;
+}
+html{font-size:18px; -webkit-text-size-adjust:100%}
+html[data-size="big"]{font-size:22px}
+html[data-size="big"] .cbtn .full{display:none}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+  background:linear-gradient(180deg,var(--hero1) 0%,var(--bg) 38%,var(--bg2) 100%);
+  background-attachment:fixed;
+  line-height:1.65; word-break:keep-all;
+  padding-bottom:40px;
+}
+body.playing{padding-bottom:124px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ── 상단 설정 바 ── */
+.bar{
+  position:sticky; top:0; z-index:60; max-height:150px; overflow:hidden;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:max-height .26s ease, opacity .2s ease, border-color .2s ease;
+}
+body.scrolled .bar{max-height:0; opacity:0; border-bottom-color:transparent}
+.bar-in{max-width:760px;margin:0 auto;padding:6px 8px;display:flex;flex-wrap:wrap;
+  gap:5px 8px;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.cbtn{
+  font-family:inherit; font-size:.65rem; font-weight:700; color:var(--ink);
+  background:var(--white); border:2px solid var(--line); border-radius:999px;
+  padding:8px 7px; cursor:pointer; display:flex; align-items:center; gap:3px;
+  min-height:38px; line-height:1.1; transition:.18s; white-space:nowrap;
+}
+.cbtn .full{display:inline}
+.cbtn:hover{transform:translateY(-1px)}
+.cbtn[aria-pressed="true"]{
+  border-color:var(--accent); box-shadow:0 0 0 3px var(--hl);
+  background:var(--chip); font-weight:800;
+}
+.cbtn .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.sizes{display:flex;gap:5px;align-items:center}
+.sz{font-family:inherit;font-size:.71rem;font-weight:800;color:var(--sub);background:var(--white);
+  border:2px solid var(--line);border-radius:999px;padding:6px 10px;min-height:35px;cursor:pointer}
+.nw{white-space:nowrap}
+.sz[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.barlabel{font-size:.68rem;font-weight:800;color:var(--sub);letter-spacing:.02em}
+
+/* ── 히어로 ── */
+.hero{margin:16px 0 12px;border-radius:24px;padding:22px 20px 20px;
+  background:linear-gradient(135deg,var(--hero1),var(--hero2));
+  border:1px solid var(--line); box-shadow:var(--shadow); position:relative; overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;
+  border-radius:50%;background:rgba(255,255,255,.45)}
+.hero .badge{display:inline-block;background:var(--white);color:var(--accent);font-weight:800;
+  font-size:.74rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);position:relative;z-index:1}
+.hero h1{margin:12px 0 8px;font-size:clamp(1.35rem,7vw,2.05rem);line-height:1.34;letter-spacing:-.02em;position:relative;z-index:1}
+.hero h1 .nw2{white-space:nowrap}
+.hero p{margin:0;font-size:.84rem;color:var(--sub);position:relative;z-index:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
+.tag{background:var(--white);border:1px solid var(--line);border-radius:999px;
+  padding:6px 11px;font-size:.74rem;font-weight:700;color:var(--sub)}
+
+/* ── 플레이어 (상단 고정) ── */
+.player{position:sticky; top:var(--barh); z-index:55;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:14px;margin:6px 0 20px;
+  transition:box-shadow .2s ease, padding .2s ease, margin .2s ease}
+body.scrolled .player{top:0; padding:8px 12px 10px; margin-left:-14px; margin-right:-14px;
+  border-radius:0 0 18px 18px; box-shadow:0 10px 26px rgba(0,0,0,.14);
+  display:grid; grid-template-columns:1fr auto; gap:7px 8px; align-items:center}
+body.scrolled .playbtn{grid-column:1; grid-row:1; min-height:48px; font-size:1rem}
+body.scrolled .prow{grid-column:2; grid-row:1; margin:0; justify-content:flex-end}
+body.scrolled .prow .time{display:none}
+body.scrolled .track{grid-column:1/-1; grid-row:2; margin-top:0; height:11px}
+body.scrolled .cap{grid-column:1/-1; grid-row:3; margin-top:0; padding:7px 11px}
+body.scrolled .cap .csec{display:none}
+body.scrolled .cap p{margin:0; font-size:.9rem; line-height:1.5; min-height:0; max-height:3em; overflow:hidden;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+body.scrolled .sp{padding:4px 10px; min-height:32px; font-size:.76rem}
+.playbtn{
+  width:100%; border:none; border-radius:14px; padding:16px 12px; cursor:pointer;
+  font-family:inherit; font-size:1.16rem; font-weight:900; color:#fff;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 32%, transparent);
+  display:flex;align-items:center;justify-content:center;gap:8px; min-height:60px;
+}
+.playbtn:active{transform:translateY(1px)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.speeds{display:flex;gap:6px}
+.sp{font-family:inherit;font-size:.8rem;font-weight:800;color:var(--sub);background:var(--chip);
+  border:2px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.sp[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.time{font-size:.8rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.track{height:14px;background:var(--chip);border-radius:999px;margin-top:8px;cursor:pointer;
+  border:1px solid var(--line); position:relative; touch-action:none}
+.prog{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .15s linear}
+.cap{margin-top:12px;background:var(--hl2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+body.scrolled .cap{margin-top:8px;padding:9px 12px}
+.cap .csec{font-size:.72rem;font-weight:900;color:var(--accent);letter-spacing:.02em}
+.cap p{margin:5px 0 0;font-size:1.02rem;font-weight:700;line-height:1.55;color:var(--ink);min-height:3.1em}
+.hint{margin:9px 2px 0;font-size:.72rem;color:var(--sub)}
+body.scrolled .hint{display:none}
+
+/* ── 구간 ── */
+.sec{margin:30px 0 0;scroll-margin-top:calc(var(--barh) + 180px)}
+.sechead{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+.sechead h2{flex:1 1 100%;margin:0;font-size:1.16rem;letter-spacing:-.01em;line-height:1.35;display:flex;align-items:center;gap:8px}
+.sechead h2 .ico{font-size:1.1rem}
+.gobtn{font-family:inherit;font-size:16px;font-weight:900;color:#fff;letter-spacing:-.01em;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  border:2px solid var(--accent);border-radius:999px;
+  padding:13px 20px;cursor:pointer;white-space:nowrap;min-height:54px;width:100%;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 34%, transparent);
+  transition:transform .15s,filter .15s,box-shadow .15s}
+.gobtn:hover{filter:brightness(1.07);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 42%, transparent)}
+.gobtn:active{transform:translateY(1px)}
+
+/* 문장 줄 */
+.ln{display:flex;align-items:flex-start;gap:10px;
+  background:var(--white);border:1px solid var(--line);border-left:5px solid transparent;
+  border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.98rem;font-weight:600;
+  color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.ln .lbody{flex:1;min-width:0}
+.ln small{display:block;font-size:.8rem;font-weight:600;color:var(--sub);margin-top:3px}
+.ln .fig{display:inline-block;font-size:1.12rem;font-weight:900;color:var(--num);margin-left:2px}
+.ln .em{color:var(--num);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent2) 55%, transparent);
+  text-decoration-thickness:6px;text-underline-offset:-2px}
+.ln:hover{border-color:var(--accent2)}
+.ln.on{background:var(--hl);border-left-color:var(--accent);border-color:var(--accent2);
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 16%, transparent);transform:scale(1.012)}
+.playdot{flex:none;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;
+  font-size:15px;font-weight:900;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 34%, transparent);
+  opacity:1;text-indent:2px}
+.ln.on .playdot{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.pnum{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:.82rem;font-weight:900;margin-right:8px;
+  vertical-align:2px;flex:none}
+
+/* 5가지 판단 카드 묶음 */
+.pts{background:var(--chip);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 4px;box-shadow:var(--shadow)}
+.pts .ln{margin:7px 0;border-left-width:0}
+.pts .ln.on{border-left-width:0}
+
+/* 기왕증 계산 */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.calc .c{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.calc .ck{display:block;font-size:.72rem;font-weight:800;color:var(--sub)}
+.calc .cv{font-size:1.3rem;font-weight:900;color:var(--num);letter-spacing:-.02em}
+.calcline{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  font-size:.86rem;font-weight:800;color:var(--sub);margin:2px 0 6px}
+.calcline b{font-size:1.02rem;color:var(--num)}
+.calcline .arrow{color:var(--accent2);font-weight:900}
+
+/* 손해액 표 */
+.ledger{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;margin:6px 0 0}
+.lrow{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;
+  border-bottom:1px dashed var(--line);transition:background .2s}
+.lrow:last-child{border-bottom:0}
+.lrow .lname{flex:1;min-width:0;font-size:.94rem;font-weight:700;color:var(--sub)}
+.lrow .lamt{font-size:1.16rem;font-weight:900;color:var(--num);letter-spacing:-.02em;white-space:nowrap}
+.lrow .lamt span{font-size:.78rem;margin-left:2px;color:var(--sub);font-weight:800}
+.lrow.on{background:var(--hl)}
+.lrow.on .playdot{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.lrow.total{background:var(--hl2);border-top:2px solid var(--line);border-bottom:0}
+.lrow.total .lname{color:var(--ink);font-weight:900}
+.lrow.total .lamt{font-size:1.3rem}
+.wcard{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden}
+.wcard .wtitle{padding:11px 14px;font-size:.82rem;font-weight:900;color:var(--accent);background:var(--hl2);
+  border-bottom:1px solid var(--line)}
+.finalcard{display:flex;align-items:center;gap:10px;margin-top:14px;padding:15px 16px 16px;
+  border-radius:20px;background:linear-gradient(135deg,var(--hero1),var(--hero2));
+  border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;transition:background .2s}
+.finalcard.on{border-color:var(--accent2);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 22%, transparent)}
+.finalcard:last-of-type{margin-bottom:4px}
+.finalcard .fbody{flex:1;min-width:0}
+.fclabel{font-size:.86rem;font-weight:800;color:var(--sub)}
+.fcamt{font-size:1.86rem;font-weight:900;color:var(--num);letter-spacing:-.03em;line-height:1.25}
+.finalcard.on .playdot{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+
+.note{font-size:.76rem;color:var(--sub);margin:12px 2px 0;line-height:1.6}
+
+/* 하단 명판 */
+footer{margin:34px 0 0}
+.plate{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;
+  text-align:center;box-shadow:var(--shadow)}
+.plate b{font-size:1.24rem;letter-spacing:-.01em}
+.plate .tel{display:block;font-size:1.42rem;font-weight:900;color:var(--num);margin:4px 0 12px;letter-spacing:.01em;white-space:nowrap}
+.call{display:block;text-decoration:none;background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;font-weight:900;font-size:1.06rem;padding:15px;border-radius:14px;min-height:56px}
+.fine{font-size:.72rem;color:var(--sub);margin:14px 4px 6px;line-height:1.65}
+
+/* 재생 중 하단 자막 */
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:70;transform:translateY(110%);
+  transition:transform .28s ease;background:color-mix(in srgb,var(--bg) 96%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  box-shadow:0 -6px 22px rgba(0,0,0,.08);padding:8px 12px 10px}
+body.playing .mini{transform:translateY(0)}
+.mini .mtrack{height:5px;background:var(--chip);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.mini .mprog{height:100%;width:0;background:var(--accent)}
+.mini .mrow{display:flex;align-items:center;gap:10px;margin-top:7px}
+.mini .mtext{flex:1;font-size:.86rem;font-weight:700;line-height:1.4;max-height:2.8em;overflow:hidden}
+.mini button{font-family:inherit;font-size:.8rem;font-weight:900;color:#fff;background:var(--accent);
+  border:none;border-radius:10px;padding:10px 13px;min-height:44px;cursor:pointer;flex:none}
+
+@media(min-width:720px){
+  .bar-in{flex-wrap:nowrap}
+  .cbtn{font-size:.8rem;padding:8px 13px}
+  .sz{font-size:.8rem;padding:7px 14px}
+  .sechead{flex-wrap:nowrap}
+  .sechead h2{flex:1 1 auto}
+  .gobtn{width:auto;padding:12px 18px}
+    .wrap{padding:0 20px}
+  .calc{grid-template-columns:repeat(4,1fr)}
+  body.scrolled .player{margin-left:0;margin-right:0;border-radius:0 0 18px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="chips" role="group" aria-label="화면 색상 선택">
+      <button class="cbtn" data-theme="mint"  aria-label="연한 민트" aria-pressed="true">🌿 <span class="full">연한 </span>민트</button>
+      <button class="cbtn" data-theme="peach" aria-label="따뜻한 피치" aria-pressed="false">🍑 <span class="full">따뜻한 </span>피치</button>
+      <button class="cbtn" data-theme="sky"   aria-label="스카이 블루" aria-pressed="false">🩵 스카이<span class="full">블루</span></button>
+      <button class="cbtn" data-theme="ivory" aria-label="깔끔 아이보리" aria-pressed="false">📄 <span class="full">깔끔 </span>아이보리</button>
+    </div>
+    <div class="sizes" role="group" aria-label="글씨 크기">
+      <span class="barlabel">글씨</span>
+      <button class="sz" data-size="normal" aria-pressed="true">보통</button>
+      <button class="sz" data-size="big" aria-pressed="false">크게</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">자전거도로 중앙선 침범 사고</span>
+    <h1>자전거도로 정면충돌 사고<br><span class="nw2">배상책임 80%</span> · <span class="nw2">기왕증 50%</span></h1>
+    <p>사지마비·맥브라이드 100% 영구장해 사례 판결 핵심 정리</p>
+    <div class="tags">
+      <span class="tag">56세 남성 · 성남시 탄천변</span>
+      <span class="tag">경추 6·7번 유합술</span>
+      <span class="tag">총 약 2억 4,908만 원</span>
+    </div>
+  </header>
+
+  <section class="player" id="player">
+    <button class="playbtn" id="playBtn" type="button"><span id="playIcon">🔊</span><span id="playTxt">음성으로 듣기</span></button>
+    <div class="prow">
+      <div class="speeds" role="group" aria-label="재생 속도">
+        <button class="sp" data-rate="1" aria-pressed="true">1.0x</button>
+        <button class="sp" data-rate="1.15" aria-pressed="false">1.15x</button>
+      </div>
+      <div class="time"><span id="tCur">0:00</span> / <span id="tAll">0:00</span></div>
+    </div>
+    <div class="track" id="track" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="prog" id="prog"></div>
+    </div>
+    <div class="cap">
+      <div class="csec" id="capSec">음성 안내</div>
+      <p id="capText">🔊 음성으로 듣기 버튼을 누르면, 화면에 보이는 글을 그대로 읽어 드립니다.</p>
+    </div>
+    <p class="hint">👉 읽어 주는 문장은 화면에서 표시되고, 그 자리로 화면이 따라갑니다. 글을 눌러도 그 부분부터 들을 수 있습니다.</p>
+    <audio id="au" src="guide.mp3" preload="metadata"></audio>
+  </section>
+
+  <section class="sec" id="sec1">
+    <div class="sechead"><h2><span class="ico">🚲</span>① 사고 개요</h2><button class="gobtn" data-go="sec1" type="button">👉 ▶ 여기부터 듣기</button></div>
+    <div class="grp">
+      <div class="ln" id="t-s1" data-line="s1"><div class="lbody">56세 남성이 성남시 탄천변 자전거도로에서 자전거를 타고 있었습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s2" data-line="s2"><div class="lbody">반대편에서 달려오던 자전거가 앞서가던 자전거를 추월하려고 <b>중앙선을 넘어왔고</b>, 결국 <b class="em">정면충돌</b> 사고가 났습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s3" data-line="s3"><div class="lbody">피해자는 경추 6번과 7번 <b>유합술</b>을 받았지만, 경수손상으로 <b class="em">사지마비</b>와 배뇨·배변장애가 남았습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s4" data-line="s4"><div class="lbody">맥브라이드 노동능력상실률 <span class="fig">100%</span>에 해당하는 <b>영구장해</b>였습니다.</div><span class="playdot">▶</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec2">
+    <div class="sechead"><h2><span class="ico">⚖️</span>② 배상책임 80% 판단</h2><button class="gobtn" data-go="sec2" type="button">👉 ▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s5" data-line="s5"><div class="lbody">가해자는 피해자에게도 <b class="em">50% 이상의 과실</b>이 있다고 주장했습니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s6" data-line="s6"><div class="lbody">전방주시를 소홀히 했고, 과거 간이식 수술과 기존 질환으로 운동능력이 떨어져 있었다는 이유였습니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s7" data-line="s7"><div class="lbody">중앙선을 침범하지 않은 피해자에게도 책임이 있을까요?</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s8" data-line="s8"><div class="lbody">법원은 다섯 가지 사정을 종합해 가해자의 배상책임을 <span class="fig">80%</span>로 제한했습니다.</div><span class="playdot">▶</span></div>
+    <div class="pts">
+      <div class="ln" id="t-s9" data-line="s9"><div class="lbody"><span class="pnum">1</span>자전거도로의 폭이 약 <b>2.6m</b>로 좁았습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s10" data-line="s10"><div class="lbody"><span class="pnum">2</span>중앙선이 <b>점선</b>으로 표시되어 있었습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s11" data-line="s11"><div class="lbody"><span class="pnum">3</span>자전거 <b>통행량이 많은</b> 것으로 예상되는 시간대였습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s12" data-line="s12"><div class="lbody"><span class="pnum">4</span>피해자에게도 반대편 자전거를 살피며 <b>방어운전</b>을 해야 할 주의의무가 있었습니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s13" data-line="s13"><div class="lbody"><span class="pnum">5</span>가해자 역시 <b>상당한 부상</b>을 입었습니다.</div><span class="playdot">▶</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec3">
+    <div class="sechead"><h2><span class="ico">🔍</span>③ 기왕증 50% · 개호비 8시간</h2><button class="gobtn" data-go="sec3" type="button">👉 ▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s14" data-line="s14"><div class="lbody">그런데 더 중요한 문제가 있었습니다. 바로 <b class="em">기왕증</b>입니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s15" data-line="s15"><div class="lbody">사고 직후 MRI 검사에서 피해자의 기존 <b>경추 퇴행성 변화</b>와 <b>후종인대 골화증</b>이 확인됐습니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s16" data-line="s16"><div class="lbody">후종인대 골화증은 척추 안쪽 인대가 뼈처럼 단단해지면서 척수가 지나가는 공간을 좁게 만드는 질환입니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s17" data-line="s17"><div class="lbody">법원은 이 기존 질환이 경수손상에 영향을 미쳤다고 보아 <b>기왕증 기여도를 <span class="fig">50%</span></b>로 인정했습니다.</div><span class="playdot">▶</span></div>
+    <div class="calc">
+      <div class="c"><span class="ck">전체 노동능력상실률</span><span class="cv">100%</span></div>
+      <div class="c"><span class="ck">기왕증 기여도</span><span class="cv">50%</span></div>
+      <div class="c"><span class="ck">사고로 인한 상실률</span><span class="cv">50%</span></div>
+      <div class="c"><span class="ck">가해자 배상책임</span><span class="cv">80%</span></div>
+    </div>
+    <div class="ln" id="t-s18" data-line="s18"><div class="lbody">전체 노동능력상실률은 100%, 기왕증 기여도는 50%, 사고로 인한 노동능력상실률은 50%입니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s19" data-line="s19"><div class="lbody">1억 원 손해라도 기왕증 50%를 빼면 5,000만 원, 여기에 책임 80%를 적용하면 <b class="em">4,000만 원</b>으로 줄어듭니다.</div><span class="playdot">▶</span></div>
+    <div class="calcline">
+      <span>1억 원 손해</span><span class="arrow">→</span><span>기왕증 50%</span>
+      <span class="arrow">→</span><b>5,000만 원</b><span class="arrow">→</span><span>책임 80%</span>
+      <span class="arrow">→</span><b>4,000만 원</b>
+    </div>
+    <div class="ln" id="t-s20" data-line="s20"><div class="lbody">또 신체감정에서는 하루 <b>16시간</b> 개호가 필요하다는 의견이 나왔지만, 법원은 하루 <b class="em">8시간</b> 개호만 인정했습니다.</div><span class="playdot">▶</span></div>
+  </section>
+
+  <section class="sec" id="sec4">
+    <div class="sechead"><h2><span class="ico">💰</span>④ 최종 손해배상액</h2><button class="gobtn" data-go="sec4" type="button">👉 ▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s21" data-line="s21"><div class="lbody">최종 손해배상액은 다음과 같습니다.</div><span class="playdot">▶</span></div>
+    <div class="ledger">
+      <div class="lrow" id="t-s22" data-line="s22"><span class="lname">일실수입</span><span class="lamt">약 4,988<span>만 원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s23" data-line="s23"><span class="lname">기왕치료비 및 보조구비</span><span class="lamt">약 1,476<span>만 원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s24" data-line="s24"><span class="lname">향후치료비</span><span class="lamt">약 5,050<span>만 원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s25" data-line="s25"><span class="lname">향후보조구비</span><span class="lamt">약 684<span>만 원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s26" data-line="s26"><span class="lname">개호비</span><span class="lamt">약 9,949<span>만 원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s27" data-line="s27"><span class="lname">자전거 수리비</span><span class="lamt">약 239<span>만 원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow total" id="t-s28" data-line="s28"><span class="lname">재산상 손해액 합계</span><span class="lamt">약 2억 2,385<span>만 원</span></span><span class="playdot">▶</span></div>
+    </div>
+    <div class="ln" id="t-s29" data-line="s29"><div class="lbody">여기에 가해자 책임비율 80%를 적용하고, 이미 받은 <b>보험금 1억 원</b>과 <b>형사공탁금 3천만 원</b>을 공제했습니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s30" data-line="s30"><div class="lbody">이어서 피해자와 가족의 <b>위자료</b>를 포함해 추가 배상액을 인정했습니다.</div><span class="playdot">▶</span></div>
+    <div class="wcard">
+      <div class="wtitle">위자료 · 추가 인정 배상액</div>
+      <div class="lrow" id="t-s31" data-line="s31"><span class="lname">피해자</span><span class="lamt">89,081,412<span>원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s32" data-line="s32"><span class="lname">배우자</span><span class="lamt">20,000,000<span>원</span></span><span class="playdot">▶</span></div>
+      <div class="lrow" id="t-s33" data-line="s33"><span class="lname">딸</span><span class="lamt">10,000,000<span>원</span></span><span class="playdot">▶</span></div>
+    </div>
+    <div class="finalcard" id="t-s34" data-line="s34">
+      <div class="fbody">
+        <div class="fclabel">기존에 받은 금액까지 합치면</div>
+        <div class="fcamt">약 2억 4,908만 원</div>
+      </div>
+      <span class="playdot">▶</span>
+    </div>
+  </section>
+
+  <section class="sec" id="sec5">
+    <div class="sechead"><h2><span class="ico">📢</span>⑤ 꼭 기억하실 4가지</h2><button class="gobtn" data-go="sec5" type="button">👉 ▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s35" data-line="s35"><div class="lbody">이 판결에서 꼭 기억하셔야 할 <b>네 가지</b>입니다.</div><span class="playdot">▶</span></div>
+    <div class="pts">
+      <div class="ln" id="t-s36" data-line="s36"><div class="lbody"><span class="pnum">1</span>중앙선 침범 사고라고 해서 상대방의 과실이 <b>항상 100%</b>가 되는 것은 아닙니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s37" data-line="s37"><div class="lbody"><span class="pnum">2</span><b>과실비율과 기왕증 기여도는 별개의 문제</b>입니다. 기존 질환이 사고로 인한 장해에 얼마나 영향을 미쳤는지가 중요합니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s38" data-line="s38"><div class="lbody"><span class="pnum">3</span>민사상 손해배상의 <b>맥브라이드 장해율</b>과 <b>개인보험의 후유장해 지급률</b>은 다릅니다. 배상책임에서 인정된 기왕증 기여도를 개인보험에 그대로 적용해서는 안 됩니다.</div><span class="playdot">▶</span></div>
+      <div class="ln" id="t-s39" data-line="s39"><div class="lbody"><span class="pnum">4</span>자전거 사고를 당했다면 상대방 배상책임보험뿐 아니라 본인의 <b>상해후유장해보험</b>, <b>상해수술비</b>, <b>지자체 자전거보험</b>도 함께 확인하셔야 합니다.</div><span class="playdot">▶</span></div>
+    </div>
+    <div class="ln" id="t-s40" data-line="s40"><div class="lbody">중증 사고일수록 과실비율과 장해율만 보지 마시고, <b>기왕증 · 노동능력상실률 · 개호비 · 향후치료비 · 기대여명</b>까지 함께 살펴야 합니다.</div><span class="playdot">▶</span></div>
+    <div class="ln" id="t-s41" data-line="s41"><div class="lbody">궁금하신 점은 <b class="nw">신후선 팀장 010-5765-7410</b>으로 연락 주세요.</div><span class="playdot">▶</span></div>
+    <p class="note">※ 위 내용은 자전거도로 중앙선 침범 사고 판결 안내 글의 수치를 그대로 정리한 것입니다. 판결은 개별 사실관계와 보험약관에 따라 결과가 달라질 수 있습니다.</p>
+  </section>
+
+  <footer>
+    <div class="plate">
+      <b>신후선 팀장</b>
+      <span class="tel">010-5765-7410</span>
+      <a class="call" href="tel:01057657410">📞 전화 걸기</a>
+    </div>
+    <p class="fine">이 페이지는 고객 안내용으로 만든 자료입니다. 검색에는 노출되지 않습니다.</p>
+  </footer>
+</div>
+
+<div class="mini" id="mini">
+  <div class="mtrack"><div class="mprog" id="mprog"></div></div>
+  <div class="mrow">
+    <div class="mtext" id="mtext"></div>
+    <button id="miniBtn" type="button">⏸ 일시정지</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const D = {"duration":239.401,"sections":[{"id":"sec1","title":"① 사고 개요","start":0.54},{"id":"sec2","title":"② 배상책임 80% 판단","start":27.28},{"id":"sec3","title":"③ 기왕증 50% · 개호비 8시간","start":73.062},{"id":"sec4","title":"④ 최종 손해배상액","start":126.533},{"id":"sec5","title":"⑤ 꼭 기억하실 4가지","start":177.219}],"lines":[{"id":"s1","sec":"sec1","text":"56세 남성이 성남시 탄천변 자전거도로에서 자전거를 타고 있었습니다.","start":0.6,"end":5.824,"target":"t-s1","secTitle":"① 사고 개요"},{"id":"s2","sec":"sec1","text":"반대편에서 달려오던 자전거가 앞서가던 자전거를 추월하려고 중앙선을 넘어왔고, 결국 정면충돌 사고가 났습니다.","start":6.174,"end":13.88,"target":"t-s2","secTitle":"① 사고 개요"},{"id":"s3","sec":"sec1","text":"피해자는 경추 6번과 7번 유합술을 받았지만, 경수손상으로 사지마비와 배뇨·배변장애가 남았습니다.","start":14.23,"end":21.599,"target":"t-s3","secTitle":"① 사고 개요"},{"id":"s4","sec":"sec1","text":"맥브라이드 노동능력상실률 100%에 해당하는 영구장해였습니다.","start":21.949,"end":26.44,"target":"t-s4","secTitle":"① 사고 개요"},{"id":"s5","sec":"sec2","text":"가해자는 피해자에게도 50% 이상의 과실이 있다고 주장했습니다.","start":27.34,"end":31.923,"target":"t-s5","secTitle":"② 배상책임 80% 판단"},{"id":"s6","sec":"sec2","text":"전방주시를 소홀히 했고, 과거 간이식 수술과 기존 질환으로 운동능력이 떨어져 있었다는 이유였습니다.","start":32.273,"end":39.055,"target":"t-s6","secTitle":"② 배상책임 80% 판단"},{"id":"s7","sec":"sec2","text":"중앙선을 침범하지 않은 피해자에게도 책임이 있을까요?","start":39.405,"end":42.782,"target":"t-s7","secTitle":"② 배상책임 80% 판단"},{"id":"s8","sec":"sec2","text":"법원은 다섯 가지 사정을 종합해 가해자의 배상책임을 80%로 제한했습니다.","start":43.132,"end":48.656,"target":"t-s8","secTitle":"② 배상책임 80% 판단"},{"id":"s9","sec":"sec2","text":"첫째, 자전거도로의 폭이 약 2.6미터로 좁았습니다.","start":49.006,"end":52.986,"target":"t-s9","secTitle":"② 배상책임 80% 판단"},{"id":"s10","sec":"sec2","text":"둘째, 중앙선이 점선으로 표시되어 있었습니다.","start":53.336,"end":56.818,"target":"t-s10","secTitle":"② 배상책임 80% 판단"},{"id":"s11","sec":"sec2","text":"셋째, 자전거 통행량이 많은 것으로 예상되는 시간대였습니다.","start":57.168,"end":61.576,"target":"t-s11","secTitle":"② 배상책임 80% 판단"},{"id":"s12","sec":"sec2","text":"넷째, 피해자에게도 반대편 자전거를 살피며 방어운전을 해야 할 주의의무가 있었습니다.","start":61.926,"end":68.296,"target":"t-s12","secTitle":"② 배상책임 80% 판단"},{"id":"s13","sec":"sec2","text":"다섯째, 가해자 역시 상당한 부상을 입었습니다.","start":68.646,"end":72.222,"target":"t-s13","secTitle":"② 배상책임 80% 판단"},{"id":"s14","sec":"sec3","text":"그런데 더 중요한 문제가 있었습니다. 바로 기왕증입니다.","start":73.122,"end":77.95,"target":"t-s14","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s15","sec":"sec3","text":"사고 직후 엠알아이 검사에서 피해자의 기존 경추 퇴행성 변화와 후종인대 골화증이 확인됐습니다.","start":78.3,"end":84.74,"target":"t-s15","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s16","sec":"sec3","text":"후종인대 골화증은 척추 안쪽 인대가 뼈처럼 단단해지면서 척수가 지나가는 공간을 좁게 만드는 질환입니다.","start":85.09,"end":92.312,"target":"t-s16","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s17","sec":"sec3","text":"법원은 이 기존 질환이 경수손상에 영향을 미쳤다고 보아 기왕증 기여도를 50%로 인정했습니다.","start":92.662,"end":99.81,"target":"t-s17","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s18","sec":"sec3","text":"전체 노동능력상실률은 100퍼센트, 기왕증 기여도는 50퍼센트, 사고로 인한 노동능력상실률은 50퍼센트입니다.","start":100.16,"end":108.916,"target":"t-s18","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s19","sec":"sec3","text":"1억 원 손해라도 기왕증 50%를 빼면 5,000만 원, 여기에 책임 80%를 적용하면 4,000만 원으로 줄어듭니다.","start":109.266,"end":117.365,"target":"t-s19","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s20","sec":"sec3","text":"또 신체감정에서는 하루 16시간 개호가 필요하다는 의견이 나왔지만, 법원은 하루 8시간 개호만 인정했습니다.","start":117.715,"end":125.693,"target":"t-s20","secTitle":"③ 기왕증 50% · 개호비 8시간"},{"id":"s21","sec":"sec4","text":"최종 손해배상액은 다음과 같습니다.","start":126.593,"end":129.113,"target":"t-s21","secTitle":"④ 최종 손해배상액"},{"id":"s22","sec":"sec4","text":"일실수입 약 4,988만 원.","start":129.463,"end":132.376,"target":"t-s22","secTitle":"④ 최종 손해배상액"},{"id":"s23","sec":"sec4","text":"기왕치료비 및 보조구비 약 1,476만 원.","start":132.726,"end":136.356,"target":"t-s23","secTitle":"④ 최종 손해배상액"},{"id":"s24","sec":"sec4","text":"향후치료비 약 5,050만 원.","start":136.706,"end":138.969,"target":"t-s24","secTitle":"④ 최종 손해배상액"},{"id":"s25","sec":"sec4","text":"향후보조구비 약 684만 원.","start":139.319,"end":141.931,"target":"t-s25","secTitle":"④ 최종 손해배상액"},{"id":"s26","sec":"sec4","text":"개호비 약 9,949만 원.","start":142.281,"end":144.675,"target":"t-s26","secTitle":"④ 최종 손해배상액"},{"id":"s27","sec":"sec4","text":"자전거 수리비 약 239만 원.","start":145.025,"end":147.572,"target":"t-s27","secTitle":"④ 최종 손해배상액"},{"id":"s28","sec":"sec4","text":"모두 합친 재산상 손해액은 약 2억 2,385만 원입니다.","start":147.922,"end":152.398,"target":"t-s28","secTitle":"④ 최종 손해배상액"},{"id":"s29","sec":"sec4","text":"여기에 가해자 책임비율 80%를 적용하고, 이미 받은 보험금 1억 원과 형사공탁금 3천만 원을 공제했습니다.","start":152.748,"end":160.636,"target":"t-s29","secTitle":"④ 최종 손해배상액"},{"id":"s30","sec":"sec4","text":"이어서 피해자와 가족의 위자료를 포함해 추가 배상액을 인정했습니다.","start":160.986,"end":165.537,"target":"t-s30","secTitle":"④ 최종 손해배상액"},{"id":"s31","sec":"sec4","text":"피해자 89,081,412원.","start":165.887,"end":168.766,"target":"t-s31","secTitle":"④ 최종 손해배상액"},{"id":"s32","sec":"sec4","text":"배우자 20,000,000원.","start":169.116,"end":170.39,"target":"t-s32","secTitle":"④ 최종 손해배상액"},{"id":"s33","sec":"sec4","text":"딸 10,000,000원.","start":170.74,"end":171.815,"target":"t-s33","secTitle":"④ 최종 손해배상액"},{"id":"s34","sec":"sec4","text":"기존에 받은 금액까지 합치면 약 2억 4,908만 원입니다.","start":172.165,"end":176.379,"target":"t-s34","secTitle":"④ 최종 손해배상액"},{"id":"s35","sec":"sec5","text":"이 판결에서 꼭 기억하셔야 할 네 가지입니다.","start":177.279,"end":180.253,"target":"t-s35","secTitle":"⑤ 꼭 기억하실 4가지"},{"id":"s36","sec":"sec5","text":"첫째, 중앙선 침범 사고라고 해서 상대방의 과실이 항상 100퍼센트가 되는 것은 아닙니다.","start":180.603,"end":187.267,"target":"t-s36","secTitle":"⑤ 꼭 기억하실 4가지"},{"id":"s37","sec":"sec5","text":"둘째, 과실비율과 기왕증 기여도는 별개의 문제입니다. 기존 질환이 사고로 인한 장해에 얼마나 영향을 미쳤는지가 중요합니다.","start":187.617,"end":197.321,"target":"t-s37","secTitle":"⑤ 꼭 기억하실 4가지"},{"id":"s38","sec":"sec5","text":"셋째, 민사상 손해배상의 맥브라이드 장해율과 개인보험의 후유장해 지급률은 다릅니다. 배상책임에서 인정된 기왕증 기여도를 개인보험에 그대로 적용해서는 안 됩니다.","start":197.671,"end":210.513,"target":"t-s38","secTitle":"⑤ 꼭 기억하실 4가지"},{"id":"s39","sec":"sec5","text":"넷째, 자전거 사고를 당했다면 상대방 배상책임보험뿐 아니라 본인의 상해후유장해보험, 상해수술비, 지자체 자전거보험도 함께 확인하셔야 합니다.","start":210.863,"end":221.913,"target":"t-s39","secTitle":"⑤ 꼭 기억하실 4가지"},{"id":"s40","sec":"sec5","text":"중증 사고일수록 과실비율과 장해율만 보지 마시고, 기왕증 · 노동능력상실률 · 개호비 · 향후치료비 · 기대여명까지 함께 살펴야 합니다.","start":222.263,"end":231.255,"target":"t-s40","secTitle":"⑤ 꼭 기억하실 4가지"},{"id":"s41","sec":"sec5","text":"궁금하신 점은 신후선 팀장, 010-5765-7410으로 연락 주세요.","start":231.605,"end":238.601,"target":"t-s41","secTitle":"⑤ 꼭 기억하실 4가지"}]};
+  const L = D.lines;
+  const AU = document.getElementById('au');
+  const playBtn = document.getElementById('playBtn');
+  const playTxt = document.getElementById('playTxt');
+  const playIcon = document.getElementById('playIcon');
+  const prog = document.getElementById('prog');
+  const track = document.getElementById('track');
+  const tCur = document.getElementById('tCur');
+  const tAll = document.getElementById('tAll');
+  const capSec = document.getElementById('capSec');
+  const capText = document.getElementById('capText');
+  const mprog = document.getElementById('mprog');
+  const mtext = document.getElementById('mtext');
+  const miniBtn = document.getElementById('miniBtn');
+  const player = document.getElementById('player');
+  const bar = document.querySelector('.bar');
+  const root = document.documentElement;
+  let cur = -1, playing = false, started = false, lastUserScroll = 0;
+
+  function markUserScroll(){ lastUserScroll = Date.now(); }
+  window.addEventListener('wheel', markUserScroll, {passive:true});
+  window.addEventListener('touchmove', markUserScroll, {passive:true});
+
+  function syncBarHeight(){ root.style.setProperty('--barh', bar.offsetHeight + 'px'); }
+  function onScroll(){
+    const sc = window.scrollY > 140;
+    document.body.classList.toggle('scrolled', sc);
+    root.style.setProperty('--barh', sc ? '0px' : bar.offsetHeight + 'px');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', syncBarHeight);
+  syncBarHeight(); onScroll();
+
+  function fmt(s){ s = Math.max(0, s||0); const m = Math.floor(s/60); const x = Math.floor(s%60);
+    return m + ':' + String(x).padStart(2,'0'); }
+
+  function clearHL(){ document.querySelectorAll('.on').forEach(function(e){ e.classList.remove('on'); }); }
+
+  function headBottom(){ return player.getBoundingClientRect().bottom; }
+  function visible(el){
+    const r = el.getBoundingClientRect();
+    return r.top > headBottom() + 6 && r.bottom < window.innerHeight - 100;
+  }
+  function bring(el){
+    if (!el) return;
+    const top = window.scrollY + el.getBoundingClientRect().top - headBottom() - 16;
+    window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+  }
+
+  function setLine(i, scroll){
+    if (i === cur || i < 0 || i >= L.length) return;
+    cur = i;
+    const it = L[i];
+    clearHL();
+    const el = document.getElementById(it.target);
+    if (el) el.classList.add('on');
+    capSec.textContent = it.secTitle;
+    capText.textContent = it.text;
+    mtext.textContent = it.text;
+    if (scroll && playing && el && !visible(el) && Date.now() - lastUserScroll > 8000) bring(el);
+  }
+
+  function indexAt(t){
+    for (let i = L.length - 1; i >= 0; i--) { if (t >= L[i].start) return i; }
+    return -1;
+  }
+
+  function paint(){
+    const d = AU.duration || D.duration || 0;
+    const p = d ? Math.min(1, AU.currentTime / d) : 0;
+    prog.style.width = (p*100).toFixed(2) + '%';
+    mprog.style.width = (p*100).toFixed(2) + '%';
+    track.setAttribute('aria-valuenow', Math.round(p*100));
+    tCur.textContent = fmt(AU.currentTime);
+  }
+
+  function tick(){
+    paint();
+    const i = indexAt(AU.currentTime);
+    if (i !== cur) setLine(i, true);
+    if (!AU.paused) requestAnimationFrame(tick);
+  }
+
+  function label(){
+    if (playing) { playIcon.textContent = '⏸'; playTxt.textContent = '일시정지'; miniBtn.textContent = '⏸ 일시정지'; }
+    else if (started) { playIcon.textContent = '▶'; playTxt.textContent = '계속 듣기'; miniBtn.textContent = '▶ 계속 듣기'; }
+    else { playIcon.textContent = '🔊'; playTxt.textContent = '음성으로 듣기'; miniBtn.textContent = '⏸ 일시정지'; }
+  }
+
+  function play(){ const pr = AU.play(); if (pr && pr.catch) pr.catch(function(){}); }
+
+  AU.addEventListener('play', function(){
+    playing = true; started = true; document.body.classList.add('playing'); label();
+    requestAnimationFrame(tick);
+  });
+  AU.addEventListener('pause', function(){
+    playing = false; document.body.classList.remove('playing'); label();
+  });
+  AU.addEventListener('ended', function(){
+    playing = false; started = false; cur = -1; document.body.classList.remove('playing');
+    AU.currentTime = 0; clearHL(); paint(); label();
+    capText.textContent = '🔊 음성으로 듣기 버튼을 누르면, 화면에 보이는 글을 그대로 읽어 드립니다.';
+    capSec.textContent = '음성 안내';
+  });
+  AU.addEventListener('loadedmetadata', function(){ tAll.textContent = fmt(AU.duration); paint(); });
+  AU.addEventListener('seeked', function(){ paint(); });
+
+  playBtn.addEventListener('click', function(){ if (AU.paused) play(); else AU.pause(); });
+  miniBtn.addEventListener('click', function(){ if (AU.paused) play(); else AU.pause(); });
+
+  document.querySelectorAll('.sp').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.sp').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      AU.playbackRate = parseFloat(b.dataset.rate);
+    });
+  });
+
+  function seekRatio(clientX){
+    const r = track.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const d = AU.duration || D.duration || 0;
+    if (d) { AU.currentTime = p * d; cur = -1; paint(); if (AU.paused) { const i = indexAt(AU.currentTime); setLine(i, false); } }
+  }
+  track.addEventListener('click', function(e){ seekRatio(e.clientX); });
+  let dragging = false;
+  track.addEventListener('pointerdown', function(e){ dragging = true; seekRatio(e.clientX); });
+  window.addEventListener('pointermove', function(e){ if (dragging) seekRatio(e.clientX); });
+  window.addEventListener('pointerup', function(){ dragging = false; });
+
+  function jumpTo(id){
+    const it = L.find(function(x){ return x.id === id; });
+    if (!it) return;
+    AU.currentTime = Math.max(0, it.start + 0.02);
+    cur = -1;
+    setLine(L.indexOf(it), false);
+    bring(document.getElementById(it.target));
+    play();
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      const v = b.dataset.go;
+      if (v.indexOf('s') === 0 && v.length <= 3) { jumpTo(v); return; }
+      const sec = D.sections.find(function(s){ return s.id === v; });
+      if (sec) {
+        AU.currentTime = Math.max(0, sec.start + 0.02); cur = -1;
+        const i = L.findIndex(function(x){ return x.sec === v; });
+        setLine(i, false);
+        bring(i >= 0 ? document.getElementById(L[i].target) : null);
+        play();
+      }
+    });
+  });
+  document.querySelectorAll('[data-line]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      if (e.target.closest('[data-go]')) return;
+      jumpTo(b.dataset.line);
+    });
+  });
+
+  function setTheme(t){
+    root.dataset.theme = t;
+    document.querySelectorAll('.cbtn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.theme === t)); });
+    try { localStorage.setItem('bc_theme', t); } catch(e){}
+  }
+  document.querySelectorAll('.cbtn').forEach(function(b){
+    b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+  });
+  function setSize(s){
+    root.dataset.size = s;
+    document.querySelectorAll('.sz').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.size === s)); });
+    try { localStorage.setItem('bc_size', s); } catch(e){}
+    syncBarHeight();
+  }
+  document.querySelectorAll('.sz').forEach(function(b){
+    b.addEventListener('click', function(){ setSize(b.dataset.size); });
+  });
+  try {
+    const t0 = localStorage.getItem('bc_theme'); if (t0) setTheme(t0);
+    const s0 = localStorage.getItem('bc_size'); if (s0) setSize(s0);
+  } catch(e){}
+
+  tAll.textContent = fmt(D.duration);
+  label();
+})();
+</script>
+</body>
+</html>
