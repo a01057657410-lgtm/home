@@ -188,6 +188,8 @@ body.playing{padding-bottom:120px}
 .pill.no{background:var(--hl2);color:var(--accent)}
 .pill.re{background:var(--white);color:var(--accent2);border-style:dashed}
 .tblnote{font-size:.74rem;color:var(--sub);margin:8px 2px 0;line-height:1.55}
+.tbl.on h3{color:var(--accent)}
+.tbl.on .trow{border-color:var(--accent2);background:var(--hl)}
 
 /* ⑦ 유의사항 */
 .warn{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
@@ -374,7 +376,7 @@ body.playing .mini{transform:translateY(0)}
   <section class="sec" id="sec6">
     <div class="sechead"><h2>⑥ 세부 보장표</h2><button class="gobtn" data-go="s20" type="button">▶ 여기부터 듣기</button></div>
 
-    <div class="tbl" id="g-diag" data-line="s20">
+    <div class="tbl" id="g-diag">
       <h3>💠 진단 보장</h3>
       <div class="trow"><div class="tname">암진단자금 <span class="pill no">비갱신</span></div><div class="tamt">1,000만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 13,880원</span></div><div class="tmemo">암보장개시일 이후 최초 1회한 · 유방암·전립선암·기타피부암·갑상선암·대장점막내암 제외</div></div>
 <div class="trow"><div class="tname">소액암진단자금 <span class="pill no">비갱신</span></div><div class="tamt">1,000만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 4,210원</span></div><div class="tmemo">유방암 · 전립선암 · 초기 이외 갑상선암 · 최초 1회한, 1년 미만 50%</div></div>
@@ -384,7 +386,7 @@ body.playing .mini{transform:translateY(0)}
 <div class="trow"><div class="tname">요로결석 진단 <span class="pill re">갱신</span></div><div class="tamt">200만<span>원</span></div><div class="tmeta"><span>30년갱신 · 최대 종신</span><span class="tprem">월 2,140원</span></div><div class="tmemo">요로결석보장개시일 이후 최초 1회한</div></div>
     </div>
 
-    <div class="tbl" id="g-surg" data-line="s21" style="margin-top:22px">
+    <div class="tbl" id="g-surg" style="margin-top:22px">
       <h3>🔪 수술 보장</h3>
       <div class="trow"><div class="tname">수술보장 (회당) <span class="pill no">비갱신</span></div><div class="tamt">20만 ~ 500만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 17,450원</span></div><div class="tmemo">1종 20만 · 2종 30만 · 3종 100만 · 4종 300만 · 5종 500만 원</div></div>
 <div class="trow"><div class="tname">다빈도 시니어 수술 (회당) <span class="pill no">비갱신</span></div><div class="tamt">최대 200만</div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 5,144원</span></div><div class="tmemo">척추 1종 20만·2종 40만·3~5종 100만 / 골절·골다공증 50만 / 오십견 100만 / 백내장 40만 / 녹내장 200만 / 청각 20만</div></div>
@@ -401,7 +403,7 @@ body.playing .mini{transform:translateY(0)}
 <div class="trow"><div class="tname">요로결석 체외충격파쇄석술 <span class="pill re">갱신</span></div><div class="tamt">200만<span>원</span></div><div class="tmeta"><span>30년갱신 · 최대 종신</span><span class="tprem">월 360원</span></div><div class="tmemo">급여 쇄석술, 연 1회한</div></div>
     </div>
 
-    <div class="tbl" id="g-base" data-line="s22" style="margin-top:22px">
+    <div class="tbl" id="g-base" style="margin-top:22px">
       <h3>🧾 기본 보장 · 납입면제</h3>
       <div class="trow"><div class="tname">사망보험금 <span class="pill no">비갱신</span></div><div class="tamt">300만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 7,860원</span></div><div class="tmemo">보험기간 중 사망 시 (주계약)</div></div>
 <div class="trow"><div class="tname">재해수술 · 재해골절진단Ⅱ <span class="pill re">갱신</span></div><div class="tamt">50만 · 30만<span>원</span></div><div class="tmeta"><span>10년갱신 · 최대 종신</span><span class="tprem">월 2,500원</span></div><div class="tmemo">재해수술 50만(1회당) · 재해골절Ⅱ 30만 · 철심제거 25만(연 1회)</div></div>
