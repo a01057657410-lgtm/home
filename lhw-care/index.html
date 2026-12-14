@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ko" data-theme="mint" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>이형우 고객님 간병인보험 3안 비교 안내</title>
+<meta name="description" content="DB손해보험 3.8.5 간편건강보험 3안 비교 요약 및 음성 안내">
+<meta name="theme-color" content="#EAF8E3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이형우 고객님 간병인보험 3안 비교 안내">
+<meta property="og:description" content="DB손해보험 3.8.5 간편건강보험 비교 요약 및 음성 안내">
+<meta name="twitter:card" content="summary">
+<meta name="format-detection" content="telephone=yes">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+  --r:18px; --shadow:0 6px 22px rgba(30,60,40,.09);
+  --bg:#F3FAEF; --bg2:#E6F5DE; --hero1:#EAF8E3; --hero2:#D3EEC7;
+  --ink:#1B3D29; --sub:#40604C; --accent:#17663F; --accent2:#2F8A5A;
+  --line:#BFE0B1; --chip:#EFF9E9; --num:#0E5734; --hl:#DCF2CD; --hl2:#EDFAE5;
+  --white:#fff;
+}
+html[data-theme="peach"]{
+  --bg:#FFF9F1; --bg2:#FDEFDC; --hero1:#FDF2E5; --hero2:#F9DFC2;
+  --ink:#472F1D; --sub:#6A4A31; --accent:#A2571F; --accent2:#C27539;
+  --line:#EDCFAC; --chip:#FDF3E7; --num:#8A4517; --hl:#FBE4C8; --hl2:#FFF5EA;
+}
+html[data-theme="sky"]{
+  --bg:#F6FAFE; --bg2:#E5F1FB; --hero1:#E9F3FC; --hero2:#D2E5F7;
+  --ink:#19374F; --sub:#3E5D78; --accent:#2A6591; --accent2:#4A86B4;
+  --line:#BAD4EA; --chip:#EFF7FE; --num:#1E5887; --hl:#D7EAF9; --hl2:#EAF4FD;
+}
+html[data-theme="ivory"]{
+  --bg:#FDFCF7; --bg2:#F3EEDF; --hero1:#F8F4E8; --hero2:#ECE5D0;
+  --ink:#3A3527; --sub:#5D5745; --accent:#7A6636; --accent2:#9A8450;
+  --line:#DCD3BC; --chip:#FAF7EE; --num:#6C582B; --hl:#EFE8D2; --hl2:#FAF6EA;
+}
+html{font-size:18px; -webkit-text-size-adjust:100%}
+html[data-size="big"]{font-size:22px}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",sans-serif;
+  background:linear-gradient(180deg,var(--hero1) 0%,var(--bg) 38%,var(--bg2) 100%);
+  background-attachment:fixed;
+  line-height:1.65; word-break:keep-all;
+  padding-bottom:40px;
+}
+body.playing{padding-bottom:120px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ── 상단 설정 바 ── */
+.bar{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar-in{max-width:760px;margin:0 auto;padding:6px 8px;display:flex;flex-wrap:wrap;
+  gap:5px 8px;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.cbtn{
+  font-family:inherit; font-size:.71rem; font-weight:700; color:var(--ink);
+  background:var(--white); border:2px solid var(--line); border-radius:999px;
+  padding:7px 8px; cursor:pointer; display:flex; align-items:center; gap:2px;
+  min-height:38px; line-height:1.1; transition:.18s; white-space:nowrap;
+}
+.cbtn .full{display:none}
+.cbtn:hover{transform:translateY(-1px)}
+.cbtn[aria-pressed="true"]{
+  border-color:var(--accent); box-shadow:0 0 0 3px var(--hl);
+  background:var(--chip); font-weight:800;
+}
+.cbtn .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.sizes{display:flex;gap:5px;align-items:center}
+.sz{font-family:inherit;font-size:.71rem;font-weight:800;color:var(--sub);background:var(--white);
+  border:2px solid var(--line);border-radius:999px;padding:6px 10px;min-height:35px;cursor:pointer}
+.nw{white-space:nowrap}
+.sz[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.barlabel{font-size:.68rem;font-weight:800;color:var(--sub);letter-spacing:.02em}
+
+/* ── 히어로 ── */
+.hero{margin:16px 0 10px;border-radius:24px;padding:22px 20px 20px;
+  background:linear-gradient(135deg,var(--hero1),var(--hero2));
+  border:1px solid var(--line); box-shadow:var(--shadow); position:relative; overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;
+  border-radius:50%;background:rgba(255,255,255,.45)}
+.hero .badge{display:inline-block;background:var(--white);color:var(--accent);font-weight:800;
+  font-size:.74rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);position:relative;z-index:1}
+.hero h1{margin:12px 0 8px;font-size:1.72rem;line-height:1.32;letter-spacing:-.02em;position:relative;z-index:1}
+.hero p{margin:0;font-size:.84rem;color:var(--sub);position:relative;z-index:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
+.tag{background:var(--white);border:1px solid var(--line);border-radius:999px;
+  padding:6px 11px;font-size:.74rem;font-weight:700;color:var(--sub)}
+
+/* ── 플레이어 ── */
+.player{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:14px;margin:12px 0 20px;scroll-margin-top:120px}
+.playbtn{
+  width:100%; border:none; border-radius:14px; padding:16px 12px; cursor:pointer;
+  font-family:inherit; font-size:1.16rem; font-weight:900; color:#fff;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 32%, transparent);
+  display:flex;align-items:center;justify-content:center;gap:8px; min-height:60px;
+}
+.playbtn:active{transform:translateY(1px)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.speeds{display:flex;gap:6px}
+.sp{font-family:inherit;font-size:.8rem;font-weight:800;color:var(--sub);background:var(--chip);
+  border:2px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.sp[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.time{font-size:.8rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.track{height:12px;background:var(--chip);border-radius:999px;margin-top:8px;cursor:pointer;
+  border:1px solid var(--line); position:relative; touch-action:none}
+.prog{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .15s linear}
+.cap{margin-top:12px;background:var(--hl2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cap .csec{font-size:.72rem;font-weight:900;color:var(--accent);letter-spacing:.02em}
+.cap p{margin:5px 0 0;font-size:1.02rem;font-weight:700;line-height:1.55;color:var(--ink);min-height:3.1em}
+.hint{margin:9px 2px 0;font-size:.72rem;color:var(--sub)}
+
+/* ── 구간 ── */
+.sec{margin:26px 0 0;scroll-margin-top:120px}
+.sechead{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.sechead h2{flex:1;margin:0;font-size:1.16rem;letter-spacing:-.01em;line-height:1.35}
+.gobtn{font-family:inherit;font-size:.74rem;font-weight:800;color:var(--accent);background:var(--white);
+  border:2px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap;min-height:38px}
+.gobtn:hover{background:var(--chip);border-color:var(--accent)}
+
+/* 문장 줄 */
+.ln{display:block;background:var(--white);border:1px solid var(--line);border-left:5px solid transparent;
+  border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.98rem;font-weight:600;
+  color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.ln small{display:block;font-size:.8rem;font-weight:600;color:var(--sub);margin-top:3px}
+.ln .fig{display:inline-block;font-size:1.12rem;font-weight:900;color:var(--num);margin-left:2px}
+.ln:hover{border-color:var(--accent2)}
+.ln.on{background:var(--hl);border-left-color:var(--accent);border-color:var(--accent2);
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 16%, transparent);transform:scale(1.012)}
+.ln .playdot{float:right;font-size:.7rem;font-weight:800;color:var(--accent);opacity:.75;margin-left:6px}
+
+/* 3안 카드 */
+.plans{display:grid;grid-template-columns:1fr;gap:12px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;
+  cursor:pointer;transition:.25s;box-shadow:var(--shadow);position:relative}
+.plan.on{background:var(--hl);border-color:var(--accent);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%, transparent);transform:translateY(-2px)}
+.plan .ptop{display:flex;align-items:center;gap:8px}
+.plan .no{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-size:.92rem;flex:none}
+.plan .pn{font-size:.94rem;font-weight:900;letter-spacing:-.01em}
+.plan .price{margin:8px 0 2px;font-size:1.92rem;font-weight:900;color:var(--num);letter-spacing:-.03em;line-height:1.15}
+.plan .price span{font-size:.86rem;font-weight:800;color:var(--sub);margin-left:3px}
+.plan .tot{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;
+  padding:5px 10px;font-size:.8rem;font-weight:800;color:var(--ink);margin:4px 0 10px}
+.plan dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 8px;font-size:.86rem}
+.plan dt{color:var(--sub);font-weight:700;margin:0}
+.plan dd{margin:0;text-align:right;font-weight:900;color:var(--num);white-space:nowrap}
+.plan .memo{margin:9px 0 0;font-size:.8rem;font-weight:700;color:var(--sub);background:var(--hl2);
+  border-radius:10px;padding:8px 10px}
+.plan .go2{margin-top:9px;width:100%;font-family:inherit;font-size:.76rem;font-weight:800;color:var(--accent);
+  background:var(--white);border:2px solid var(--line);border-radius:999px;padding:7px;cursor:pointer;min-height:36px}
+
+/* 유의사항 */
+.warn{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px 12px;box-shadow:var(--shadow)}
+.warn .ln{background:transparent;border:none;border-left:4px solid var(--line);border-radius:0;padding:11px 0 11px 12px;margin:4px 0}
+.warn .ln.on{background:var(--hl);border-radius:12px;padding-left:12px}
+
+.note{font-size:.76rem;color:var(--sub);margin:10px 2px 0;line-height:1.6}
+
+/* 하단 명판 */
+footer{margin:34px 0 0}
+.plate{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;
+  text-align:center;box-shadow:var(--shadow)}
+.plate b{font-size:1.24rem;letter-spacing:-.01em}
+.plate .tel{display:block;font-size:1.42rem;font-weight:900;color:var(--num);margin:4px 0 12px;letter-spacing:.01em;white-space:nowrap}
+.call{display:block;text-decoration:none;background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;font-weight:900;font-size:1.06rem;padding:15px;border-radius:14px;min-height:56px}
+.fine{font-size:.72rem;color:var(--sub);margin:14px 4px 6px;line-height:1.65}
+
+/* 재생 중 하단 자막 */
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:70;transform:translateY(110%);
+  transition:transform .28s ease;background:color-mix(in srgb,var(--bg) 96%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  box-shadow:0 -6px 22px rgba(0,0,0,.08);padding:8px 12px 10px}
+body.playing .mini{transform:translateY(0)}
+.mini .mtrack{height:5px;background:var(--chip);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.mini .mprog{height:100%;width:0;background:var(--accent)}
+.mini .mrow{display:flex;align-items:center;gap:10px;margin-top:7px}
+.mini .mtext{flex:1;font-size:.86rem;font-weight:700;line-height:1.4;max-height:2.8em;overflow:hidden}
+.mini button{font-family:inherit;font-size:.8rem;font-weight:900;color:#fff;background:var(--accent);
+  border:none;border-radius:10px;padding:10px 13px;min-height:44px;cursor:pointer;flex:none}
+
+@media(min-width:720px){
+  .bar-in{flex-wrap:nowrap}
+  .cbtn{font-size:.8rem;padding:8px 13px}
+  .cbtn .full{display:inline}
+  .sz{font-size:.8rem;padding:7px 14px}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .hero h1{font-size:2.05rem}
+  .wrap{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="chips" role="group" aria-label="화면 색상 선택">
+      <button class="cbtn" data-theme="mint"    aria-pressed="true"><span class="dot" style="background:#8FD07A"></span>🌿 <span class="full">연한 </span>민트</button>
+      <button class="cbtn" data-theme="peach"   aria-pressed="false"><span class="dot" style="background:#F3BE8A"></span>🍑 <span class="full">따뜻한 </span>피치</button>
+      <button class="cbtn" data-theme="sky"     aria-pressed="false"><span class="dot" style="background:#9CC7E8"></span>🩵 스카이<span class="full">블루</span></button>
+      <button class="cbtn" data-theme="ivory"   aria-pressed="false"><span class="dot" style="background:#DFD3AE"></span>📄 <span class="full">깔끔 </span>아이보리</button>
+    </div>
+    <div class="sizes" role="group" aria-label="글씨 크기">
+      <span class="barlabel">글씨</span>
+      <button class="sz" data-size="normal" aria-pressed="true">보통</button>
+      <button class="sz" data-size="big" aria-pressed="false">크게</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">DB손해보험 · 3.8.5 간편형 · 간병인보험</span>
+    <h1>이형우 고객님 맞춤<br>간병인보험 3안 비교</h1>
+    <p>무배당 프로미라이프 나에게맞춘고당지간편건강보험2611</p>
+    <div class="tags">
+      <span class="tag">48세 · 상해 1급</span>
+      <span class="tag">납입면제 적용</span>
+      <span class="tag">해약환급금 미지급형</span>
+    </div>
+  </header>
+
+  <section class="player" id="player">
+    <button class="playbtn" id="playBtn" type="button"><span id="playIcon">🔊</span><span id="playTxt">음성으로 듣기</span></button>
+    <div class="prow">
+      <div class="speeds" role="group" aria-label="재생 속도">
+        <button class="sp" data-rate="1" aria-pressed="true">1.0x</button>
+        <button class="sp" data-rate="1.15" aria-pressed="false">1.15x</button>
+      </div>
+      <div class="time"><span id="tCur">0:00</span> / <span id="tAll">0:00</span></div>
+    </div>
+    <div class="track" id="track" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="prog" id="prog"></div>
+    </div>
+    <div class="cap">
+      <div class="csec" id="capSec">음성 안내</div>
+      <p id="capText">🔊 음성으로 듣기 버튼을 누르면, 화면에 보이는 글을 그대로 읽어 드립니다.</p>
+    </div>
+    <p class="hint">👉 읽어 주는 문장은 화면에서 노랗게 표시돼요. 글을 눌러도 그 부분부터 들을 수 있습니다.</p>
+    <audio id="au" src="guide.mp3" preload="metadata"></audio>
+  </section>
+
+  <section class="sec" id="sec1">
+    <div class="sechead"><h2>① 안내 개요</h2><button class="gobtn" data-go="sec1" type="button">▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s1" data-line="s1"><span class="playdot">▶</span>이형우 고객님, 신후선 팀장이 준비한 간병인보험 3가지 안 비교 안내입니다.</div>
+    <div class="ln" id="t-s2" data-line="s2"><span class="playdot">▶</span>상품은 <b>DB손해보험 무배당 프로미라이프 나에게맞춘고당지간편건강보험2611</b>, 3.8.5 간편형입니다.</div>
+    <div class="ln" id="t-s3" data-line="s3"><span class="playdot">▶</span>납입면제가 적용되고, 해약환급금이 미지급되는 형태입니다.</div>
+    <div class="ln" id="t-s4" data-line="s4"><span class="playdot">▶</span>세 안 모두 간병인·간호간병 보장은 똑같고, 보험료와 만기, 상해사망, 대상포진 금액만 다릅니다.</div>
+  </section>
+
+  <section class="sec" id="sec2">
+    <div class="sechead"><h2>② 3안 한눈에 비교</h2><button class="gobtn" data-go="sec2" type="button">▶ 여기부터 듣기</button></div>
+    <div class="plans">
+      <article class="plan" id="card1" data-line="s5">
+        <div class="ptop"><div class="no">1</div><div class="pn">100세만기 · 20년납</div></div>
+        <div class="price">50,921<span>원 / 월</span></div>
+        <div class="tot">총 납입 약 1,222만 원 (240회)</div>
+        <dl>
+          <dt>상해사망</dt><dd>100만 원</dd>
+          <dt>대상포진</dt><dd>100만 원</dd>
+        </dl>
+        <p class="memo">100세까지 길게 보장 + 총 보험료 절약</p>
+        <button class="go2" data-go="s5" type="button">▶ 여기부터 듣기</button>
+      </article>
+      <article class="plan" id="card2" data-line="s8">
+        <div class="ptop"><div class="no">2</div><div class="pn">100세만기 · 30년납</div></div>
+        <div class="price">46,199<span>원 / 월</span></div>
+        <div class="tot">총 납입 약 1,663만 원 (360회)</div>
+        <dl>
+          <dt>상해사망</dt><dd>5,000만 원</dd>
+          <dt>대상포진</dt><dd>200만 원</dd>
+        </dl>
+        <p class="memo">월 부담 가장 가벼움 (총 납입은 가장 많음)</p>
+        <button class="go2" data-go="s8" type="button">▶ 여기부터 듣기</button>
+      </article>
+      <article class="plan" id="card3" data-line="s11">
+        <div class="ptop"><div class="no">3</div><div class="pn">90세만기 · 20년납</div></div>
+        <div class="price">47,587<span>원 / 월</span></div>
+        <div class="tot">총 납입 약 1,142만 원 (240회)</div>
+        <dl>
+          <dt>상해사망</dt><dd>3,000만 원</dd>
+          <dt>대상포진</dt><dd>200만 원</dd>
+        </dl>
+        <p class="memo">총 납입액 최소 (90세 이후 보장 종료)</p>
+        <button class="go2" data-go="s11" type="button">▶ 여기부터 듣기</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="sec3">
+    <div class="sechead"><h2>③ 3안 공통 핵심 보장</h2><button class="gobtn" data-go="sec3" type="button">▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s14" data-line="s14"><span class="playdot">▶</span>세 안 모두 똑같이 들어가는 핵심 간병 보장입니다.</div>
+    <div class="ln" id="t-s15" data-line="s15"><span class="playdot">▶</span>일반병원 간병인 사용일당 <span class="fig">1일 20만 원</span><small>상해·질병 · 180일 한도, 181일 이상 10만 원</small></div>
+    <div class="ln" id="t-s16" data-line="s16"><span class="playdot">▶</span>요양병원 간병인 사용일당 <span class="fig">1일 5만 원</span><small>상해·질병 · 180일 한도</small></div>
+    <div class="ln" id="t-s17" data-line="s17"><span class="playdot">▶</span>간호·간병통합서비스 일당 <span class="fig">1일 7만 원</span><small>상해·질병 · 180일 한도, 181일 이상도 7만 원</small></div>
+    <div class="ln" id="t-s18" data-line="s18"><span class="playdot">▶</span>6대 사유 납입면제 — 상해 80% 후유장해 · 질병 80% 후유장해 · 암 · 뇌졸중 · 급성심근경색 · 중대한 특정상해수술</div>
+  </section>
+
+  <section class="sec" id="sec4">
+    <div class="sechead"><h2>④ 꼭 확인하실 점</h2><button class="gobtn" data-go="sec4" type="button">▶ 여기부터 듣기</button></div>
+    <div class="warn">
+      <div class="ln" id="t-s19" data-line="s19"><span class="playdot">▶</span><b>가입 전에 꼭 확인하실 점 세 가지입니다.</b></div>
+      <div class="ln" id="t-s20" data-line="s20"><span class="playdot">▶</span>⚠️ 첫째, 질병 간병인·간호간병 일당은 가입 후 1년 미만이면 50%만 지급됩니다.</div>
+      <div class="ln" id="t-s21" data-line="s21"><span class="playdot">▶</span>⚠️ 둘째, 해약환급금 미지급형이라서 납입 중에 해지하시면 환급금이 없습니다.</div>
+      <div class="ln" id="t-s22" data-line="s22"><span class="playdot">▶</span>⚠️ 셋째, 대상포진 진단비는 가입 후 90일 미만이면 5%, 90일에서 1년 미만이면 50%만 지급됩니다.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec5">
+    <div class="sechead"><h2>⑤ 마무리 · 연락처</h2><button class="gobtn" data-go="sec5" type="button">▶ 여기부터 듣기</button></div>
+    <div class="ln" id="t-s23" data-line="s23"><span class="playdot">▶</span>세 안 중에서 고객님께 맞는 쪽으로 편하게 선택하시면 됩니다.</div>
+    <div class="ln" id="t-s24" data-line="s24"><span class="playdot">▶</span>궁금하신 점은 <b class="nw">신후선 팀장 010-5765-7410</b>으로 연락 주세요. 감사합니다.</div>
+    <p class="note">※ 위 내용은 2026년 12월 14일 DB손해보험 가입제안서(세만기 간편 3.8.5 · 납입면제 적용 · 해약환급금 미지급형) 3건을 그대로 요약한 것입니다. 실제 가입 조건과 보험료는 인수심사 결과에 따라 달라질 수 있고, 보장 내용은 약관이 우선합니다.</p>
+  </section>
+
+  <footer>
+    <div class="plate">
+      <b>신후선 팀장</b>
+      <span class="tel">010-5765-7410</span>
+      <a class="call" href="tel:01057657410">📞 전화 걸기</a>
+    </div>
+    <p class="fine">이 페이지는 이형우 고객님께 안내드리기 위한 개별 자료입니다. 검색에는 노출되지 않습니다.</p>
+  </footer>
+</div>
+
+<div class="mini" id="mini">
+  <div class="mtrack"><div class="mprog" id="mprog"></div></div>
+  <div class="mrow">
+    <div class="mtext" id="mtext"></div>
+    <button id="miniBtn" type="button">⏸ 일시정지</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const D = {"duration":192.786,"sections":[{"id":"sec1","title":"① 안내 개요","start":0.45},{"id":"sec2","title":"② 3안 한눈에 비교","start":33.484},{"id":"sec3","title":"③ 3안 공통 핵심 보장","start":99.406},{"id":"sec4","title":"④ 꼭 확인하실 점","start":145.968},{"id":"sec5","title":"⑤ 마무리 · 연락처","start":176.17}],"lines":[{"id":"s1","sec":"sec1","text":"이형우 고객님, 신후선 팀장이 준비한 간병인보험 3가지 안 비교 안내입니다.","start":0.45,"end":6.954,"target":"t-s1","secTitle":"① 안내 개요"},{"id":"s2","sec":"sec1","text":"상품은 DB손해보험 무배당 프로미라이프 나에게맞춘고당지간편건강보험2611, 3.8.5 간편형입니다.","start":7.234,"end":16.738,"target":"t-s2","secTitle":"① 안내 개요"},{"id":"s3","sec":"sec1","text":"납입면제가 적용되고, 해약환급금이 미지급되는 형태입니다.","start":17.018,"end":23.066,"target":"t-s3","secTitle":"① 안내 개요"},{"id":"s4","sec":"sec1","text":"세 안 모두 간병인·간호간병 보장은 똑같고, 보험료와 만기, 상해사망, 대상포진 금액만 다릅니다.","start":23.346,"end":32.634,"target":"t-s4","secTitle":"① 안내 개요"},{"id":"s5","sec":"sec2","text":"1안은 100세만기·20년납, 월 50,921원입니다.","start":33.484,"end":41.284,"target":"card1","secTitle":"② 3안 한눈에 비교"},{"id":"s6","sec":"sec2","text":"총 납입액은 240회로 약 1,222만 원, 상해사망 100만 원, 대상포진 100만 원입니다.","start":41.564,"end":49.988,"target":"card1","secTitle":"② 3안 한눈에 비교"},{"id":"s7","sec":"sec2","text":"100세까지 길게 보장받으면서 총 납입료를 줄이는 안입니다.","start":50.268,"end":55.524,"target":"card1","secTitle":"② 3안 한눈에 비교"},{"id":"s8","sec":"sec2","text":"2안은 100세만기·30년납, 월 46,199원입니다.","start":55.804,"end":62.116,"target":"card2","secTitle":"② 3안 한눈에 비교"},{"id":"s9","sec":"sec2","text":"총 납입액은 360회로 약 1,663만 원, 상해사망 5,000만 원, 대상포진 200만 원입니다.","start":62.396,"end":71.42,"target":"card2","secTitle":"② 3안 한눈에 비교"},{"id":"s10","sec":"sec2","text":"매달 나가는 보험료를 가장 가볍게 낮추는 안입니다.","start":71.7,"end":76.308,"target":"card2","secTitle":"② 3안 한눈에 비교"},{"id":"s11","sec":"sec2","text":"3안은 90세만기·20년납, 월 47,587원입니다.","start":76.588,"end":83.38,"target":"card3","secTitle":"② 3안 한눈에 비교"},{"id":"s12","sec":"sec2","text":"총 납입액은 240회로 약 1,142만 원, 상해사망 3,000만 원, 대상포진 200만 원입니다.","start":83.66,"end":92.3,"target":"card3","secTitle":"② 3안 한눈에 비교"},{"id":"s13","sec":"sec2","text":"총 납입액이 가장 적지만, 90세 이후에는 보장이 끝나는 안입니다.","start":92.58,"end":98.556,"target":"card3","secTitle":"② 3안 한눈에 비교"},{"id":"s14","sec":"sec3","text":"세 안 모두 똑같이 들어가는 핵심 간병 보장입니다.","start":99.406,"end":104.038,"target":"t-s14","secTitle":"③ 3안 공통 핵심 보장"},{"id":"s15","sec":"sec3","text":"일반병원 간병인 사용일당 — 상해·질병 모두 1일 20만 원, 180일 한도, 181일 이상은 10만 원입니다.","start":104.318,"end":114.11,"target":"t-s15","secTitle":"③ 3안 공통 핵심 보장"},{"id":"s16","sec":"sec3","text":"요양병원 간병인 사용일당 — 1일 5만 원, 180일 한도입니다.","start":114.39,"end":120.342,"target":"t-s16","secTitle":"③ 3안 공통 핵심 보장"},{"id":"s17","sec":"sec3","text":"간호·간병통합서비스 일당 — 1일 7만 원, 180일 한도, 181일 이상도 7만 원입니다.","start":120.622,"end":129.286,"target":"t-s17","secTitle":"③ 3안 공통 핵심 보장"},{"id":"s18","sec":"sec3","text":"상해 80% 후유장해, 질병 80% 후유장해, 암, 뇌졸중, 급성심근경색, 중대한 특정상해수술 — 이 여섯 가지 사유가 생기면 보험료 납입이 면제됩니다.","start":129.566,"end":145.118,"target":"t-s18","secTitle":"③ 3안 공통 핵심 보장"},{"id":"s19","sec":"sec4","text":"가입 전에 꼭 확인하실 점 세 가지입니다.","start":145.968,"end":150.072,"target":"t-s19","secTitle":"④ 꼭 확인하실 점"},{"id":"s20","sec":"sec4","text":"첫째, 질병 간병인·간호간병 일당은 가입 후 1년 미만이면 50%만 지급됩니다.","start":150.352,"end":158.416,"target":"t-s20","secTitle":"④ 꼭 확인하실 점"},{"id":"s21","sec":"sec4","text":"둘째, 해약환급금 미지급형이라서 납입 중에 해지하시면 환급금이 없습니다.","start":158.696,"end":165.416,"target":"t-s21","secTitle":"④ 꼭 확인하실 점"},{"id":"s22","sec":"sec4","text":"셋째, 대상포진 진단비는 가입 후 90일 미만이면 5%, 90일에서 1년 미만이면 50%만 지급됩니다.","start":165.696,"end":175.32,"target":"t-s22","secTitle":"④ 꼭 확인하실 점"},{"id":"s23","sec":"sec5","text":"세 안 중에서 고객님께 맞는 쪽으로 편하게 선택하시면 됩니다.","start":176.17,"end":181.474,"target":"t-s23","secTitle":"⑤ 마무리 · 연락처"},{"id":"s24","sec":"sec5","text":"궁금하신 점은 신후선 팀장, 010-5765-7410으로 연락 주세요. 감사합니다.","start":181.754,"end":191.786,"target":"t-s24","secTitle":"⑤ 마무리 · 연락처"}]};
+  const L = D.lines;
+  const AU = document.getElementById('au');
+  const playBtn = document.getElementById('playBtn');
+  const playTxt = document.getElementById('playTxt');
+  const playIcon = document.getElementById('playIcon');
+  const prog = document.getElementById('prog');
+  const track = document.getElementById('track');
+  const tCur = document.getElementById('tCur');
+  const tAll = document.getElementById('tAll');
+  const capSec = document.getElementById('capSec');
+  const capText = document.getElementById('capText');
+  const mprog = document.getElementById('mprog');
+  const mtext = document.getElementById('mtext');
+  const miniBtn = document.getElementById('miniBtn');
+  let cur = -1, playing = false, started = false;
+
+  function fmt(s){ s = Math.max(0, s||0); const m = Math.floor(s/60); const x = Math.floor(s%60);
+    return m + ':' + String(x).padStart(2,'0'); }
+
+  function clearHL(){ document.querySelectorAll('.on').forEach(function(e){ e.classList.remove('on'); }); }
+
+  function visible(el){
+    const r = el.getBoundingClientRect();
+    return r.top > 118 && r.bottom < window.innerHeight - 96;
+  }
+
+  function setLine(i, scroll){
+    if (i === cur || i < 0 || i >= L.length) return;
+    cur = i;
+    const it = L[i];
+    clearHL();
+    const el = document.getElementById(it.target);
+    if (el) el.classList.add('on');
+    capSec.textContent = it.secTitle;
+    capText.textContent = it.text;
+    mtext.textContent = it.text;
+    if (scroll && playing && el && !visible(el)) {
+      el.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+  }
+
+  function indexAt(t){
+    for (let i = L.length - 1; i >= 0; i--) { if (t >= L[i].start) return i; }
+    return -1;
+  }
+
+  function paint(){
+    const d = AU.duration || D.duration || 0;
+    const p = d ? Math.min(1, AU.currentTime / d) : 0;
+    prog.style.width = (p*100).toFixed(2) + '%';
+    mprog.style.width = (p*100).toFixed(2) + '%';
+    track.setAttribute('aria-valuenow', Math.round(p*100));
+    tCur.textContent = fmt(AU.currentTime);
+  }
+
+  function tick(){
+    paint();
+    const i = indexAt(AU.currentTime);
+    if (i !== cur) setLine(i, true);
+    if (!AU.paused) requestAnimationFrame(tick);
+  }
+
+  function label(){
+    if (playing) { playIcon.textContent = '⏸'; playTxt.textContent = '일시정지'; miniBtn.textContent = '⏸ 일시정지'; }
+    else if (started) { playIcon.textContent = '▶'; playTxt.textContent = '계속 듣기'; miniBtn.textContent = '▶ 계속 듣기'; }
+    else { playIcon.textContent = '🔊'; playTxt.textContent = '음성으로 듣기'; miniBtn.textContent = '⏸ 일시정지'; }
+  }
+
+  function play(){
+    const pr = AU.play();
+    if (pr && pr.catch) pr.catch(function(){});
+  }
+
+  AU.addEventListener('play', function(){
+    playing = true; started = true; document.body.classList.add('playing'); label();
+    requestAnimationFrame(tick);
+  });
+  AU.addEventListener('pause', function(){
+    playing = false; document.body.classList.remove('playing'); label();
+  });
+  AU.addEventListener('ended', function(){
+    playing = false; started = false; cur = -1; document.body.classList.remove('playing');
+    AU.currentTime = 0; clearHL(); paint(); label();
+    capText.textContent = '🔊 음성으로 듣기 버튼을 누르면, 화면에 보이는 글을 그대로 읽어 드립니다.';
+    capSec.textContent = '음성 안내';
+  });
+  AU.addEventListener('loadedmetadata', function(){ tAll.textContent = fmt(AU.duration); paint(); });
+  AU.addEventListener('seeked', function(){ paint(); });
+
+  playBtn.addEventListener('click', function(){
+    if (AU.paused) { play(); } else { AU.pause(); }
+  });
+  miniBtn.addEventListener('click', function(){
+    if (AU.paused) { play(); } else { AU.pause(); }
+  });
+
+  /* 속도 */
+  document.querySelectorAll('.sp').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.sp').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      AU.playbackRate = parseFloat(b.dataset.rate);
+    });
+  });
+
+  /* 진행 바 이동 */
+  function seekRatio(clientX){
+    const r = track.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const d = AU.duration || D.duration || 0;
+    if (d) { AU.currentTime = p * d; cur = -1; paint(); if (AU.paused) { const i = indexAt(AU.currentTime); setLine(i, false); } }
+  }
+  track.addEventListener('click', function(e){ seekRatio(e.clientX); });
+  let dragging = false;
+  track.addEventListener('pointerdown', function(e){ dragging = true; seekRatio(e.clientX); });
+  window.addEventListener('pointermove', function(e){ if (dragging) seekRatio(e.clientX); });
+  window.addEventListener('pointerup', function(){ dragging = false; });
+
+  /* 구간·카드·문장에서 듣기 */
+  function jumpTo(id){
+    const it = L.find(function(x){ return x.id === id; });
+    if (!it) return;
+    AU.currentTime = Math.max(0, it.start + 0.02);
+    cur = -1;
+    setLine(L.indexOf(it), false);
+    play();
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      const v = b.dataset.go;
+      if (v.indexOf('s') === 0 && v.length <= 3) { jumpTo(v); return; }
+      const sec = D.sections.find(function(s){ return s.id === v; });
+      if (sec) { AU.currentTime = Math.max(0, sec.start + 0.02); cur = -1; const i = L.findIndex(function(x){ return x.sec === v; }); setLine(i, false); play(); }
+    });
+  });
+  document.querySelectorAll('[data-line]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      if (e.target.closest('[data-go]')) return;
+      jumpTo(b.dataset.line);
+    });
+  });
+
+  /* 색상 */
+  const root = document.documentElement;
+  function setTheme(t){
+    root.dataset.theme = t;
+    document.querySelectorAll('.cbtn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.theme === t)); });
+    try { localStorage.setItem('lhw_theme', t); } catch(e){}
+  }
+  document.querySelectorAll('.cbtn').forEach(function(b){
+    b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+  });
+  function setSize(s){
+    root.dataset.size = s;
+    document.querySelectorAll('.sz').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.size === s)); });
+    try { localStorage.setItem('lhw_size', s); } catch(e){}
+  }
+  document.querySelectorAll('.sz').forEach(function(b){
+    b.addEventListener('click', function(){ setSize(b.dataset.size); });
+  });
+  try {
+    const t0 = localStorage.getItem('lhw_theme'); if (t0) setTheme(t0);
+    const s0 = localStorage.getItem('lhw_size'); if (s0) setSize(s0);
+  } catch(e){}
+
+  tAll.textContent = fmt(D.duration);
+  label();
+})();
+</script>
+</body>
+</html>
