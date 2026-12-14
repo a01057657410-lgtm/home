@@ -254,6 +254,23 @@ body.playing .mini{transform:translateY(0)}
   .gobtn.wide{width:auto;padding:8px 22px 8px 16px}
   .hero h1{font-size:2.0rem}
   .wrap{padding:0 20px}
+
+  /* ── PC 화면 글씨 확대 (18px → 20px, 약 11% 크게) ── */
+  html{font-size:20px}
+  html[data-size="big"]{font-size:24px}
+  .bar-in,.wrap{max-width:820px}
+  .hero p{font-size:.9rem}
+  .cap p{font-size:1rem}
+  .gobtn{font-size:18px}
+  .gobtn.item{font-size:17px}
+  .bl b{font-size:.96rem}
+  .bl small{font-size:.78rem}
+  .tname{font-size:.92rem}
+  .tmemo,.tblnote{font-size:.8rem}
+  .witem h4{font-size:1rem}
+  .witem p{font-size:.9rem}
+  .note{font-size:.78rem}
+  .mini .mtext{font-size:.92rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
