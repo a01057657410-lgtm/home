@@ -466,10 +466,24 @@ body.playing .mini{transform:translateY(0)}
     const r = el.getBoundingClientRect();
     return r.top > headBottom() + 6 && r.bottom < window.innerHeight - 100;
   }
+  let bringTimer = null, bringing = false;
   function bring(el){
     if (!el) return;
-    const top = window.scrollY + el.getBoundingClientRect().top - headBottom() - 16;
-    window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+    const off = function(){ return player.getBoundingClientRect().bottom + 16; };
+    const go = function(smooth){
+      const y = window.scrollY + el.getBoundingClientRect().top - off();
+      window.scrollTo(smooth ? {top: Math.max(0, y), behavior:'smooth'}
+                             : {top: Math.max(0, y)});
+    };
+    bringing = true;
+    go(true);
+    // 상단바 접힘·플레이어 축소로 화면이 밀린 뒤 한 번 더 자리 보정
+    clearTimeout(bringTimer);
+    bringTimer = setTimeout(function(){
+      const d = el.getBoundingClientRect().top - off();
+      if (Math.abs(d) > 10) window.scrollTo({top: Math.max(0, window.scrollY + d), behavior:'smooth'});
+      setTimeout(function(){ bringing = false; }, 420);
+    }, 560);
   }
 
   function setLine(i, scroll){
@@ -482,7 +496,7 @@ body.playing .mini{transform:translateY(0)}
     capSec.textContent = it.secTitle;
     capText.textContent = it.text;
     mtext.textContent = it.text;
-    if (scroll && playing && el && !visible(el) && Date.now() - lastUserScroll > 8000) bring(el);
+    if (scroll && playing && el && !visible(el) && !bringing && Date.now() - lastUserScroll > 8000) bring(el);
   }
 
   function indexAt(t){
