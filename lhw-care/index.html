@@ -360,7 +360,11 @@ body.playing .mini{transform:translateY(0)}
   const mprog = document.getElementById('mprog');
   const mtext = document.getElementById('mtext');
   const miniBtn = document.getElementById('miniBtn');
-  let cur = -1, playing = false, started = false;
+  let cur = -1, playing = false, started = false, lastUserScroll = 0;
+
+  function markUserScroll(){ lastUserScroll = Date.now(); }
+  window.addEventListener('wheel', markUserScroll, {passive:true});
+  window.addEventListener('touchmove', markUserScroll, {passive:true});
 
   function fmt(s){ s = Math.max(0, s||0); const m = Math.floor(s/60); const x = Math.floor(s%60);
     return m + ':' + String(x).padStart(2,'0'); }
@@ -382,7 +386,7 @@ body.playing .mini{transform:translateY(0)}
     capSec.textContent = it.secTitle;
     capText.textContent = it.text;
     mtext.textContent = it.text;
-    if (scroll && playing && el && !visible(el)) {
+    if (scroll && playing && el && !visible(el) && Date.now() - lastUserScroll > 8000) {
       el.scrollIntoView({block:'center', behavior:'smooth'});
     }
   }
@@ -471,6 +475,8 @@ body.playing .mini{transform:translateY(0)}
     AU.currentTime = Math.max(0, it.start + 0.02);
     cur = -1;
     setLine(L.indexOf(it), false);
+    const el = document.getElementById(it.target);
+    if (el && !visible(el)) el.scrollIntoView({block:'center', behavior:'smooth'});
     play();
   }
   document.querySelectorAll('[data-go]').forEach(function(b){
@@ -479,7 +485,10 @@ body.playing .mini{transform:translateY(0)}
       const v = b.dataset.go;
       if (v.indexOf('s') === 0 && v.length <= 3) { jumpTo(v); return; }
       const sec = D.sections.find(function(s){ return s.id === v; });
-      if (sec) { AU.currentTime = Math.max(0, sec.start + 0.02); cur = -1; const i = L.findIndex(function(x){ return x.sec === v; }); setLine(i, false); play(); }
+      if (sec) { AU.currentTime = Math.max(0, sec.start + 0.02); cur = -1; const i = L.findIndex(function(x){ return x.sec === v; }); setLine(i, false);
+        const el = i >= 0 ? document.getElementById(L[i].target) : null;
+        if (el && !visible(el)) el.scrollIntoView({block:'center', behavior:'smooth'});
+        play(); }
     });
   });
   document.querySelectorAll('[data-line]').forEach(function(b){
