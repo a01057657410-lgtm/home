@@ -123,11 +123,27 @@ body{
 
 /* ── 구간 ── */
 .sec{margin:26px 0 0;scroll-margin-top:120px}
-.sechead{display:flex;align-items:center;gap:8px;margin:0 0 10px}
-.sechead h2{flex:1;margin:0;font-size:1.12rem;letter-spacing:-.01em;line-height:1.35}
-.gobtn{font-family:inherit;font-size:.72rem;font-weight:800;color:var(--accent);background:var(--white);
-  border:2px solid var(--line);border-radius:999px;padding:7px 10px;cursor:pointer;white-space:nowrap;min-height:38px}
-.gobtn:hover{background:var(--chip);border-color:var(--accent)}
+.sechead{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+.sechead h2{flex:1 1 100%;margin:0;font-size:1.12rem;letter-spacing:-.01em;line-height:1.35}
+/* ▶ 여기부터 듣기 : 50~60대도 한눈에 보이는 진한 알약 버튼 */
+.gobtn{font-family:inherit;font-size:16px;font-weight:900;color:#fff;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  border:2px solid var(--accent);border-radius:999px;padding:8px 20px 8px 14px;cursor:pointer;
+  white-space:nowrap;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 36%, transparent);
+  transition:transform .15s,filter .15s,box-shadow .15s}
+.gobtn:hover{filter:brightness(1.07);box-shadow:0 9px 22px color-mix(in srgb,var(--accent) 44%, transparent)}
+.gobtn:active{transform:translateY(1px)}
+.gobtn .pd{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);
+  font-size:15px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+  text-indent:2px;box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 18%, transparent)}
+.gobtn .a1{font-size:1.02em;line-height:1}
+.sechead .gobtn{width:100%}
+/* 카드·표 맨 위에 붙는 넓은 버튼 */
+.gobtn.wide{display:flex;width:100%;min-height:52px;margin:0 0 12px}
+/* 유의사항 항목 안의 작은 버튼 */
+.gobtn.item{min-height:46px;font-size:15px;padding:6px 16px 6px 12px;gap:6px;margin:2px 0 8px}
+.gobtn.item .pd{width:30px;height:30px;font-size:13px}
 
 /* 공통 카드 */
 .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
@@ -232,6 +248,10 @@ body.playing .mini{transform:translateY(0)}
   .cbtn{font-size:.8rem;padding:8px 13px}
   .cbtn .full{display:inline}
   .sz{font-size:.8rem;padding:7px 14px}
+  .sechead{flex-wrap:nowrap}
+  .sechead h2{flex:1 1 auto}
+  .sechead .gobtn{width:auto;padding:8px 22px 8px 16px}
+  .gobtn.wide{width:auto;padding:8px 22px 8px 16px}
   .hero h1{font-size:2.0rem}
   .wrap{padding:0 20px}
 }
@@ -291,8 +311,9 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec1">
-    <div class="sechead"><h2>① 월 보험료 한눈에</h2><button class="gobtn" data-go="s1" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>① 월 보험료 한눈에</h2><button class="gobtn" data-go="s1" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="card sum" id="c-sum" data-line="s1">
+    <button class="gobtn wide" data-go="s1" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <p class="ct">매달 내시는 보험료</p>
       <div class="big">100,490<span>원 / 월</span></div>
       <p class="sub">주계약 7,860원 + 선택특약 26건 92,630원</p>
@@ -305,8 +326,9 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec2">
-    <div class="sechead"><h2>② 보험료는 어디에 많이 들어갔나</h2><button class="gobtn" data-go="s5" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>② 보험료는 어디에 많이 들어갔나</h2><button class="gobtn" data-go="s5" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="card" id="c-share" data-line="s5">
+    <button class="gobtn wide" data-go="s5" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <p class="ct">보험료 100,490원의 구성</p>
       <div class="sharebar">
         <div class="a" style="width:92.2%">선택특약 92%</div>
@@ -315,6 +337,7 @@ body.playing .mini{transform:translateY(0)}
       <div class="legend">선택특약 92,630원 (92%) · 주계약 7,860원 (8%)</div>
     </div>
     <div class="card" id="c-bars" data-line="s6" style="margin-top:10px">
+    <button class="gobtn wide" data-go="s6" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <p class="ct">많이 나가는 특약 순서</p>
       <div class="barrow"><div class="barlbl">고액치료비 질병재해수술</div><div class="barout"><div class="barin" style="width:19.6%"></div></div><div class="barval">19,700<small>원</small></div></div>
 <div class="barrow"><div class="barlbl">수술보장 (회당)</div><div class="barout"><div class="barin" style="width:17.4%"></div></div><div class="barval">17,450<small>원</small></div></div>
@@ -327,8 +350,9 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec3">
-    <div class="sechead"><h2>③ 비갱신 보장 <small style="font-weight:700;font-size:.72rem;color:var(--sub)">20년납 · 종신</small></h2><button class="gobtn" data-go="s8" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>③ 비갱신 보장 <small style="font-weight:700;font-size:.72rem;color:var(--sub)">20년납 · 종신</small></h2><button class="gobtn" data-go="s8" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="card" id="c-nores" data-line="s8">
+    <button class="gobtn wide" data-go="s8" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <p class="ct">20년만 내면 보험료가 그대로</p>
       <div class="brow"><div class="bl"><b>암 진단</b><small>20년납 · 종신</small></div><div class="br">1,000만 원</div></div>
 <div class="brow"><div class="bl"><b>소액암 진단</b><small>20년납 · 종신</small></div><div class="br">1,000만 원</div></div>
@@ -342,8 +366,9 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec4">
-    <div class="sechead"><h2>④ 갱신형 보장 <small style="font-weight:700;font-size:.72rem;color:var(--sub)">30년·10년 · 최대 종신</small></h2><button class="gobtn" data-go="s12" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>④ 갱신형 보장 <small style="font-weight:700;font-size:.72rem;color:var(--sub)">30년·10년 · 최대 종신</small></h2><button class="gobtn" data-go="s12" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="card" id="c-renew" data-line="s12">
+    <button class="gobtn wide" data-go="s12" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <p class="ct">지금 보험료로 최대 종신까지</p>
       <div class="brow"><div class="bl"><b>고액치료비 질병재해수술</b><small>질병 10대 · 23대, 재해</small></div><div class="br">1,000만 원</div></div>
 <div class="brow"><div class="bl"><b>전신마취 3시간 이상 통합수술</b><small>마취 시간에 따라</small></div><div class="br">200만 ~ 1,000만 원</div></div>
@@ -363,8 +388,9 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec5">
-    <div class="sechead"><h2>⑤ 보험료 납입면제</h2><button class="gobtn" data-go="s18" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>⑤ 보험료 납입면제</h2><button class="gobtn" data-go="s18" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="card" id="c-waiver" data-line="s18">
+    <button class="gobtn wide" data-go="s18" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <p class="ct">50% 질병·장해 납입면제특약 3종</p>
       <div class="brow"><div class="bl"><b>같은 원인으로 여러 부위 장해지급률 50% 이상</b><small>한쪽 팔·다리 등의 장해지급률을 더해 50% 이상이 되면 그다음부터 보험료 면제</small></div><div class="br">3종</div></div>
       <div class="brow"><div class="bl"><b>20년 만기</b><small>20년납 / 20년만기</small></div><div class="br">600원</div></div>
@@ -375,9 +401,10 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec6">
-    <div class="sechead"><h2>⑥ 세부 보장표</h2><button class="gobtn" data-go="s20" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>⑥ 세부 보장표</h2><button class="gobtn" data-go="s20" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
 
     <div class="tbl" id="g-diag">
+    <button class="gobtn wide" data-go="s20" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <h3>💠 진단 보장</h3>
       <div class="trow"><div class="tname">암진단자금 <span class="pill no">비갱신</span></div><div class="tamt">1,000만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 13,880원</span></div><div class="tmemo">암보장개시일 이후 최초 1회한 · 유방암·전립선암·기타피부암·갑상선암·대장점막내암 제외</div></div>
 <div class="trow"><div class="tname">소액암진단자금 <span class="pill no">비갱신</span></div><div class="tamt">1,000만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 4,210원</span></div><div class="tmemo">유방암 · 전립선암 · 초기 이외 갑상선암 · 최초 1회한, 1년 미만 50%</div></div>
@@ -388,6 +415,7 @@ body.playing .mini{transform:translateY(0)}
     </div>
 
     <div class="tbl" id="g-surg" style="margin-top:22px">
+    <button class="gobtn wide" data-go="s21" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <h3>🔪 수술 보장</h3>
       <div class="trow"><div class="tname">수술보장 (회당) <span class="pill no">비갱신</span></div><div class="tamt">20만 ~ 500만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 17,450원</span></div><div class="tmemo">1종 20만 · 2종 30만 · 3종 100만 · 4종 300만 · 5종 500만 원</div></div>
 <div class="trow"><div class="tname">다빈도 시니어 수술 (회당) <span class="pill no">비갱신</span></div><div class="tamt">최대 200만</div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 5,144원</span></div><div class="tmemo">척추 1종 20만·2종 40만·3~5종 100만 / 골절·골다공증 50만 / 오십견 100만 / 백내장 40만 / 녹내장 200만 / 청각 20만</div></div>
@@ -405,6 +433,7 @@ body.playing .mini{transform:translateY(0)}
     </div>
 
     <div class="tbl" id="g-base" style="margin-top:22px">
+    <button class="gobtn wide" data-go="s22" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <h3>🧾 기본 보장 · 납입면제</h3>
       <div class="trow"><div class="tname">사망보험금 <span class="pill no">비갱신</span></div><div class="tamt">300만<span>원</span></div><div class="tmeta"><span>20년납 · 종신</span><span class="tprem">월 7,860원</span></div><div class="tmemo">보험기간 중 사망 시 (주계약)</div></div>
 <div class="trow"><div class="tname">재해수술 · 재해골절진단Ⅱ <span class="pill re">갱신</span></div><div class="tamt">50만 · 30만<span>원</span></div><div class="tmeta"><span>10년갱신 · 최대 종신</span><span class="tprem">월 2,500원</span></div><div class="tmemo">재해수술 50만(1회당) · 재해골절Ⅱ 30만 · 철심제거 25만(연 1회)</div></div>
@@ -416,21 +445,22 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec7">
-    <div class="sechead"><h2>⑦ 꼭 확인하실 점</h2><button class="gobtn" data-go="s23" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>⑦ 꼭 확인하실 점</h2><button class="gobtn" data-go="s23" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="warn">
-      <div class="witem" id="w1" data-line="s23"><h4>💧 납입 중에 해지하면 환급금이 없습니다</h4><p>해약환급금 미지급형입니다. 보험료 납입기간 중에 해지하시면 환급금이 <b>0원</b>이고, 납입을 마친 뒤 해지하시면 표준형 환급금의 <b>50%</b>만 돌려받습니다. 제안서 예시로 20년 납입을 마친 75세 시점 환급금은 <b class='fig'>4,375,707원</b>(납입보험료 23,816,520원의 18.3%)입니다.</p></div>
-<div class="witem" id="w2" data-line="s25"><h4>📈 30년 뒤 갱신되면 보험료가 크게 오릅니다</h4><p>갱신형 특약이 19건 들어 있습니다. 85세에 30년 갱신을 맞으면 제안서 예시로 납입면제특약이 <b>1,765원 → 93,109원</b>, 고액치료비 수술이 <b>19,700원 → 29,900원</b>으로 오릅니다. 주계약 20년 납입이 끝나도 갱신형 특약은 최대 나이까지 계속 내셔야 합니다.</p></div>
-<div class="witem" id="w3" data-line="s27"><h4>⏳ 가입 1년 안에는 절반만 지급됩니다</h4><p>소액암 · 유사암 · 관절 · 척추 · 로봇수술 · 남성 특정수술 등 대부분 특약이 가입 후 1년 미만이면 50%만 지급됩니다. 재해로 인한 경우는 이 제한이 없습니다. 암은 <b>암보장개시일 이후</b> 진단부터 보장됩니다.</p></div>
-<div class="witem" id="w4" data-line="s28"><h4>🧾 만기에 돌려받는 돈은 없습니다</h4><p>순수보장성 상품이라 만기보험금이 없습니다. 보장에 쓰이는 보험료라고 보시면 됩니다.</p></div>
-<div class="witem" id="w5" data-line="s29"><h4>🔍 선택특약 26건은 한 번 짚어 보셔야 합니다</h4><p>제안서에도 적혀 있듯이 특약이 많으면 중복되거나 필요 없는 보장이 섞일 수 있습니다. 지금 들어간 26건 중 무엇을 빼고 무엇을 남길지, 제가 하나씩 설명해 드리겠습니다.</p></div>
-<div class="witem" id="w6" data-line="s29"><h4>📄 제안서 안에서 금액 표기가 다른 항목이 5개 있습니다</h4><p>4쪽 가입금액 표와 8~11쪽 보장내용 표의 지급금액이 다르게 인쇄된 항목입니다 — 중증무릎관절연골손상(2,000만 / 500만), 카티스템(2,000만 / 1,000만), 요로결석 쇄석술(200만 / 50만), 특정 비뇨기계 수술(300만 / 150만), 탈장 수술(300만 / 30만). 이 페이지는 4쪽 가입금액으로 적었고, <b>실제 지급 금액은 청약서와 증권으로 확인</b>해 드리겠습니다.</p></div>
+      <div class="witem" id="w1" data-line="s23"><h4>💧 납입 중에 해지하면 환급금이 없습니다</h4><button class="gobtn item" data-go="s23" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button><p>해약환급금 미지급형입니다. 보험료 납입기간 중에 해지하시면 환급금이 <b>0원</b>이고, 납입을 마친 뒤 해지하시면 표준형 환급금의 <b>50%</b>만 돌려받습니다. 제안서 예시로 20년 납입을 마친 75세 시점 환급금은 <b class='fig'>4,375,707원</b>(납입보험료 23,816,520원의 18.3%)입니다.</p></div>
+<div class="witem" id="w2" data-line="s25"><h4>📈 30년 뒤 갱신되면 보험료가 크게 오릅니다</h4><button class="gobtn item" data-go="s25" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button><p>갱신형 특약이 19건 들어 있습니다. 85세에 30년 갱신을 맞으면 제안서 예시로 납입면제특약이 <b>1,765원 → 93,109원</b>, 고액치료비 수술이 <b>19,700원 → 29,900원</b>으로 오릅니다. 주계약 20년 납입이 끝나도 갱신형 특약은 최대 나이까지 계속 내셔야 합니다.</p></div>
+<div class="witem" id="w3" data-line="s27"><h4>⏳ 가입 1년 안에는 절반만 지급됩니다</h4><button class="gobtn item" data-go="s27" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button><p>소액암 · 유사암 · 관절 · 척추 · 로봇수술 · 남성 특정수술 등 대부분 특약이 가입 후 1년 미만이면 50%만 지급됩니다. 재해로 인한 경우는 이 제한이 없습니다. 암은 <b>암보장개시일 이후</b> 진단부터 보장됩니다.</p></div>
+<div class="witem" id="w4" data-line="s28"><h4>🧾 만기에 돌려받는 돈은 없습니다</h4><button class="gobtn item" data-go="s28" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button><p>순수보장성 상품이라 만기보험금이 없습니다. 보장에 쓰이는 보험료라고 보시면 됩니다.</p></div>
+<div class="witem" id="w5" data-line="s29"><h4>🔍 선택특약 26건은 한 번 짚어 보셔야 합니다</h4><button class="gobtn item" data-go="s29" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button><p>제안서에도 적혀 있듯이 특약이 많으면 중복되거나 필요 없는 보장이 섞일 수 있습니다. 지금 들어간 26건 중 무엇을 빼고 무엇을 남길지, 제가 하나씩 설명해 드리겠습니다.</p></div>
+<div class="witem" id="w6" data-line="s29"><h4>📄 제안서 안에서 금액 표기가 다른 항목이 5개 있습니다</h4><button class="gobtn item" data-go="s29" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button><p>4쪽 가입금액 표와 8~11쪽 보장내용 표의 지급금액이 다르게 인쇄된 항목입니다 — 중증무릎관절연골손상(2,000만 / 500만), 카티스템(2,000만 / 1,000만), 요로결석 쇄석술(200만 / 50만), 특정 비뇨기계 수술(300만 / 150만), 탈장 수술(300만 / 30만). 이 페이지는 4쪽 가입금액으로 적었고, <b>실제 지급 금액은 청약서와 증권으로 확인</b>해 드리겠습니다.</p></div>
     </div>
     <p class="note">※ 위 내용은 2026년 11월 17일 설계된 한화생명 제안서 23장을 그대로 요약한 것입니다. 실제 가입 조건과 보험료는 인수심사 결과에 따라 달라질 수 있고, 보장 내용은 약관이 우선합니다.</p>
   </section>
 
   <section class="sec" id="sec8">
-    <div class="sechead"><h2>⑧ 마무리</h2><button class="gobtn" data-go="s30" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>⑧ 마무리</h2><button class="gobtn" data-go="s30" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button></div>
     <div class="card" id="c-end" data-line="s30">
+    <button class="gobtn wide" data-go="s30" type="button"><span class="a1">👉</span><span class="pd">▶</span>여기부터 듣기</button>
       <div class="brow"><div class="bl"><b>궁금하신 점은 편하게 연락 주세요</b><small>어떤 특약을 남기고 뺄지, 함께 정리해 드리겠습니다.</small></div><div class="br">📞</div></div>
     </div>
   </section>
