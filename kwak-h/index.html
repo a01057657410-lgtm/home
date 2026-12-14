@@ -46,9 +46,8 @@ body{
   background:linear-gradient(180deg,var(--hero1) 0%,var(--bg) 38%,var(--bg2) 100%);
   background-attachment:fixed;
   line-height:1.65; word-break:keep-all;
-  padding-bottom:40px;
+  padding-bottom:120px; /* 재생 전후 페이지 높이가 달라지지 않게 항상 같은 여백 */
 }
-body.playing{padding-bottom:120px}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 
 /* ── 상단 설정 바 ── */
@@ -106,6 +105,8 @@ body.playing{padding-bottom:120px}
   display:flex;align-items:center;justify-content:center;gap:8px; min-height:60px;
 }
 .playbtn:active{transform:translateY(1px)}
+/* 아이콘(🔊↔⏸)이 바뀌어도 버튼 높이가 1px도 변하지 않게 고정 */
+#playIcon{display:inline-block;flex:none;width:1.25em;height:1.25em;line-height:1.25em;text-align:center}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .speeds{display:flex;gap:6px}
 .sp{font-family:inherit;font-size:.8rem;font-weight:800;color:var(--sub);background:var(--chip);
@@ -194,12 +195,12 @@ body.playing{padding-bottom:120px}
 /* ⑦ 유의사항 */
 .warn{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
   padding:6px 14px;box-shadow:var(--shadow)}
-.witem{padding:12px 0;border-bottom:1px dashed var(--line);scroll-margin-top:120px}
+.witem{padding:12px 0 12px 8px;border-left:4px solid transparent;border-bottom:1px dashed var(--line);scroll-margin-top:120px}
 .witem:last-child{border-bottom:none}
 .witem h4{margin:0 0 4px;font-size:.95rem;font-weight:900;letter-spacing:-.01em}
 .witem p{margin:0;font-size:.84rem;font-weight:600;color:var(--sub);line-height:1.62}
 .witem .fig{color:var(--num);font-weight:900}
-.witem.on{background:var(--hl);border-radius:12px;padding:12px 12px;margin:4px -4px}
+.witem.on{background:var(--hl);border-radius:12px;border-left-color:var(--accent)}
 
 .note{font-size:.74rem;color:var(--sub);margin:12px 2px 0;line-height:1.6}
 
@@ -475,6 +476,23 @@ body.playing .mini{transform:translateY(0)}
   window.addEventListener('wheel', markUserScroll, {passive:true});
   window.addEventListener('touchmove', markUserScroll, {passive:true});
 
+  /* 자막창 높이 고정 — 문장이 1줄↔5줄로 바뀌어도 본문이 출렁이지 않게 */
+  function fixCapHeight(){
+    if (!capText) return;
+    const keep = capText.textContent;
+    capText.style.height = 'auto';
+    let h = 0;
+    for (let i = 0; i < L.length; i++){
+      capText.textContent = L[i].text;
+      h = Math.max(h, capText.getBoundingClientRect().height);
+    }
+    capText.textContent = keep;
+    capText.style.height = Math.ceil(h) + 'px';
+    capText.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fixCapHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixCapHeight);
+
   function fmt(s){ s = Math.max(0, s||0); const m = Math.floor(s/60); const x = Math.floor(s%60);
     return m + ':' + String(x).padStart(2,'0'); }
 
@@ -482,11 +500,12 @@ body.playing .mini{transform:translateY(0)}
 
   function visible(el){
     const r = el.getBoundingClientRect();
-    return r.top > 128 && r.bottom < window.innerHeight - 96;
+    return r.bottom > 150 && r.top < window.innerHeight - 170;
   }
 
   function setLine(i, scroll){
     if (i === cur || i < 0 || i >= L.length) return;
+    const isFirst = (cur < 0);
     cur = i;
     const it = L[i];
     clearHL();
@@ -495,7 +514,8 @@ body.playing .mini{transform:translateY(0)}
     capSec.textContent = it.secTitle;
     capText.textContent = it.text;
     mtext.textContent = it.text;
-    if (scroll && playing && el && !visible(el) && Date.now() - lastUserScroll > 8000) {
+    // 재생을 막 시작한 첫 문장에서는 화면을 끌지 않는다 (누르자마자 화면이 튀던 문제)
+    if (scroll && playing && el && !isFirst && !visible(el) && Date.now() - lastUserScroll > 8000) {
       el.scrollIntoView({block:'center', behavior:'smooth'});
     }
   }
@@ -615,6 +635,7 @@ body.playing .mini{transform:translateY(0)}
     root.dataset.size = s;
     document.querySelectorAll('.sz').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.size === s)); });
     try { localStorage.setItem('kwak_size', s); } catch(e){}
+    fixCapHeight();
   }
   document.querySelectorAll('.sz').forEach(function(b){
     b.addEventListener('click', function(){ setSize(b.dataset.size); });
@@ -624,6 +645,7 @@ body.playing .mini{transform:translateY(0)}
     const s0 = localStorage.getItem('kwak_size'); if (s0) setSize(s0);
   } catch(e){}
 
+  fixCapHeight();
   tAll.textContent = fmt(D.duration);
   label();
 })();

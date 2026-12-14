@@ -47,9 +47,8 @@ body{
   background:linear-gradient(180deg,var(--hero1) 0%,var(--bg) 38%,var(--bg2) 100%);
   background-attachment:fixed;
   line-height:1.65; word-break:keep-all;
-  padding-bottom:40px;
+  padding-bottom:124px; /* 재생 전후 페이지 높이가 달라지지 않게 항상 같은 여백 */
 }
-body.playing{padding-bottom:124px}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 
 /* ── 상단 설정 바 ── */
@@ -123,6 +122,8 @@ body.scrolled .sp{padding:4px 10px; min-height:32px; font-size:.76rem}
   box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 32%, transparent);
   display:flex;align-items:center;justify-content:center;gap:8px; min-height:60px;
 }
+/* 아이콘(🔊↔⏸)이 바뀌어도 버튼 높이가 1px도 변하지 않게 고정 */
+#playIcon{display:inline-block;flex:none;width:1.25em;height:1.25em;line-height:1.25em;text-align:center}
 .playbtn:active{transform:translateY(1px)}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .speeds{display:flex;gap:6px}
@@ -446,15 +447,47 @@ body.playing .mini{transform:translateY(0)}
   window.addEventListener('wheel', markUserScroll, {passive:true});
   window.addEventListener('touchmove', markUserScroll, {passive:true});
 
-  function syncBarHeight(){ root.style.setProperty('--barh', bar.offsetHeight + 'px'); }
-  function onScroll(){
-    const sc = window.scrollY > 140;
-    document.body.classList.toggle('scrolled', sc);
-    root.style.setProperty('--barh', sc ? '0px' : bar.offsetHeight + 'px');
+  /* 자막창 높이 고정 — 문장이 1줄↔3줄로 바뀌어도 본문이 출렁이지 않게 */
+  function fixCapHeight(){
+    if (!capText) return;
+    const keep = capText.textContent;
+    const wasScrolled = document.body.classList.contains('scrolled');
+    if (wasScrolled) document.body.classList.remove('scrolled');
+    capText.style.height = 'auto';
+    let h = 0;
+    for (let i = 0; i < L.length; i++){
+      capText.textContent = L[i].text;
+      h = Math.max(h, capText.getBoundingClientRect().height);
+    }
+    capText.textContent = keep;
+    capText.style.height = Math.ceil(h) + 'px';
+    capText.style.overflow = 'hidden';
+    if (wasScrolled) document.body.classList.add('scrolled');
   }
+
+  /* 상단바 접힘: 히스테리시스(180 넘으면 접고 60 아래로 와야 펴기) +
+     스크롤이 멈춘 뒤 한 번만 적용 → 자동 스크롤 중 접힘/펴짐이 반복되지 않음 */
+  let chromeScrolled = false, chromeTimer = null;
+  function applyChrome(){
+    const y = window.scrollY;
+    const next = chromeScrolled ? (y > 60) : (y > 180);
+    if (next !== chromeScrolled){
+      chromeScrolled = next;
+      document.body.classList.toggle('scrolled', next);
+    }
+    root.style.setProperty('--barh', chromeScrolled ? '0px' : bar.offsetHeight + 'px');
+  }
+  function onScroll(){
+    if (chromeTimer) return;
+    chromeTimer = setTimeout(function(){ chromeTimer = null; applyChrome(); }, 120);
+  }
+  function syncBarHeight(){ if (!chromeScrolled) root.style.setProperty('--barh', bar.offsetHeight + 'px'); }
   window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', syncBarHeight);
-  syncBarHeight(); onScroll();
+  window.addEventListener('resize', function(){
+    if (chromeTimer){ clearTimeout(chromeTimer); chromeTimer = null; }
+    applyChrome(); fixCapHeight();
+  });
+  syncBarHeight(); applyChrome(); fixCapHeight();
 
   function fmt(s){ s = Math.max(0, s||0); const m = Math.floor(s/60); const x = Math.floor(s%60);
     return m + ':' + String(x).padStart(2,'0'); }
@@ -462,32 +495,43 @@ body.playing .mini{transform:translateY(0)}
   function clearHL(){ document.querySelectorAll('.on').forEach(function(e){ e.classList.remove('on'); }); }
 
   function headBottom(){ return player.getBoundingClientRect().bottom; }
+  /* 화면에 조금이라도 걸쳐 있으면 끌지 않는다 (큰 카드에서 화면이 튀는 것 방지) */
   function visible(el){
     const r = el.getBoundingClientRect();
-    return r.top > headBottom() + 6 && r.bottom < window.innerHeight - 100;
+    return r.bottom > headBottom() + 8 && r.top < window.innerHeight - 200;
   }
-  let bringTimer = null, bringing = false;
+  let bringToken = 0, bringing = false;
+  function settle(cb){
+    let last = window.scrollY, still = 0, done = false, n = 0;
+    const id = setInterval(function(){
+      n++;
+      if (Math.abs(window.scrollY - last) < 0.5) still++; else { still = 0; last = window.scrollY; }
+      if (!done && (still >= 5 || n > 40)){ done = true; clearInterval(id); cb(); }
+    }, 50);
+  }
   function bring(el){
     if (!el) return;
-    const off = function(){ return player.getBoundingClientRect().bottom + 16; };
-    const go = function(smooth){
-      const y = window.scrollY + el.getBoundingClientRect().top - off();
-      window.scrollTo(smooth ? {top: Math.max(0, y), behavior:'smooth'}
-                             : {top: Math.max(0, y)});
-    };
+    const my = ++bringToken;
     bringing = true;
-    go(true);
-    // 상단바 접힘·플레이어 축소로 화면이 밀린 뒤 한 번 더 자리 보정
-    clearTimeout(bringTimer);
-    bringTimer = setTimeout(function(){
-      const d = el.getBoundingClientRect().top - off();
-      if (Math.abs(d) > 10) window.scrollTo({top: Math.max(0, window.scrollY + d), behavior:'smooth'});
-      setTimeout(function(){ bringing = false; }, 420);
-    }, 560);
+    let pass = 0;
+    function step(){
+      if (my !== bringToken) return;
+      const headY = player.getBoundingClientRect().bottom + 16;
+      const tailY = Math.max(headY + 60, window.innerHeight - 240);
+      const r = el.getBoundingClientRect();
+      if (r.top >= headY - 4 && r.top <= tailY + 4){ bringing = false; return; }  // 이미 보이는 자리
+      const want = r.top > tailY ? tailY : headY;
+      window.scrollTo({top: Math.max(0, window.scrollY + (r.top - want)), behavior:'smooth'});
+      pass++;
+      if (pass >= 4){ bringing = false; return; }
+      settle(step);
+    }
+    step();
   }
 
   function setLine(i, scroll){
     if (i === cur || i < 0 || i >= L.length) return;
+    const isFirst = (cur < 0);
     cur = i;
     const it = L[i];
     clearHL();
@@ -496,7 +540,8 @@ body.playing .mini{transform:translateY(0)}
     capSec.textContent = it.secTitle;
     capText.textContent = it.text;
     mtext.textContent = it.text;
-    if (scroll && playing && el && !visible(el) && !bringing && Date.now() - lastUserScroll > 8000) bring(el);
+    // 재생을 막 시작한 첫 문장에서는 화면을 끌지 않는다 (누르자마자 화면이 움직이던 문제)
+    if (scroll && playing && el && !isFirst && !visible(el) && !bringing && Date.now() - lastUserScroll > 8000) bring(el);
   }
 
   function indexAt(t){
@@ -610,7 +655,7 @@ body.playing .mini{transform:translateY(0)}
     root.dataset.size = s;
     document.querySelectorAll('.sz').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.size === s)); });
     try { localStorage.setItem('bc_size', s); } catch(e){}
-    syncBarHeight();
+    syncBarHeight(); fixCapHeight();
   }
   document.querySelectorAll('.sz').forEach(function(b){
     b.addEventListener('click', function(){ setSize(b.dataset.size); });
