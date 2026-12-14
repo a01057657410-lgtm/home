@@ -120,12 +120,19 @@ body.playing{padding-bottom:120px}
 .hint{margin:9px 2px 0;font-size:.72rem;color:var(--sub)}
 
 /* ── 구간 ── */
-.sec{margin:26px 0 0;scroll-margin-top:120px}
-.sechead{display:flex;align-items:center;gap:8px;margin:0 0 10px}
-.sechead h2{flex:1;margin:0;font-size:1.16rem;letter-spacing:-.01em;line-height:1.35}
-.gobtn{font-family:inherit;font-size:.74rem;font-weight:800;color:var(--accent);background:var(--white);
-  border:2px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap;min-height:38px}
-.gobtn:hover{background:var(--chip);border-color:var(--accent)}
+.sec{margin:30px 0 0;scroll-margin-top:120px}
+.sechead{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+.sechead h2{flex:1 1 100%;margin:0;font-size:1.16rem;letter-spacing:-.01em;line-height:1.35}
+/* ▶ 여기부터 듣기 : 50~60대도 한눈에 보이는 진한 알약 버튼 */
+.gobtn{font-family:inherit;font-size:16px;font-weight:900;color:#fff;letter-spacing:-.01em;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  border:2px solid var(--accent);border-radius:999px;
+  padding:13px 20px;cursor:pointer;white-space:nowrap;min-height:54px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 34%, transparent);
+  transition:transform .15s,filter .15s,box-shadow .15s}
+.gobtn:hover{filter:brightness(1.07);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 42%, transparent)}
+.gobtn:active{transform:translateY(1px)}
 
 /* 문장 줄 */
 .ln{display:block;background:var(--white);border:1px solid var(--line);border-left:5px solid transparent;
@@ -136,7 +143,13 @@ body.playing{padding-bottom:120px}
 .ln:hover{border-color:var(--accent2)}
 .ln.on{background:var(--hl);border-left-color:var(--accent);border-color:var(--accent2);
   box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 16%, transparent);transform:scale(1.012)}
-.ln .playdot{float:right;font-size:.7rem;font-weight:800;color:var(--accent);opacity:.75;margin-left:6px}
+.ln .playdot{float:right;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;
+  font-size:15px;font-weight:900;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 34%, transparent);
+  opacity:1;margin:0 0 4px 10px;text-indent:2px}
+.ln.on .playdot{background:#fff;color:var(--accent);border:2px solid var(--accent);text-indent:2px}
 
 /* 3안 카드 */
 .plans{display:grid;grid-template-columns:1fr;gap:12px}
@@ -156,12 +169,18 @@ body.playing{padding-bottom:120px}
 .plan dd{margin:0;text-align:right;font-weight:900;color:var(--num);white-space:nowrap}
 .plan .memo{margin:9px 0 0;font-size:.8rem;font-weight:700;color:var(--sub);background:var(--hl2);
   border-radius:10px;padding:8px 10px}
-.plan .go2{margin-top:9px;width:100%;font-family:inherit;font-size:.76rem;font-weight:800;color:var(--accent);
-  background:var(--white);border:2px solid var(--line);border-radius:999px;padding:7px;cursor:pointer;min-height:36px}
+.plan .go2{margin-top:11px;width:100%;font-family:inherit;font-size:15px;font-weight:900;color:#fff;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));border:2px solid var(--accent);
+  border-radius:999px;padding:13px 6px;cursor:pointer;min-height:52px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 30%, transparent);
+  transition:transform .15s,filter .15s}
+.plan .go2:hover{filter:brightness(1.07)}
+.plan .go2:active{transform:translateY(1px)}
 
 /* 유의사항 */
 .warn{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px 12px;box-shadow:var(--shadow)}
-.warn .ln{background:transparent;border:none;border-left:4px solid var(--line);border-radius:0;padding:11px 0 11px 12px;margin:4px 0}
+.warn .ln{background:transparent;border:none;border-left:4px solid var(--line);border-radius:0;padding:11px 4px 11px 12px;margin:4px 0}
 .warn .ln.on{background:var(--hl);border-radius:12px;padding-left:12px}
 
 .note{font-size:.76rem;color:var(--sub);margin:10px 2px 0;line-height:1.6}
@@ -195,6 +214,9 @@ body.playing .mini{transform:translateY(0)}
   .cbtn .full{display:inline}
   .sz{font-size:.8rem;padding:7px 14px}
   .plans{grid-template-columns:repeat(3,1fr)}
+  .sechead{flex-wrap:nowrap}
+  .sechead h2{flex:1 1 auto}
+  .gobtn{width:auto;padding:12px 18px}
   .hero h1{font-size:2.05rem}
   .wrap{padding:0 20px}
 }
@@ -253,7 +275,7 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec1">
-    <div class="sechead"><h2>① 안내 개요</h2><button class="gobtn" data-go="sec1" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>① 안내 개요</h2><button class="gobtn" data-go="sec1" type="button">👉 ▶ 여기부터 듣기</button></div>
     <div class="ln" id="t-s1" data-line="s1"><span class="playdot">▶</span>이형우 고객님, 신후선 팀장이 준비한 간병인보험 3가지 안 비교 안내입니다.</div>
     <div class="ln" id="t-s2" data-line="s2"><span class="playdot">▶</span>상품은 <b>DB손해보험 무배당 프로미라이프 나에게맞춘고당지간편건강보험2611</b>, 3.8.5 간편형입니다.</div>
     <div class="ln" id="t-s3" data-line="s3"><span class="playdot">▶</span>납입면제가 적용되고, 해약환급금이 미지급되는 형태입니다.</div>
@@ -261,7 +283,7 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec2">
-    <div class="sechead"><h2>② 3안 한눈에 비교</h2><button class="gobtn" data-go="sec2" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>② 3안 한눈에 비교</h2><button class="gobtn" data-go="sec2" type="button">👉 ▶ 여기부터 듣기</button></div>
     <div class="plans">
       <article class="plan" id="card1" data-line="s5">
         <div class="ptop"><div class="no">1</div><div class="pn">100세만기 · 20년납</div></div>
@@ -272,7 +294,7 @@ body.playing .mini{transform:translateY(0)}
           <dt>대상포진</dt><dd>100만 원</dd>
         </dl>
         <p class="memo">100세까지 길게 보장 + 총 보험료 절약</p>
-        <button class="go2" data-go="s5" type="button">▶ 여기부터 듣기</button>
+        <button class="go2" data-go="s5" type="button">👉 ▶ 여기부터 듣기</button>
       </article>
       <article class="plan" id="card2" data-line="s8">
         <div class="ptop"><div class="no">2</div><div class="pn">100세만기 · 30년납</div></div>
@@ -283,7 +305,7 @@ body.playing .mini{transform:translateY(0)}
           <dt>대상포진</dt><dd>200만 원</dd>
         </dl>
         <p class="memo">월 부담 가장 가벼움 (총 납입은 가장 많음)</p>
-        <button class="go2" data-go="s8" type="button">▶ 여기부터 듣기</button>
+        <button class="go2" data-go="s8" type="button">👉 ▶ 여기부터 듣기</button>
       </article>
       <article class="plan" id="card3" data-line="s11">
         <div class="ptop"><div class="no">3</div><div class="pn">90세만기 · 20년납</div></div>
@@ -294,13 +316,13 @@ body.playing .mini{transform:translateY(0)}
           <dt>대상포진</dt><dd>200만 원</dd>
         </dl>
         <p class="memo">총 납입액 최소 (90세 이후 보장 종료)</p>
-        <button class="go2" data-go="s11" type="button">▶ 여기부터 듣기</button>
+        <button class="go2" data-go="s11" type="button">👉 ▶ 여기부터 듣기</button>
       </article>
     </div>
   </section>
 
   <section class="sec" id="sec3">
-    <div class="sechead"><h2>③ 3안 공통 핵심 보장</h2><button class="gobtn" data-go="sec3" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>③ 3안 공통 핵심 보장</h2><button class="gobtn" data-go="sec3" type="button">👉 ▶ 여기부터 듣기</button></div>
     <div class="ln" id="t-s14" data-line="s14"><span class="playdot">▶</span>세 안 모두 똑같이 들어가는 핵심 간병 보장입니다.</div>
     <div class="ln" id="t-s15" data-line="s15"><span class="playdot">▶</span>일반병원 간병인 사용일당 <span class="fig">1일 20만 원</span><small>상해·질병 · 180일 한도, 181일 이상 10만 원</small></div>
     <div class="ln" id="t-s16" data-line="s16"><span class="playdot">▶</span>요양병원 간병인 사용일당 <span class="fig">1일 5만 원</span><small>상해·질병 · 180일 한도</small></div>
@@ -309,7 +331,7 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec4">
-    <div class="sechead"><h2>④ 꼭 확인하실 점</h2><button class="gobtn" data-go="sec4" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>④ 꼭 확인하실 점</h2><button class="gobtn" data-go="sec4" type="button">👉 ▶ 여기부터 듣기</button></div>
     <div class="warn">
       <div class="ln" id="t-s19" data-line="s19"><span class="playdot">▶</span><b>가입 전에 꼭 확인하실 점 세 가지입니다.</b></div>
       <div class="ln" id="t-s20" data-line="s20"><span class="playdot">▶</span>⚠️ 첫째, 질병 간병인·간호간병 일당은 가입 후 1년 미만이면 50%만 지급됩니다.</div>
@@ -319,7 +341,7 @@ body.playing .mini{transform:translateY(0)}
   </section>
 
   <section class="sec" id="sec5">
-    <div class="sechead"><h2>⑤ 마무리 · 연락처</h2><button class="gobtn" data-go="sec5" type="button">▶ 여기부터 듣기</button></div>
+    <div class="sechead"><h2>⑤ 마무리 · 연락처</h2><button class="gobtn" data-go="sec5" type="button">👉 ▶ 여기부터 듣기</button></div>
     <div class="ln" id="t-s23" data-line="s23"><span class="playdot">▶</span>세 안 중에서 고객님께 맞는 쪽으로 편하게 선택하시면 됩니다.</div>
     <div class="ln" id="t-s24" data-line="s24"><span class="playdot">▶</span>궁금하신 점은 <b class="nw">신후선 팀장 010-5765-7410</b>으로 연락 주세요. 감사합니다.</div>
     <p class="note">※ 위 내용은 2026년 12월 14일 DB손해보험 가입제안서(세만기 간편 3.8.5 · 납입면제 적용 · 해약환급금 미지급형) 3건을 그대로 요약한 것입니다. 실제 가입 조건과 보험료는 인수심사 결과에 따라 달라질 수 있고, 보장 내용은 약관이 우선합니다.</p>
