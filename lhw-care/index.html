@@ -60,22 +60,21 @@ body.playing{padding-bottom:120px}
 }
 .bar-in{max-width:760px;margin:0 auto;padding:6px 8px;display:flex;flex-wrap:wrap;
   gap:5px 8px;align-items:center;justify-content:space-between}
-.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
 .cbtn{
-  font-family:inherit; font-size:.71rem; font-weight:700; color:var(--ink);
+  font-family:inherit; font-size:.65rem; font-weight:700; color:var(--ink);
   background:var(--white); border:2px solid var(--line); border-radius:999px;
-  padding:7px 8px; cursor:pointer; display:flex; align-items:center; gap:2px;
+  padding:8px 6px; cursor:pointer; display:flex; align-items:center; gap:2px;
   min-height:38px; line-height:1.1; transition:.18s; white-space:nowrap;
 }
-.cbtn .full{display:none}
+.cbtn .full{display:inline}
 .cbtn:hover{transform:translateY(-1px)}
 .cbtn[aria-pressed="true"]{
   border-color:var(--accent); box-shadow:0 0 0 3px var(--hl);
   background:var(--chip); font-weight:800;
 }
 .cbtn .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
-.sizes{display:flex;gap:5px;align-items:center}
-.sz{font-family:inherit;font-size:.71rem;font-weight:800;color:var(--sub);background:var(--white);
+.sizes{display:flex;gap:5px;align-items:center}.sz{font-family:inherit;font-size:.71rem;font-weight:800;color:var(--sub);background:var(--white);
   border:2px solid var(--line);border-radius:999px;padding:6px 10px;min-height:35px;cursor:pointer}
 .nw{white-space:nowrap}
 .sz[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -207,10 +206,10 @@ body.playing .mini{transform:translateY(0)}
 <div class="bar">
   <div class="bar-in">
     <div class="chips" role="group" aria-label="화면 색상 선택">
-      <button class="cbtn" data-theme="mint"    aria-pressed="true"><span class="dot" style="background:#8FD07A"></span>🌿 <span class="full">연한 </span>민트</button>
-      <button class="cbtn" data-theme="peach"   aria-pressed="false"><span class="dot" style="background:#F3BE8A"></span>🍑 <span class="full">따뜻한 </span>피치</button>
-      <button class="cbtn" data-theme="sky"     aria-pressed="false"><span class="dot" style="background:#9CC7E8"></span>🩵 스카이<span class="full">블루</span></button>
-      <button class="cbtn" data-theme="ivory"   aria-pressed="false"><span class="dot" style="background:#DFD3AE"></span>📄 <span class="full">깔끔 </span>아이보리</button>
+      <button class="cbtn" data-theme="mint"    aria-pressed="true">🌿 <span class="full">연한 </span>민트</button>
+      <button class="cbtn" data-theme="peach"   aria-pressed="false">🍑 <span class="full">따뜻한 </span>피치</button>
+      <button class="cbtn" data-theme="sky"     aria-pressed="false">🩵 스카이<span class="full">블루</span></button>
+      <button class="cbtn" data-theme="ivory"   aria-pressed="false">📄 <span class="full">깔끔 </span>아이보리</button>
     </div>
     <div class="sizes" role="group" aria-label="글씨 크기">
       <span class="barlabel">글씨</span>
