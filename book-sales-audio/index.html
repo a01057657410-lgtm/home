@@ -828,6 +828,8 @@ const D = {"voice":"ko-KR-SunHiNeural","tracks":[{"id":"t01","no":"01","part":"í
   }
 
   AU.addEventListener('loadedmetadata', function(){
+    const sp = document.querySelector('.sp[aria-pressed="true"]');
+    if (sp) AU.playbackRate = parseFloat(sp.dataset.rate);
     tAll.textContent = fmt(AU.duration);
     if (pending){
       const p = pending; pending = null;
