@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>자동차보험 비교견적 요청 | 한국보험금융 신후선 팀장</title>
-<meta name="description" content="차량과 운전 조건을 12단계로 알려주시면 자동차보험 비교견적을 전화로 안내드립니다. 한국보험금융 신후선 팀장.">
+<title>1단계 · 기명피보험자 정보 | 자동차보험 비교견적</title>
+<meta name="description" content="기명피보험자(차량 소유주)와 운전 조건을 12단계로 알려주시면 자동차보험 비교견적을 전화로 안내드립니다. 한국보험금융 신후선 팀장.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFFBF3">
 <style>
@@ -86,7 +86,6 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   color:var(--mint-deep);font-weight:800;font-size:15px;padding:5px 11px;border-radius:999px;margin-bottom:8px;
 }
 .hero h1{color:var(--ink);font-size:clamp(15px,4.75vw,26px);line-height:1.32;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
-.br-wide{display:none}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--gold-soft) 58%);padding:0 2px}
 @media (max-width:719px){.hero h1 em{background:linear-gradient(transparent 26%,var(--gold-soft) 26%,var(--gold-soft) 86%,transparent 86%)}}
 .hero p{margin-top:8px;font-size:16.5px;color:var(--body)}
@@ -190,11 +189,12 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
 .choice.is-on .sub{color:var(--mint-deep)}
 .choice__label{min-width:0}
 .choices--grid .choice .dot{display:none}
-#insuredSameGroup{margin-top:15px}
-#insuredSameGroup .choice{padding:14px 15px;min-height:64px;align-items:flex-start}
-#insuredSameGroup .choice .dot{margin-top:4px}
-#insuredSameGroup .choice .sub{font-size:15.5px;line-height:1.45}
-#insuredFields[hidden],#insuredSameBox[hidden]{display:none}
+#contractSameGroup{margin-top:15px}
+#contractSameGroup .choice{padding:14px 15px;min-height:64px;align-items:flex-start}
+#contractSameGroup .choice .dot{margin-top:4px}
+#contractSameGroup .choice .sub{font-size:15.5px;line-height:1.45}
+#contractFields{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}
+#contractFields[hidden],#contractSameBox[hidden]{display:none}
 .same-box{
   margin-top:14px;padding:14px 16px;border-radius:15px;background:var(--mint-soft);
   border:1.5px solid var(--mint-line);font-size:15.5px;font-weight:800;color:var(--ink-2);line-height:1.5;
@@ -402,8 +402,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   .callbtn{font-size:17px;padding:12px 18px}
   main{padding:16px 24px 54px}
   .hero{padding:26px 30px 24px}
-  .hero h1{font-size:38px;letter-spacing:-.035em;white-space:normal}
-  .br-wide{display:inline}
+  .hero h1{font-size:36px;letter-spacing:-.035em}
   .hero p{font-size:18px}
   .hero__car{font-size:150px;right:6px;bottom:-18px;opacity:.13}
   .card{padding:30px 28px 26px}
@@ -519,7 +518,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   <!-- 첫 화면 안내 -->
   <section class="hero" id="hero">
     <span class="hero__eyebrow"><span aria-hidden="true">🍀</span> 갱신 전 무료 비교 상담</span>
-    <h1>자동차보험, 갱신 전에 <br class="br-wide"><em>한 번 비교</em>해 보세요</h1>
+    <h1>자동차보험, 갱신 전에 <em>한 번 비교</em>해 보세요</h1>
     <p>차량과 운전 조건을 12단계로 알려주시면, 조건에 맞는 보험료를 비교해 전화로 안내드립니다.</p>
     <div class="hero__chips">
       <span>⏱ 12단계 · 약 4분</span>
@@ -610,7 +609,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   <div class="progress" id="progress">
     <div class="progress__top">
       <span class="progress__count"><b id="progNow">1</b>단계 / 전체 12단계</span>
-      <span class="progress__title" id="progTitle">계약자 정보</span>
+      <span class="progress__title" id="progTitle">기명피보험자 정보</span>
     </div>
     <div class="progress__track" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-label="진행 단계" id="progBar">
       <div class="progress__fill" id="progFill"></div>
@@ -619,51 +618,52 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
 
   <form id="quoteForm" novalidate autocomplete="on">
 
-    <!-- 1 계약자 -->
+    <!-- 1 기명피보험자 -->
     <section class="card step" data-step="1" aria-labelledby="h1step">
       <span class="step__chip">1단계</span>
-      <h2 id="h1step">보험료를 내실 분의 정보를<br>알려주세요</h2>
-      <p class="step__help">계약자는 보험료를 납부하는 분입니다. 보통 차량 소유자와 같습니다.</p>
+      <h2 id="h1step">기명피보험자 정보를<br>알려주세요</h2>
+      <p class="step__help">기명피보험자는 <b>차량 소유주이자 보험의 보호를 받는 분</b>입니다. 이분의 인적사항이 있어야 보험료를 정확히 계산할 수 있습니다.</p>
       <div class="field">
-        <label for="cName">계약자 성명 <em>필수</em></label>
-        <input type="text" id="cName" name="cName" placeholder="이름을 적어 주세요" autocomplete="name" aria-describedby="err-cName">
-        <p class="err" id="err-cName"></p>
+        <label for="iName">기명피보험자 성명 <em>필수</em></label>
+        <input type="text" id="iName" name="iName" placeholder="이름을 적어 주세요" autocomplete="name" aria-describedby="err-iName">
+        <p class="err" id="err-iName"></p>
       </div>
       <div class="field">
-        <label for="cBirth">생년월일 6자리 <em>필수</em></label>
-        <input type="text" id="cBirth" name="cBirth" inputmode="numeric" maxlength="6" placeholder="예: 950101" autocomplete="bday" aria-describedby="prev-cBirth err-cBirth">
-        <p class="preview" id="prev-cBirth"></p>
-        <p class="err" id="err-cBirth"></p>
+        <label for="iBirth">생년월일 6자리 <em>필수</em></label>
+        <input type="text" id="iBirth" name="iBirth" inputmode="numeric" maxlength="6" placeholder="예: 950101" autocomplete="bday" aria-describedby="prev-iBirth err-iBirth">
+        <p class="preview" id="prev-iBirth"></p>
+        <p class="err" id="err-iBirth"></p>
       </div>
+      <p class="note">💡 보험료를 내는 분(계약자)이 이분과 다르면 다음 단계에서 적어 주세요.</p>
     </section>
 
-    <!-- 2 피보험자 -->
+    <!-- 2 계약자 -->
     <section class="card step" data-step="2" aria-labelledby="h2step" hidden>
       <span class="step__chip">2단계</span>
-      <h2 id="h2step">차량 소유자(피보험자)의<br>정보를 알려주세요</h2>
-      <p class="step__help">피보험자는 보험의 보호를 받는 분입니다. 차량 등록 명의와 같습니다.</p>
-      <div class="choices" id="insuredSameGroup" role="group" aria-label="피보험자가 계약자와 같은지 골라 주세요">
+      <h2 id="h2step">보험료를 내는 분이<br>기명피보험자와 같나요?</h2>
+      <p class="step__help">계약자는 보험료를 납부하는 분입니다. 보통 기명피보험자와 같은 분이 내므로, 같으면 그대로 두시면 됩니다.</p>
+      <div class="choices" id="contractSameGroup" role="group" aria-label="계약자가 기명피보험자와 같은지 골라 주세요">
         <button type="button" class="choice is-on" data-v="same" aria-pressed="true">
           <span class="dot" aria-hidden="true"></span>
-          <span class="choice__label"><img class="ci" src="icons/contractor.webp" alt="" width="26" height="26">네, 계약자와 같아요<small class="sub">따로 입력하지 않아도 돼요</small></span>
+          <span class="choice__label"><img class="ci" src="icons/contractor.webp" alt="" width="26" height="26">네, 기명피보험자와 같아요<small class="sub">따로 입력하지 않아도 돼요</small></span>
         </button>
         <button type="button" class="choice" data-v="other" aria-pressed="false">
           <span class="dot" aria-hidden="true"></span>
-          <span class="choice__label"><img class="ci" src="icons/insured.webp" alt="" width="26" height="26">다른 사람이에요<small class="sub">아래에 피보험자 정보를 적어 주세요</small></span>
+          <span class="choice__label"><img class="ci" src="icons/other.webp" alt="" width="26" height="26">다른 사람이 내요<small class="sub">아래에 계약자 정보를 적어 주세요</small></span>
         </button>
       </div>
-      <p class="same-box" id="insuredSameBox">1단계 계약자 정보로 접수됩니다<b id="insuredSameText">-</b></p>
-      <div id="insuredFields" hidden>
+      <p class="same-box" id="contractSameBox">1단계 기명피보험자 정보로 접수됩니다<b id="contractSameText">-</b></p>
+      <div id="contractFields" hidden>
         <div class="field">
-          <label for="iName">피보험자 성명 <em>필수</em></label>
-          <input type="text" id="iName" name="iName" placeholder="이름을 적어 주세요" aria-describedby="err-iName" disabled>
-          <p class="err" id="err-iName"></p>
+          <label for="cName">계약자(납부자) 성명 <em>필수</em></label>
+          <input type="text" id="cName" name="cName" placeholder="이름을 적어 주세요" autocomplete="name" aria-describedby="err-cName" disabled>
+          <p class="err" id="err-cName"></p>
         </div>
         <div class="field">
-          <label for="iBirth">생년월일 6자리 <em>필수</em></label>
-          <input type="text" id="iBirth" name="iBirth" inputmode="numeric" maxlength="6" placeholder="예: 950101" aria-describedby="prev-iBirth err-iBirth" disabled>
-          <p class="preview" id="prev-iBirth"></p>
-          <p class="err" id="err-iBirth"></p>
+          <label for="cBirth">생년월일 6자리 <em>필수</em></label>
+          <input type="text" id="cBirth" name="cBirth" inputmode="numeric" maxlength="6" placeholder="예: 950101" autocomplete="bday" aria-describedby="prev-cBirth err-cBirth" disabled>
+          <p class="preview" id="prev-cBirth"></p>
+          <p class="err" id="err-cBirth"></p>
         </div>
       </div>
     </section>
@@ -671,13 +671,26 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
     <!-- 3 계약 관계·명의 -->
     <section class="card step" data-step="3" aria-labelledby="h3step" hidden>
       <span class="step__chip">3단계</span>
-      <h2 id="h3step">계약자·피보험자·차주의<br>관계를 알려주세요</h2>
-      <p class="step__help">이름은 앞에서 적었습니다. 서로 어떤 관계인지만 눌러 주세요.</p>
+      <h2 id="h3step">기명피보험자·계약자·차주의<br>관계를 알려주세요</h2>
+      <p class="step__help">이름은 앞 단계에서 적었습니다. 서로 어떤 관계인지만 눌러 주세요.</p>
 
       <div class="group">
-        <p class="group__title"><span class="num">1</span> ✍️ 계약자 <span class="mini-note">보험료를 내는 사람</span></p>
-        <div class="chips" data-chipgroup="holder" role="group" aria-label="계약자 관계">
+        <p class="group__title"><span class="num">1</span> 🧍 기명피보험자 <span class="mini-note">차량 소유주·보장을 받는 사람</span></p>
+        <div class="chips" data-chipgroup="insured" role="group" aria-label="기명피보험자 관계">
           <button type="button" class="chip is-on" aria-pressed="true" data-v="본인"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/self.webp" alt="" width="28" height="28">본인</button>
+          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/spouse.webp" alt="" width="28" height="28">배우자</button>
+          <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/child.webp" alt="" width="28" height="28">자녀</button>
+          <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/parent.webp" alt="" width="28" height="28">부모</button>
+          <button type="button" class="chip" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">계약자와 동일</button>
+          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/other.webp" alt="" width="28" height="28">기타</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__title"><span class="num">2</span> ✍️ 계약자 <span class="mini-note">보험료를 내는 사람</span></p>
+        <div class="chips" data-chipgroup="holder" role="group" aria-label="계약자 관계">
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="기명피보험자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">기명피보험자와 동일</button>
+          <button type="button" class="chip" data-v="본인"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/self.webp" alt="" width="28" height="28">본인</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/spouse.webp" alt="" width="28" height="28">배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/child.webp" alt="" width="28" height="28">자녀</button>
           <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/parent.webp" alt="" width="28" height="28">부모</button>
@@ -687,21 +700,10 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
       </div>
 
       <div class="group">
-        <p class="group__title"><span class="num">2</span> 🧍 기명피보험자 <span class="mini-note">보장을 받는 사람</span></p>
-        <div class="chips" data-chipgroup="insured" role="group" aria-label="기명피보험자 관계">
-          <button type="button" class="chip is-on" aria-pressed="true" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">계약자와 동일</button>
-          <button type="button" class="chip" data-v="본인"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/self.webp" alt="" width="28" height="28">본인</button>
-          <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/spouse.webp" alt="" width="28" height="28">배우자</button>
-          <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/child.webp" alt="" width="28" height="28">자녀</button>
-          <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/parent.webp" alt="" width="28" height="28">부모</button>
-          <button type="button" class="chip" data-v="기타"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/other.webp" alt="" width="28" height="28">기타</button>
-        </div>
-      </div>
-
-      <div class="group">
         <p class="group__title"><span class="num">3</span> 🔑 차량 명의자(차주) <span class="mini-note">자동차 등록 명의</span></p>
         <div class="chips" data-chipgroup="owner" role="group" aria-label="차량 명의자 관계">
-          <button type="button" class="chip is-on" aria-pressed="true" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">계약자와 동일</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="기명피보험자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">기명피보험자와 동일</button>
+          <button type="button" class="chip" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">계약자와 동일</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/spouse.webp" alt="" width="28" height="28">배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/child.webp" alt="" width="28" height="28">자녀</button>
           <button type="button" class="chip" data-v="부모"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/parent.webp" alt="" width="28" height="28">부모</button>
@@ -713,8 +715,8 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
       <div class="group">
         <p class="group__title"><span class="num">4</span> 🎁 수익자 <span class="mini-note">보험금을 받는 사람 · 선택</span></p>
         <div class="chips" data-chipgroup="benef" role="group" aria-label="수익자 관계">
-          <button type="button" class="chip is-on" aria-pressed="true" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">계약자와 동일</button>
-          <button type="button" class="chip" data-v="피보험자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/insured.webp" alt="" width="28" height="28">피보험자와 동일</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-v="피보험자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/insured.webp" alt="" width="28" height="28">피보험자와 동일</button>
+          <button type="button" class="chip" data-v="계약자와 동일"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/contractor.webp" alt="" width="28" height="28">계약자와 동일</button>
           <button type="button" class="chip" data-v="배우자"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/spouse.webp" alt="" width="28" height="28">배우자</button>
           <button type="button" class="chip" data-v="자녀"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/child.webp" alt="" width="28" height="28">자녀</button>
           <button type="button" class="chip" data-v="법정상속"><span class="dot" aria-hidden="true"></span><img class="ci" src="icons/inherit.webp" alt="" width="28" height="28">법정상속</button>
@@ -1211,7 +1213,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
         <dl>
           <dt>수집하는 곳</dt><dd>한국보험금융 신후선 팀장</dd>
           <dt>이용 목적</dt><dd>자동차보험 비교견적 산출 및 상담 안내</dd>
-          <dt>수집 항목</dt><dd>입력하신 계약자·피보험자·운전자 정보, 차량 정보, 연락처</dd>
+          <dt>수집 항목</dt><dd>입력하신 기명피보험자·계약자·운전자 정보, 차량 정보, 연락처</dd>
           <dt>보유 기간</dt><dd>상담 완료 시까지 (법령에서 정한 경우 해당 기간)</dd>
           <dt>거부 권리</dt><dd>동의를 거부하실 수 있습니다. 다만 이 경우 비교견적 접수가 어렵습니다.</dd>
         </dl>
@@ -1297,7 +1299,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  var TITLES = ["계약자 정보","피보험자 정보","계약 관계·명의","차량 정보","사고 이력·면탈할증","보험 시작일","보험회사 선택","운전자 범위","가입 방식 선택","가입담보","자차 및 긴급출동","연락처 및 확인"];
+  var TITLES = ["기명피보험자 정보","계약자 정보","계약 관계·명의","차량 정보","사고 이력·면탈할증","보험 시작일","보험회사 선택","운전자 범위","가입 방식 선택","가입담보","자차 및 긴급출동","연락처 및 확인"];
   var TOTAL = 12;
 
   var state = {
@@ -1316,9 +1318,9 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
     discounts: [],
     compare: false,
     quickCall: false,
-    insuredSame: true,
+    contractSame: true,
     done: false,
-    rel: {holder:"본인", insured:"계약자와 동일", owner:"계약자와 동일", benef:"계약자와 동일", coOwner:""},
+    rel: {holder:"기명피보험자와 동일", insured:"본인", owner:"기명피보험자와 동일", benef:"피보험자와 동일", coOwner:""},
     ownership: "",
     evasion: "",
     acc3: "",
@@ -1429,7 +1431,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   }
   bindBirth("cBirth","prev-cBirth");
   bindBirth("iBirth","prev-iBirth");
-  $("#cBirth").addEventListener("input", updateSameBox);
+  $("#iBirth").addEventListener("input", updateSameBox);
 
   var exclLink = $("#exclLink");
   if(exclLink){
@@ -1445,57 +1447,57 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
     });
   }
 
-  $("#cName").addEventListener("input", function(){
-    if(state.insuredSame){ syncInsured(); }
+  $("#iName").addEventListener("input", function(){
+    if(state.contractSame){ syncContract(); }
     updateSameBox();
-    setErr("cName","");
+    setErr("iName","");
   });
 
   function updateSameBox(){
-    var nm = $("#cName").value.trim();
-    var bt = birthText($("#cBirth").value);
+    var nm = $("#iName").value.trim();
+    var bt = birthText($("#iBirth").value);
     bt = bt ? bt.replace("으로 접수됩니다","") : "";
-    $("#insuredSameText").textContent = (nm || "계약자 정보 없음") + (bt ? " · " + bt : "");
+    $("#contractSameText").textContent = (nm || "기명피보험자 정보 없음") + (bt ? " · " + bt : "");
   }
-  function syncInsured(){
-    $("#iName").value = $("#cName").value;
-    $("#iBirth").value = $("#cBirth").value;
-    $("#prev-iBirth").textContent = $("#cBirth").value.length === 6 ? birthText($("#cBirth").value) : "";
+  function syncContract(){
+    $("#cName").value = $("#iName").value;
+    $("#cBirth").value = $("#iBirth").value;
+    $("#prev-cBirth").textContent = $("#iBirth").value.length === 6 ? birthText($("#iBirth").value) : "";
   }
-  /* 피보험자: 계약자와 같은 사람 / 다른 사람 — 두 버튼 중 하나만 선택된다 */
-  function setInsuredSame(same){
-    state.insuredSame = !!same;
-    $$("#insuredSameGroup .choice").forEach(function(b){
-      var on = (b.dataset.v === "same") === state.insuredSame;
+  /* 계약자(보험료 납부자): 기명피보험자와 같은 사람 / 다른 사람 — 두 버튼 중 하나만 선택된다 */
+  function setContractSame(same){
+    state.contractSame = !!same;
+    $$("#contractSameGroup .choice").forEach(function(b){
+      var on = (b.dataset.v === "same") === state.contractSame;
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    $("#insuredFields").hidden = state.insuredSame;
-    $("#insuredSameBox").hidden = !state.insuredSame;
+    $("#contractFields").hidden = state.contractSame;
+    $("#contractSameBox").hidden = !state.contractSame;
     updateSameBox();
-    $("#iName").disabled = state.insuredSame;
-    $("#iBirth").disabled = state.insuredSame;
-    setErr("iName","");
-    setErr("iBirth","");
-    if(state.insuredSame){
-      if(!$("#iName").value.trim()){ syncInsured(); }
+    $("#cName").disabled = state.contractSame;
+    $("#cBirth").disabled = state.contractSame;
+    setErr("cName","");
+    setErr("cBirth","");
+    if(state.contractSame){
+      if(!$("#cName").value.trim()){ syncContract(); }
     } else {
-      // 계약자 이름이 그대로 복사되어 있으면 지워서 다른 사람 정보를 바로 적을 수 있게 한다
-      var copied = $("#iName").value.trim() === $("#cName").value.trim()
-        && (!$("#iBirth").value || $("#iBirth").value === $("#cBirth").value);
+      // 기명피보험자 정보가 그대로 복사되어 있으면 지워서 다른 사람 정보를 바로 적을 수 있게 한다
+      var copied = $("#cName").value.trim() === $("#iName").value.trim()
+        && (!$("#cBirth").value || $("#cBirth").value === $("#iBirth").value);
       if(copied){
-        $("#iName").value = "";
-        $("#iBirth").value = "";
-        $("#prev-iBirth").textContent = "";
+        $("#cName").value = "";
+        $("#cBirth").value = "";
+        $("#prev-cBirth").textContent = "";
       }
     }
   }
-  $$("#insuredSameGroup .choice").forEach(function(btn){
+  $$("#contractSameGroup .choice").forEach(function(btn){
     btn.addEventListener("click", function(){
-      setInsuredSame(btn.dataset.v === "same");
+      setContractSame(btn.dataset.v === "same");
     });
   });
-  setInsuredSame(true);
+  setContractSame(true);
 
   /* ---------- step 3 vehicle ---------- */
   function paintChoice(groupSel, attr, value){
@@ -1786,17 +1788,17 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
     var need = function(cond, id, msg){ if(!cond){ setErr(id, msg); ok = false; } };
 
     if(n === 1){
-      need($("#cName").value.trim().length >= 2, "cName", "계약자 성명을 적어 주세요");
-      var cb = digits($("#cBirth").value,6);
-      need(cb.length === 6, "cBirth", "생년월일을 숫자 6자리로 적어 주세요");
-      if(cb.length === 6) need(birthValid(cb), "cBirth", "생년월일을 다시 확인해 주세요 (예: 950101)");
+      need($("#iName").value.trim().length >= 2, "iName", "기명피보험자 성명을 적어 주세요");
+      var ib = digits($("#iBirth").value,6);
+      need(ib.length === 6, "iBirth", "생년월일을 숫자 6자리로 적어 주세요");
+      if(ib.length === 6) need(birthValid(ib), "iBirth", "생년월일을 다시 확인해 주세요 (예: 950101)");
     }
     if(n === 2){
-      if(!state.insuredSame){
-        need($("#iName").value.trim().length >= 2, "iName", "피보험자 성명을 적어 주세요");
-        var ib = digits($("#iBirth").value,6);
-        need(ib.length === 6, "iBirth", "생년월일을 숫자 6자리로 적어 주세요");
-        if(ib.length === 6) need(birthValid(ib), "iBirth", "생년월일을 다시 확인해 주세요 (예: 750505)");
+      if(!state.contractSame){
+        need($("#cName").value.trim().length >= 2, "cName", "계약자 성명을 적어 주세요");
+        var cb = digits($("#cBirth").value,6);
+        need(cb.length === 6, "cBirth", "생년월일을 숫자 6자리로 적어 주세요");
+        if(cb.length === 6) need(birthValid(cb), "cBirth", "생년월일을 다시 확인해 주세요 (예: 750505)");
       }
     }
     if(n === 3){
@@ -1934,8 +1936,8 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   }
   function relSummary(){
     var r = state.rel;
-    function short(v){ return v === "계약자와 동일" ? "동일" : v; }
-    var t = "계약자 " + r.holder + " · 피보험자 " + short(r.insured) + " · 차주 " + short(r.owner) + " · 수익자 " + short(r.benef);    if(state.ownership === "공동명의") t += " / 공동명의(" + (r.coOwner || "관계 미정") + ", 지분 " + ($("#coShare").value || "-") + ")";
+    var t = "기명피보험자 " + r.insured + " · 계약자 " + r.holder + " · 차주 " + r.owner + " · 수익자 " + r.benef;
+    if(state.ownership === "공동명의") t += " / 공동명의(" + (r.coOwner || "관계 미정") + ", 지분 " + ($("#coShare").value || "-") + ")";
     else t += " / " + (state.ownership || "명의 미정");
     return t;
   }
@@ -1952,8 +1954,8 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   }
   function reviewRows(){
     var rows = [];
-    rows.push({k:"계약자", v:personText($("#cName").value, $("#cBirth").value), s:1});
-    rows.push({k:"피보험자", v:state.insuredSame ? "계약자와 같음" : personText($("#iName").value, $("#iBirth").value), s:2});
+    rows.push({k:"기명피보험자", v:personText($("#iName").value, $("#iBirth").value), s:1});
+    rows.push({k:"계약자", v:state.contractSame ? "기명피보험자와 같음" : personText($("#cName").value, $("#cBirth").value), s:2});
     if(!state.quickCall){
       rows.push({k:"관계·명의", v:relSummary(), s:3});
     }
@@ -2058,11 +2060,11 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   function buildPayload(){
     var payload = {
       access_key: "b4aa34e0-c797-4a4c-a62c-1d68a7a95983",
-      subject: "[자동차보험 견적요청] " + (($("#cName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
+      subject: "[자동차보험 견적요청] " + (($("#iName").value.trim()) || "이름 미기재") + " 님" + (state.quickCall ? " (전화 상담 희망)" : ""),
       from_name: "자동차보험 비교견적 요청",
       "접수 구분": state.quickCall ? "전화 상담 우선 접수" : "12단계 견적 요청",
-      "계약자": personText($("#cName").value, $("#cBirth").value),
-      "피보험자": state.insuredSame ? "계약자와 동일" : personText($("#iName").value, $("#iBirth").value),
+      "기명피보험자": personText($("#iName").value, $("#iBirth").value),
+      "계약자": state.contractSame ? "기명피보험자와 동일" : personText($("#cName").value, $("#cBirth").value),
       "계약자 관계": state.rel.holder,
       "기명피보험자 관계": state.rel.insured,
       "차량 명의자": state.rel.owner,
@@ -2155,7 +2157,7 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   function saveDraft(){
     try{
       var d = {
-        v:$("#cName").value, b:$("#cBirth").value, ph:$("#phone").value,
+        v:$("#iName").value, b:$("#iBirth").value, ph:$("#phone").value,
         step: state.step, vehicle: state.vehicle, driver: state.driver
       };
       sessionStorage.setItem("carQuoteDraft", JSON.stringify(d));
@@ -2163,10 +2165,11 @@ main{max-width:760px;margin:0 auto;padding:8px 18px 44px}
   }
   try{
     var saved = JSON.parse(sessionStorage.getItem("carQuoteDraft") || "null");
-    if(saved && saved.v){ $("#cName").value = saved.v; }
-    if(saved && saved.b){ $("#cBirth").value = saved.b; $("#prev-cBirth").textContent = birthText(saved.b); }
+    if(saved && saved.v){ $("#iName").value = saved.v; }
+    if(saved && saved.b){ $("#iBirth").value = saved.b; $("#prev-iBirth").textContent = birthText(saved.b); }
     if(saved && saved.ph){ $("#phone").value = phoneText(saved.ph); }
   }catch(e){}
+  if(state.contractSame){ syncContract(); }
   updateSameBox();
 
   /* ---------- start ---------- */
