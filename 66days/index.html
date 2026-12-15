@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>🔥 66일 프로 성장 · 멘토링 노트</title>
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F3ECE1;
+    --bg-accent-soft: #FFF1E6;
+    --text: #1E1B18;
+    --text-sub: #5C534A;
+    --text-muted: #8A7F73;
+    --primary: #B4674F;
+    --primary-dark: #94523E;
+    --primary-light: #FBEDE7;
+    --navy: #6D7C9C;
+    --navy-soft: #EEF3FA;
+    --gold: #B98B3E;
+    --gold-soft: #FBF3E2;
+    --green: #5A8F70;
+    --green-soft: #EDF7F1;
+    --border: #E6DDD0;
+    --hero-grad: linear-gradient(135deg, #E8F7F2 0%, #EBF5FF 55%, #FFF6EE 100%);
+    --hero-ink: #2B2622;
+    --hero-line: #E6DBC8;
+    --hero-quote-bg: rgba(255, 255, 255, 0.72);
+    --hero-badge-bg: rgba(255, 255, 255, 0.75);
+    --hero-badge-line: rgba(90, 130, 150, 0.22);
+    --hero-track: rgba(70, 110, 120, 0.14);
+    --shadow: 0 4px 14px rgba(30, 27, 24, 0.07);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171412;
+      --bg-card: #221E1B;
+      --bg-soft: #2C2622;
+      --bg-accent-soft: #33221C;
+      --text: #F5EFE6;
+      --text-sub: #C8BEB2;
+      --text-muted: #93887C;
+      --primary: #E09B84;
+      --primary-dark: #C87C63;
+      --primary-light: #3D221B;
+      --navy: #9FB0CE;
+      --navy-soft: #1E2A38;
+      --gold: #E8B14B;
+      --gold-soft: #362C18;
+      --green: #7FC29C;
+      --green-soft: #1A3023;
+      --border: #38312B;
+      --hero-grad: linear-gradient(135deg, #1F3038 0%, #232C3C 55%, #33262B 100%);
+      --hero-ink: #F3EEF9;
+      --hero-line: #4A4258;
+      --hero-quote-bg: rgba(255, 255, 255, 0.08);
+      --hero-badge-bg: rgba(255, 255, 255, 0.12);
+      --hero-badge-line: rgba(255, 255, 255, 0.18);
+      --hero-track: rgba(255, 255, 255, 0.16);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .app-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 14px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* 상단 히어로 배너 */
+  .hero {
+    background: var(--hero-grad);
+    color: var(--hero-ink);
+    border: 1px solid var(--hero-line);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--hero-badge-bg);
+    border: 1px solid var(--hero-badge-line);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .hero-date {
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    opacity: 0.88;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .hero-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-day {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-day span {
+    font-size: clamp(19.8px, calc(18.95px + 0.32vw), 22.2px);
+    opacity: 0.82;
+    font-family: 'Pretendard', sans-serif;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+
+  .hero-phase {
+    background: #FFE7C8;
+    color: #6B4A1E;
+    font-weight: 800;
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+
+  .hero-quote {
+    margin-top: 12px;
+    font-size: clamp(15.6px, calc(15.22px + 0.2vw), 18px);
+    line-height: 1.5;
+    background: var(--hero-quote-bg);
+    padding: 11px 14px;
+    border-radius: 12px;
+    border-left: 4px solid #C9A24A;
+  }
+
+  .progress-wrap {
+    margin-top: 14px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(14.4px, calc(14.02px + 0.2vw), 16.8px);
+    opacity: 0.9;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 12px;
+    background: var(--hero-track);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9FD9C6, #F3C6B6);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* 탭 내비게이션 */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--bg-soft);
+    padding: 6px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: clamp(15.2px, calc(14.82px + 0.2vw), 17.6px);
+    font-weight: 700;
+    padding: 11px 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.18s ease;
+    min-width: 0;
+  }
+
+  .tab-btn .t-ico {
+    font-size: clamp(19.2px, calc(18.35px + 0.32vw), 21.6px);
+    line-height: 1.1;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-card);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .panel {
+    display: none;
+  }
+  .panel.active {
+    display: block;
+  }
+
+  /* 카드 공통 */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-size: clamp(19.2px, calc(18.35px + 0.32vw), 21.6px);
+    font-weight: 800;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  .card-desc {
+    font-size: clamp(15.2px, calc(14.82px + 0.2vw), 17.6px);
+    color: var(--text-sub);
+    margin: 0 0 14px;
+  }
+
+  /* 도장 버튼 */
+  .stamp-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-accent-soft);
+    border: 2px dashed var(--primary);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .stamp-action.done {
+    background: var(--green-soft);
+    border-color: var(--green);
+    border-style: solid;
+  }
+
+  .stamp-info h3 {
+    margin: 0 0 4px;
+    font-size: clamp(18.8px, calc(17.95px + 0.32vw), 21.2px);
+    font-weight: 800;
+  }
+
+  .stamp-info p {
+    margin: 0;
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    color: var(--text-sub);
+  }
+
+  .btn-stamp {
+    background: #FFF0EA;
+    color: #8E4A32;
+    border: 1.5px solid #EBC6B8;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(180, 103, 79, 0.14);
+  }
+
+  .stamp-action.done .btn-stamp {
+    background: #E9F6EF;
+    color: #256B4A;
+    border-color: #B9DFC9;
+    box-shadow: 0 3px 8px rgba(37, 107, 74, 0.12);
+  }
+
+  /* 오늘의 본업 1순위 */
+  .focus-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .input-lg {
+    flex: 1;
+    min-width: 0;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    font-family: inherit;
+  }
+
+  .input-lg:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .btn-add {
+    background: #EAF3FF;
+    color: #2C5688;
+    border: 1.5px solid #CFE0F5;
+    border-radius: 12px;
+    padding: 0 18px;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .focus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .focus-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-soft);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .focus-item.completed {
+    background: var(--green-soft);
+    border-color: var(--green);
+  }
+
+  .focus-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid var(--primary);
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+    color: #FFFFFF;
+  }
+
+  .focus-item.completed .focus-check {
+    background: #D9F4E8;
+    border-color: #86C9AC;
+    color: #17694A;
+  }
+
+  .focus-text {
+    flex: 1;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .focus-item.completed .focus-text {
+    text-decoration: line-through;
+    color: var(--text-sub);
+  }
+
+  .btn-del {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: clamp(18.8px, calc(17.95px + 0.32vw), 21.2px);
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  /* 멘탈 방어 체크리스트 */
+  .check-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rule-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .rule-btn.checked {
+    background: var(--green-soft);
+    border-color: var(--green);
+  }
+
+  .rule-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 2px solid var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18.8px, calc(17.95px + 0.32vw), 21.2px);
+    font-weight: 900;
+    flex-shrink: 0;
+    background: var(--bg-card);
+  }
+
+  .rule-btn.checked .rule-box {
+    background: #D9F4E8;
+    border-color: #86C9AC;
+    color: #17694A;
+  }
+
+  .rule-body strong {
+    display: block;
+    font-size: clamp(16.4px, calc(15.55px + 0.32vw), 18.8px);
+    margin-bottom: 2px;
+  }
+
+  .rule-body span {
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    color: var(--text-sub);
+  }
+
+  /* 긴급 멘토링 처방 */
+  .sos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sos-btn {
+    border: 1.5px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 13px 10px;
+    font-size: clamp(15.4px, calc(15.02px + 0.2vw), 17.8px);
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .sos-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .sos-answer {
+    background: var(--navy-soft);
+    border-left: 5px solid var(--navy);
+    border-radius: 12px;
+    padding: 15px;
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    line-height: 1.6;
+    display: none;
+  }
+
+  .sos-answer.show {
+    display: block;
+  }
+
+  .sos-answer strong {
+    display: block;
+    font-size: clamp(18.2px, calc(17.35px + 0.32vw), 20.6px);
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  /* 쏟아내기 탭 */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .tag-chip {
+    border: 1.5px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: clamp(15.2px, calc(14.82px + 0.2vw), 17.6px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tag-chip.selected {
+    background: #FBEDE7;
+    border-color: #E4BFAE;
+    color: #8E4A32;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .log-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 13px 14px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .log-time {
+    font-size: clamp(14.4px, calc(14.02px + 0.2vw), 16.8px);
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 3px;
+  }
+
+  .log-text {
+    font-size: clamp(16px, calc(15.62px + 0.2vw), 18.4px);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .btn-copy-full {
+    width: 100%;
+    background: #EBF5FF;
+    color: #2C5688;
+    border: 1.5px solid #CFE2F5;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: clamp(16.4px, calc(15.55px + 0.32vw), 18.8px);
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  /* 66일 도장판 */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .stat-lbl {
+    font-size: clamp(14px, calc(13.62px + 0.2vw), 16.4px);
+    color: var(--text-sub);
+    font-weight: 700;
+  }
+
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+  }
+
+  @media (min-width: 600px) {
+    .board-grid {
+      grid-template-columns: repeat(11, 1fr);
+    }
+  }
+
+  .day-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    font-weight: 800;
+    color: var(--text-sub);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .day-cell.stamped {
+    background: #FBE3DA;
+    border-color: #E8BFAD;
+    color: #8E4A32;
+  }
+
+  .day-cell.today {
+    border: 2.5px solid var(--navy);
+    box-shadow: 0 0 0 2px var(--gold-soft);
+  }
+
+  .day-cell .d-mark {
+    font-size: clamp(13.4px, calc(13.02px + 0.2vw), 15.8px);
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  /* 멘토링 어록 카드 */
+  .mentor-card {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--gold);
+  }
+
+  .mentor-card h4 {
+    margin: 0 0 6px;
+    font-size: clamp(18.2px, calc(17.35px + 0.32vw), 20.6px);
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .mentor-card p {
+    margin: 0;
+    font-size: clamp(15.6px, calc(15.22px + 0.2vw), 18px);
+    color: var(--text-sub);
+    line-height: 1.55;
+  }
+
+  /* 하단 토스트 */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #FFFDF8;
+    color: #2B2622;
+    border: 1px solid #E3D8C6;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: clamp(15.4px, calc(15.02px + 0.2vw), 17.8px);
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 999;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(60, 45, 30, 0.16);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-note {
+    text-align: center;
+    padding: 18px 10px;
+    color: var(--text-muted);
+    font-size: clamp(15.4px, calc(15.02px + 0.2vw), 17.8px);
+  }
+
+  .footer-sign {
+    text-align: center;
+    margin-top: 16px;
+    font-size: clamp(15px, calc(14.62px + 0.2vw), 17.4px);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .save-note {
+    text-align: center;
+    background: var(--gold-soft);
+    border: 1.5px dashed var(--gold);
+    color: var(--text-sub);
+    font-weight: 700;
+    font-size: clamp(14.6px, calc(14.22px + 0.2vw), 17px);
+    line-height: 1.55;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin: 10px 0 0;
+    word-break: keep-all;
+  }
+
+  /* 다크 모드에서 연파스텔 버튼이 눈에 튀지 않도록 톤만 맞춤 */
+  @media (prefers-color-scheme: dark) {
+    .btn-stamp { background: #3B2620; color: #F2CFC0; border-color: #5A3A2D; box-shadow: none; }
+    .stamp-action.done .btn-stamp { background: #1C3A2B; color: #BFE7D2; border-color: #2E5C45; }
+    .btn-add { background: #22303F; color: #C9DDF4; border-color: #35485C; }
+    .btn-copy-full { background: #22303F; color: #C9DDF4; border-color: #35485C; }
+    .tag-chip.selected { background: #3B2620; color: #F2CFC0; border-color: #5A3A2D; }
+    .day-cell.stamped { background: #3B2620; color: #F5D8CB; border-color: #5A3A2D; }
+    .hero-phase { background: #4A3517; color: #FBDDAF; }
+    .toast { background: #2C2723; color: #F5EFE6; border-color: #463E36; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+    .focus-item.completed .focus-check,
+    .rule-btn.checked .rule-box { background: #1C3A2B; border-color: #2E5C45; color: #A8E3C4; }
+  }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+  <!-- 상단 변곡점 히어로 -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="hero-badge">🔥 66일 변곡점 챌린지</div>
+      <div class="hero-date" id="todayLabel">2026-12-15 (화)</div>
+    </div>
+    <div class="hero-main">
+      <div class="hero-day" id="dayCount">Day 2 <span>/ 66일</span></div>
+      <div class="hero-phase" id="phaseBadge">1단계 · 습관 점화기</div>
+    </div>
+    <div class="hero-quote" id="heroQuote">
+      "어제 하루가 1일차입니다. 이 집중 모드를 66일만 유지하면 완전히 다른 프로로 재탄생합니다."
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">달성 1일 / 66일</span>
+        <span id="progressPct">2%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 2%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 탭 메뉴 -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="today">
+      <span class="t-ico">🎯</span>
+      <span>오늘 점검</span>
+    </button>
+    <button class="tab-btn" data-tab="logs">
+      <span class="t-ico">✍️</span>
+      <span>쏟아내기</span>
+    </button>
+    <button class="tab-btn" data-tab="board">
+      <span class="t-ico">📅</span>
+      <span>66일 도장</span>
+    </button>
+    <button class="tab-btn" data-tab="mentor">
+      <span class="t-ico">💡</span>
+      <span>멘토 어록</span>
+    </button>
+  </nav>
+
+  <!-- 탭 1: 오늘 점검 -->
+  <section class="panel active" id="panel-today">
+    <div class="stamp-action" id="stampBox">
+      <div class="stamp-info">
+        <h3 id="stampTitle">오늘의 프로 도장 찍기</h3>
+        <p id="stampSub">오늘 하루 집중 모드를 지켰다면 꾹 눌러 주세요.</p>
+      </div>
+      <button class="btn-stamp" id="btnStamp">도장 찍기</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">💼 오늘의 본업 1순위 (우선 vs 후선)</h2>
+      <p class="card-desc">이름 알리는 건 나중! 오늘 당장 돈 되는 본업·계약부터 끝내요.</p>
+      <div class="focus-row">
+        <input type="text" class="input-lg" id="focusInput" placeholder="예: 자동차보험 설계·현대해상 동의 처리">
+        <button class="btn-add" id="btnAddFocus">추가</button>
+      </div>
+      <div class="focus-list" id="focusList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🛡️ 오늘의 에너지 방어 4원칙</h2>
+      <p class="card-desc">힘 빼는 일은 끊고, 내 안으로 에너지를 모으는 체크입니다.</p>
+      <div class="check-grid" id="ruleList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🆘 흔들릴 때 누르는 멘토링 처방</h2>
+      <p class="card-desc">지금 마음이 흔들리는 이유를 누르면 바로 답을 드립니다.</p>
+      <div class="sos-grid">
+        <button class="sos-btn" data-sos="tired">😴 피곤하고 지칠 때</button>
+        <button class="sos-btn" data-sos="eyes">👀 남 시선이 신경 쓰일 때</button>
+        <button class="sos-btn" data-sos="home">🏠 집에서 집중 안 될 때</button>
+        <button class="sos-btn" data-sos="hurt">💬 답이 안 와 서운할 때</button>
+      </div>
+      <div class="sos-answer" id="sosAnswer"></div>
+    </div>
+  </section>
+
+  <!-- 탭 2: 쏟아내기 -->
+  <section class="panel" id="panel-logs">
+    <div class="card">
+      <h2 class="card-title">✍️ 시간대별 활동 쏟아내기 &amp; 복습</h2>
+      <p class="card-desc">한 시간마다 뭘 했는지 적으면 그게 복습이고 프로를 지키는 힘입니다.</p>
+      <div class="tag-row" id="tagRow">
+        <button class="tag-chip selected" data-tag="🚗 자동차 설계">🚗 자동차 설계</button>
+        <button class="tag-chip" data-tag="📄 서류·스캔">📄 서류·스캔</button>
+        <button class="tag-chip" data-tag="📞 고객 통화">📞 고객 통화</button>
+        <button class="tag-chip" data-tag="🎬 자료·영상">🎬 자료·영상</button>
+        <button class="tag-chip" data-tag="☕ 장소 이동">☕ 장소 이동</button>
+      </div>
+      <div class="focus-row">
+        <input type="text" class="input-lg" id="logInput" placeholder="방금 한 일이나 느낀 점을 짧게 적으세요">
+        <button class="btn-add" id="btnAddLog">기록</button>
+      </div>
+      <div class="timeline" id="logTimeline"></div>
+      <button class="btn-copy-full" id="btnCopyLogs">📋 오늘 쏟아낸 기록 정리하기</button>
+      <div id="copyPreviewWrap" style="display:none; margin-top:10px;">
+        <div style="font-size:13.5px; color:var(--text-sub); margin-bottom:6px; font-weight:700;">아래 상자를 길게 눌러 전체 복사하세요</div>
+        <textarea id="copyPreviewBox" readonly rows="8" style="width:100%; border:1.5px solid var(--border); border-radius:12px; padding:12px; font-size:14.5px; line-height:1.5; background:var(--bg); color:var(--text); font-family:inherit;"></textarea>
+      </div>
+      <p class="save-note">📌 기록은 이 브라우저에만 저장됩니다. 다른 기기나 다른 사람에게는 보이지 않으니, 남기고 싶은 날은 위 기록 정리로 복사해 두세요.</p>
+    </div>
+  </section>
+
+  <!-- 탭 3: 66일 도장 -->
+  <section class="panel" id="panel-board">
+    <div class="card">
+      <h2 class="card-title">📅 66일 변곡점 도장판</h2>
+      <p class="card-desc">2026년 12월 14일(1일차) 시작 · 칸을 누르면 도장을 찍거나 뺄 수 있습니다.</p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num" id="statDone">1</div>
+          <div class="stat-lbl">완료 일수</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statLeft">65</div>
+          <div class="stat-lbl">남은 일수</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statStreak">1</div>
+          <div class="stat-lbl">연속 달성</div>
+        </div>
+      </div>
+      <div class="board-grid" id="boardGrid"></div>
+    </div>
+  </section>
+
+  <!-- 탭 4: 멘토 어록 -->
+  <section class="panel" id="panel-mentor">
+    <div class="card">
+      <h2 class="card-title">💡 12월 15일 통화 핵심 멘토링</h2>
+      <p class="card-desc">흔들릴 때마다 꺼내 읽는 대표님만의 6가지 기준입니다.</p>
+      <div class="mentor-card">
+        <h4>1. 66일 법칙과 변곡점</h4>
+        <p>직선이 꺾이는 순간이 변곡점입니다. 어제(12/14) 에너지를 쏟은 것이 1일차입니다. 이 모드를 66일만 유지하면 3~4주 안에 먼저 결론이 나고 완전히 다른 프로가 됩니다.</p>
+      </div>
+      <div class="mentor-card">
+        <h4>2. 에너지를 내 안으로 모으기</h4>
+        <p>고수와 하수의 차이는 집중력입니다. 엉뚱한 단톡방이나 남 말에 에너지를 흩뿌리지 말고, 오직 내 일과 내 성장을 향해 에너지를 안으로 모으세요.</p>
+      </div>
+      <div class="mentor-card">
+        <h4>3. 우선(본업)과 후선(이름 알리기)</h4>
+        <p>내 이름이 빛나는 건 나중입니다. 지금 당장은 본업과 돈 되는 일(자동차 보험·계약)을 먼저 붙잡고 빠르게 마무리 짓는 게 최우선입니다.</p>
+      </div>
+      <div class="mentor-card">
+        <h4>4. 집에서 무너지면 즉시 장소 바꾸기</h4>
+        <p>집에서 흐트러질 것 같으면 미련 없이 짐을 싸서 조용한 카페나 사무실로 환경을 바꾸세요. 환경이 집중을 지켜 줍니다.</p>
+      </div>
+      <div class="mentor-card">
+        <h4>5. 서운함 버리고 혼자서라도 쏟아내기</h4>
+        <p>"왜 빨리 답 안 하냐"는 서운함은 서로 힘을 뺍니다. 시간마다 내가 한 일을 계속 쏟아내고 정리하면 그 자체가 복습이 되고 흔들림을 잡아 줍니다.</p>
+      </div>
+      <div class="mentor-card">
+        <h4>6. 곪아 터지기 전에 당당하게 처리하기</h4>
+        <p>사무실 사람 눈치나 한 마디가 신경 쓰여 미루면 더 커집니다. 내가 돈 벌고 일 처리하러 가는 것이니 당당하게 가서 딱 끝내고 나오세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-sign">신후선 팀장 · 66일 프로 성장 프로젝트</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const START_DATE = '2026-12-14';
+  const TOTAL_DAYS = 66;
+
+  function getTodayStr() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDays(dateStr, days) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    const yy = dt.getFullYear();
+    const mm = String(dt.getMonth() + 1).padStart(2, '0');
+    const dd = String(dt.getDate()).padStart(2, '0');
+    return `${yy}-${mm}-${dd}`;
+  }
+
+  function diffDays(startStr, endStr) {
+    const [y1, m1, d1] = startStr.split('-').map(Number);
+    const [y2, m2, d2] = endStr.split('-').map(Number);
+    const a = new Date(y1, m1 - 1, d1);
+    const b = new Date(y2, m2 - 1, d2);
+    return Math.floor((b - a) / 86400000);
+  }
+
+  const todayStr = getTodayStr();
+  const dayIndex = Math.max(1, Math.min(TOTAL_DAYS, diffDays(START_DATE, todayStr) + 1));
+
+  const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+  const [ty, tm, td] = todayStr.split('-').map(Number);
+  const wName = weekdays[new Date(ty, tm - 1, td).getDay()];
+  document.getElementById('todayLabel').textContent = `${todayStr} (${wName})`;
+
+  // 1일차(2026-12-14) 기본 도장 보장 (사용자가 지우지 않은 초기 상태일 때만)
+  if (localStorage.getItem('pro66_init_day1') === null) {
+    localStorage.setItem('pro66_stamp_' + START_DATE, '1');
+    localStorage.setItem('pro66_init_day1', 'done');
+  }
+
+  // 오늘 본업 기본 예시 (처음 열었을 때만 비어있지 않게 가이드 제공)
+  const focusKey = 'pro66_focus_' + todayStr;
+  if (localStorage.getItem('pro66_init_focus_' + todayStr) === null) {
+    const initialFocus = [
+      { id: 1, text: '자동차보험 설계 및 고객 안내 마무리', done: false },
+      { id: 2, text: '현대해상 할인 동의 스캔/출력 건 처리하기', done: false }
+    ];
+    localStorage.setItem(focusKey, JSON.stringify(initialFocus));
+    localStorage.setItem('pro66_init_focus_' + todayStr, '1');
+  }
+
+  const RULES = [
+    { title: '남 시선·서운함 차단하기', sub: '단톡방·눈치·답장 기다림으로 힘 빼지 않기' },
+    { title: '돈 되는 본업부터 먼저 끝내기', sub: '내 이름 알리기보다 오늘 계약·설계 우선' },
+    { title: '집에서 처지면 바로 장소 바꾸기', sub: '집중 흔들리면 즉시 카페·사무실로 이동' },
+    { title: '미루지 말고 오늘 안에 부딪히기', sub: '곪아 터지기 전에 당당히 가서 처리하기' }
+  ];
+
+  const SOS_DATA = {
+    tired: {
+      title: '😴 어제 에너지를 많이 써서 몸이 무거운 거예요',
+      body: '단순한 피곤이 아니라, 어제 새로운 걸 창의적으로 집중해서 해낸 에너지 소비입니다. 어제가 1일차였으니 오늘 멈추면 원래대로 돌아갑니다. 10분만 호흡 고르고 가장 작은 일 1개부터 다시 붙드세요!'
+    },
+    eyes: {
+      title: '👀 남들이 뭐라 하든 내 일 하러 가는 겁니다',
+      body: '사람들이 한 마디씩 할까 봐 피하면 곪아 터질 때까지 못 끝냅니다. "지금 이게 급해서 처리하고 갈게요" 하고 당당하게 내 할 일 해서 돈 버는 게 프로입니다.'
+    },
+    home: {
+      title: '🏠 집에서 무너질 것 같으면 지금 바로 나오세요',
+      body: '66일 법칙이 무너지려 할 때는 의지 탓하지 말고 환경을 바로 바꿔야 합니다. 짐 싸 들고 조용한 카페나 사무실로 자리부터 옮기세요.'
+    },
+    hurt: {
+      title: '💬 "왜 빨리 안 보냐"는 서운함은 힘만 뺍니다',
+      body: '상대가 바빠서 못 볼 때도 있습니다. 서운해하지 말고 이 기록장에 오늘 한 일을 혼자서라도 계속 쏟아내세요. 그게 복습이고 프로를 지키는 힘입니다.'
+    }
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // 탭 전환
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // 도장 데이터 읽기
+  function isStamped(dateStr) {
+    return localStorage.getItem('pro66_stamp_' + dateStr) === '1';
+  }
+
+  function countStamped() {
+    let cnt = 0;
+    for (let i = 0; i < TOTAL_DAYS; i++) {
+      if (isStamped(addDays(START_DATE, i))) cnt++;
+    }
+    return cnt;
+  }
+
+  function calcStreak() {
+    let streak = 0;
+    for (let i = dayIndex - 1; i >= 0; i--) {
+      if (isStamped(addDays(START_DATE, i))) streak++;
+      else break;
+    }
+    return streak;
+  }
+
+  function renderHeroAndBoard() {
+    const done = countStamped();
+    const pct = Math.round((done / TOTAL_DAYS) * 100);
+    document.getElementById('dayCount').innerHTML = `Day ${dayIndex} <span>/ ${TOTAL_DAYS}일</span>`;
+    document.getElementById('progressText').textContent = `달성 ${done}일 / ${TOTAL_DAYS}일`;
+    document.getElementById('progressPct').textContent = `${pct}%`;
+    document.getElementById('progressFill').style.width = `${Math.max(3, pct)}%`;
+
+    let phase = '1단계 · 습관 점화기 (1~21일)';
+    if (dayIndex > 44) phase = '3단계 · 프로 완성기 (45~66일)';
+    else if (dayIndex > 21) phase = '2단계 · 변곡점 돌파기 (22~44일)';
+    document.getElementById('phaseBadge').textContent = phase;
+
+    // 오늘 도장 박스
+    const stampedToday = isStamped(todayStr);
+    const stampBox = document.getElementById('stampBox');
+    const btnStamp = document.getElementById('btnStamp');
+    if (stampedToday) {
+      stampBox.classList.add('done');
+      document.getElementById('stampTitle').textContent = `Day ${dayIndex} 프로 도장 완료!`;
+      document.getElementById('stampSub').textContent = '오늘도 변곡점을 지켰습니다. 내일도 이어갑니다.';
+      btnStamp.textContent = '완료됨 ✓';
+    } else {
+      stampBox.classList.remove('done');
+      document.getElementById('stampTitle').textContent = `Day ${dayIndex} 도장 찍기`;
+      document.getElementById('stampSub').textContent = '오늘 본업 집중 모드를 지켰다면 꾹 눌러 주세요.';
+      btnStamp.textContent = '도장 찍기';
+    }
+
+    // 66일 도장판
+    document.getElementById('statDone').textContent = done;
+    document.getElementById('statLeft').textContent = TOTAL_DAYS - done;
+    document.getElementById('statStreak').textContent = calcStreak() + '일';
+
+    const board = document.getElementById('boardGrid');
+    board.innerHTML = '';
+    for (let i = 0; i < TOTAL_DAYS; i++) {
+      const dStr = addDays(START_DATE, i);
+      const cell = document.createElement('button');
+      cell.className = 'day-cell';
+      if (isStamped(dStr)) cell.classList.add('stamped');
+      if (dStr === todayStr) cell.classList.add('today');
+      cell.innerHTML = `<span>${i + 1}</span><span class="d-mark">${isStamped(dStr) ? '🔥' : '·'}</span>`;
+      cell.title = dStr;
+      cell.addEventListener('click', () => {
+        if (isStamped(dStr)) {
+          localStorage.removeItem('pro66_stamp_' + dStr);
+          showToast(`${i + 1}일차 도장을 뺐습니다.`);
+        } else {
+          localStorage.setItem('pro66_stamp_' + dStr, '1');
+          showToast(`${i + 1}일차 도장 완료!`);
+        }
+        renderHeroAndBoard();
+      });
+      board.appendChild(cell);
+    }
+  }
+
+  document.getElementById('btnStamp').addEventListener('click', () => {
+    if (isStamped(todayStr)) {
+      localStorage.removeItem('pro66_stamp_' + todayStr);
+      showToast('오늘 도장을 취소했습니다.');
+    } else {
+      localStorage.setItem('pro66_stamp_' + todayStr, '1');
+      showToast(`Day ${dayIndex} 도장 찍기 완료!`);
+    }
+    renderHeroAndBoard();
+  });
+
+  // 본업 1순위 렌더
+  function getFocusList() {
+    try {
+      return JSON.parse(localStorage.getItem(focusKey) || '[]');
+    } catch { return []; }
+  }
+
+  function saveFocusList(arr) {
+    localStorage.setItem(focusKey, JSON.stringify(arr));
+  }
+
+  function renderFocus() {
+    const list = getFocusList();
+    const wrap = document.getElementById('focusList');
+    wrap.innerHTML = '';
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty-note">오늘 먼저 끝낼 본업 1가지를 적어 보세요.</div>';
+      return;
+    }
+    list.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'focus-item' + (item.done ? ' completed' : '');
+      const chk = document.createElement('button');
+      chk.className = 'focus-check';
+      chk.textContent = item.done ? '✓' : '';
+      chk.addEventListener('click', () => {
+        item.done = !item.done;
+        saveFocusList(list);
+        renderFocus();
+      });
+      const txt = document.createElement('div');
+      txt.className = 'focus-text';
+      txt.textContent = item.text;
+      const del = document.createElement('button');
+      del.className = 'btn-del';
+      del.textContent = '✕';
+      del.addEventListener('click', () => {
+        list.splice(idx, 1);
+        saveFocusList(list);
+        renderFocus();
+      });
+      row.append(chk, txt, del);
+      wrap.appendChild(row);
+    });
+  }
+
+  document.getElementById('btnAddFocus').addEventListener('click', () => {
+    const inp = document.getElementById('focusInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    const list = getFocusList();
+    list.push({ id: Date.now(), text: val, done: false });
+    saveFocusList(list);
+    inp.value = '';
+    renderFocus();
+    showToast('오늘 본업에 추가했습니다.');
+  });
+
+  // 에너지 방어 4원칙
+  function renderRules() {
+    const wrap = document.getElementById('ruleList');
+    wrap.innerHTML = '';
+    RULES.forEach((r, idx) => {
+      const k = `pro66_rule_${todayStr}_${idx}`;
+      const checked = localStorage.getItem(k) === '1';
+      const btn = document.createElement('button');
+      btn.className = 'rule-btn' + (checked ? ' checked' : '');
+      btn.innerHTML = `
+        <div class="rule-box">${checked ? '✓' : ''}</div>
+        <div class="rule-body">
+          <strong>${r.title}</strong>
+          <span>${r.sub}</span>
+        </div>
+      `;
+      btn.addEventListener('click', () => {
+        if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
+        else localStorage.setItem(k, '1');
+        renderRules();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  // 긴급 멘토링 처방
+  document.querySelectorAll('.sos-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sos-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = SOS_DATA[btn.dataset.sos];
+      const box = document.getElementById('sosAnswer');
+      box.innerHTML = `<strong>${d.title}</strong>${d.body}`;
+      box.classList.add('show');
+    });
+  });
+
+  // 쏟아내기 기록
+  const logKey = 'pro66_logs_' + todayStr;
+  let currentTag = '🚗 자동차 설계';
+
+  document.querySelectorAll('.tag-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      currentTag = chip.dataset.tag;
+    });
+  });
+
+  function getLogs() {
+    try {
+      return JSON.parse(localStorage.getItem(logKey) || '[]');
+    } catch { return []; }
+  }
+
+  function saveLogs(arr) {
+    localStorage.setItem(logKey, JSON.stringify(arr));
+  }
+
+  function renderLogs() {
+    const logs = getLogs();
+    const wrap = document.getElementById('logTimeline');
+    wrap.innerHTML = '';
+    if (!logs.length) {
+      wrap.innerHTML = '<div class="empty-note">아직 기록이 없습니다. 방금 하신 일부터 하나씩 쏟아내 보세요.</div>';
+      return;
+    }
+    logs.slice().reverse().forEach((item, rIdx) => {
+      const realIdx = logs.length - 1 - rIdx;
+      const el = document.createElement('div');
+      el.className = 'log-item';
+      const left = document.createElement('div');
+      left.style.flex = '1';
+      left.innerHTML = `<div class="log-time">${item.time} · ${item.tag}</div><div class="log-text"></div>`;
+      left.querySelector('.log-text').textContent = item.text;
+      const del = document.createElement('button');
+      del.className = 'btn-del';
+      del.textContent = '✕';
+      del.addEventListener('click', () => {
+        logs.splice(realIdx, 1);
+        saveLogs(logs);
+        renderLogs();
+      });
+      el.append(left, del);
+      wrap.appendChild(el);
+    });
+  }
+
+  document.getElementById('btnAddLog').addEventListener('click', () => {
+    const inp = document.getElementById('logInput');
+    const val = inp.value.trim();
+    if (!val) {
+      showToast('내용을 입력해 주세요.');
+      return;
+    }
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const logs = getLogs();
+    logs.push({ time: `${hh}:${mm}`, tag: currentTag, text: val });
+    saveLogs(logs);
+    inp.value = '';
+    renderLogs();
+    showToast('시간 기록에 저장했습니다.');
+  });
+
+  document.getElementById('btnCopyLogs').addEventListener('click', () => {
+    const logs = getLogs();
+    const focus = getFocusList();
+    const lines = [`[66일 성장 보고 · Day ${dayIndex} (${todayStr})]`, ''];
+    if (focus.length) {
+      lines.push('▶ 오늘 본업 1순위');
+      focus.forEach(f => lines.push(`- [${f.done ? '완료' : '진행'}] ${f.text}`));
+      lines.push('');
+    }
+    lines.push('▶ 시간별 활동 기록');
+    if (logs.length) {
+      logs.forEach(l => lines.push(`- ${l.time} ${l.tag} : ${l.text}`));
+    } else {
+      lines.push('- 기록 없음');
+    }
+    lines.push('', '신후선 팀장 드림');
+    const text = lines.join('\n');
+    const wrap = document.getElementById('copyPreviewWrap');
+    const box = document.getElementById('copyPreviewBox');
+    box.value = text;
+    wrap.style.display = 'block';
+    box.focus();
+    box.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    showToast(copied ? '복사되었습니다! 아래 내용도 확인하세요.' : '아래 상자를 길게 눌러 복사해 주세요.');
+  });
+
+  renderHeroAndBoard();
+  renderFocus();
+  renderRules();
+  renderLogs();
+})();
+</script>
+</body>
+</html>
