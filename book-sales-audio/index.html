@@ -740,7 +740,7 @@ const D = {"voice":"ko-KR-SunHiNeural","tracks":[{"id":"t01","no":"01","part":"í
   const INDEX = {};
   T.forEach(function(tr, ti){ tr.lines.forEach(function(l, li){ INDEX[l.id] = [ti, li]; }); });
 
-  let curT = 0, curLine = -1, playing = false, started = false, pending = null;
+  let curT = 0, curLine = -1, playing = false, started = false, pending = null, loading = false;
   let lastUserScroll = 0;
 
   window.addEventListener('wheel', function(){ lastUserScroll = Date.now(); }, {passive:true});
@@ -771,7 +771,7 @@ const D = {"voice":"ko-KR-SunHiNeural","tracks":[{"id":"t01","no":"01","part":"í
     capSec.textContent = 'TRACK ' + T[ti].no + ' Â· ' + secTitle.replace(/^[â‘ â‘¡â‘¢â‘£â‘¤â‘¥]\s*/, '');
     capText.textContent = it.text;
     trkName.textContent = headerTitle(ti);
-    if (scroll && playing && el && Date.now() - lastUserScroll > 7000) {
+    if (scroll && playing && el && !loading && Date.now() - lastUserScroll > 7000) {
       const r = el.getBoundingClientRect();
       if (r.top < 230 || r.bottom > window.innerHeight - 60) el.scrollIntoView({block:'center', behavior:'smooth'});
     }
@@ -793,8 +793,10 @@ const D = {"voice":"ko-KR-SunHiNeural","tracks":[{"id":"t01","no":"01","part":"í
 
   function tick(){
     paint();
-    const i = indexAt(curT, AU.currentTime);
-    if (i !== curLine) setLine(i, curT, true);
+    if (!loading){
+      const i = indexAt(curT, AU.currentTime);
+      if (i !== curLine) setLine(i, curT, true);
+    }
     if (!AU.paused) requestAnimationFrame(tick);
   }
 
@@ -810,6 +812,7 @@ const D = {"voice":"ko-KR-SunHiNeural","tracks":[{"id":"t01","no":"01","part":"í
     const needSrc = !AU.getAttribute('src') || ti !== curT;
     if (needSrc){
       curT = ti;
+      loading = true;
       cardOn(ti);
       pending = {t: seek, play: autoplay};
       AU.src = T[ti].src;
@@ -832,6 +835,8 @@ const D = {"voice":"ko-KR-SunHiNeural","tracks":[{"id":"t01","no":"01","part":"í
       if (p.play) play();
       paint();
     }
+    loading = false;
+    curLine = -1;
   });
   AU.addEventListener('play', function(){
     playing = true; started = true; label(); requestAnimationFrame(tick);
